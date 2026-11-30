@@ -15082,7 +15082,7 @@
     "autonomy": "ai-led",
     "detail": "With \\(L\\) the cyclic shift, \\(R = L^{-1}\\) and \\(X\\) the transposition of the first two positions, the question is the largest distance between two permutations in the Cayley graph, OEIS A186783; the paper says the conjectured value was open since at least 2011, and the CayleyPy growth computations listed it among their conjectures. The paper establishes sharp upper and lower bounds by combinatorial and group-theoretic arguments, leaving a finite set of special cases verified by accompanying C++ code. The Palomar record proves the upper and lower bounds and constructs an explicit L, R, X word of at most that length between every ordered pair of permutations, against a Mathlib-only Challenge.",
     "novelty_check": "arXiv, 2026-11-19, abs:\"symmetric group\" AND abs:\"Cayley graph\" AND abs:diameter AND abs:transposition returned 5 records, including a 2020 upper bound for a related generator set and the CayleyPy papers that list this diameter as a conjecture; none proves it. Nothing in this registry covers Cayley graph diameters.",
-    "caveats": "Held at claimed on a conservative reading. Palomar records trust level high and a nanoda kernel check of PalomarLRX.exactDiameter and PalomarLRX.boundedRouting at a pinned commit, which for other entries in this registry has supported formal; the registration is by a third-party repository, snow-ghost/lrx-lean, whose relationship to the authors is not stated, and no human outside the group has audited its Challenge statement. The finite cases in the paper rest on C++ code, not on the Lean development, as far as the paper says. Hexagon labels the text a mix of human-written and AI-generated with human understanding of some parts: Section 1 is mostly human-written and the rest, including the proof, AI-generated with minor human edits. Autonomy is ai-led rather than autonomous: the authors describe human intervention as relatively minor and mostly workflow orchestration, and the problem was posed by humans.",
+    "caveats": "Held at claimed on a conservative reading. Palomar records trust level high and a nanoda kernel check of PalomarLRX.exactDiameter and PalomarLRX.boundedRouting at a pinned commit, which for other entries in this registry has supported formal; the registration is by a third-party repository, snow-ghost/lrx-lean, whose relationship to the authors is not stated, and no human outside the group has audited its Challenge statement. The finite cases in the paper rest on C++ code, not on the Lean development, as far as the paper says. Hexagon labels the text a mix of human-written and AI-generated with human understanding of some parts: Section 1 is mostly human-written and the rest, including the proof, AI-generated with minor human edits. Autonomy is ai-led rather than autonomous: the authors describe human intervention as relatively minor and mostly workflow orchestration, and the problem was posed by humans. The third-party repository was deleted from GitHub some time before 2026-11-23, when this registry's link check first failed on it, and the GitHub account no longer exists; the Lean development survives only as Palomar's preservation fork at the registered commit, which is what this entry now cites. Nothing can be inferred from the deletion, but the code is now available only through the registry that archived it.",
     "registrations": [
       {
         "registry": "palomar",
@@ -15111,8 +15111,8 @@
         "kind": "research"
       },
       {
-        "label": "GitHub: snow-ghost/lrx-lean, the Lean proof",
-        "url": "https://github.com/snow-ghost/lrx-lean",
+        "label": "GitHub: PalomarArchive fork of snow-ghost/lrx-lean at the registered commit, the original repository having been deleted",
+        "url": "https://github.com/PalomarArchive/snow-ghost--lrx-lean--49af8803720c/tree/9cffbfbab7e1d6f5be1012c3caf608478f5af5b6",
         "kind": "research"
       }
     ],
@@ -15123,7 +15123,15 @@
       "lean",
       "argument"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "revisions": [
+      {
+        "date": "2026-11-30",
+        "kind": "correction",
+        "note": "Replaced the dead link to the third-party Lean repository, deleted from GitHub, with Palomar's preservation fork at the same registered commit. No grade moved: the formalization that was checked is unchanged.",
+        "url": "https://github.com/PalomarArchive/snow-ghost--lrx-lean--49af8803720c/tree/9cffbfbab7e1d6f5be1012c3caf608478f5af5b6"
+      }
+    ]
   },
   {
     "id": "2026-11-13-chabauty-kim-dimension-inequality",
@@ -15597,6 +15605,18 @@
         "title": "Riemann hypothesis",
         "url": "https://mathdb.com/p/315854/riemann-hypothesis",
         "note": "Marked claimed solved, unverified, on 20 November 2026."
+      },
+      {
+        "registry": "vibemathed",
+        "id": "riemann-hypothesis",
+        "url": "https://vibemathed.com/problem/riemann-hypothesis",
+        "title": "The Riemann hypothesis"
+      },
+      {
+        "registry": "vibemathed",
+        "id": "generalized-riemann-hypothesis",
+        "url": "https://vibemathed.com/problem/generalized-riemann-hypothesis",
+        "title": "The generalized Riemann hypothesis for Dirichlet L-functions"
       }
     ],
     "sources": [
@@ -15700,6 +15720,12 @@
         "kind": "correction",
         "note": "Repointed the mirror and verification-notes links, which broke when leanprover-community/riemann-hypothesis moved to the shorter edition; the unmodified archive is on its original branch and the notes on its alpoge branch.",
         "url": "https://github.com/leanprover-community/riemann-hypothesis"
+      },
+      {
+        "date": "2026-11-30",
+        "kind": "correction",
+        "note": "Recorded the two vibemathed records for this result, for the Riemann hypothesis and for the generalized Riemann hypothesis for Dirichlet L-functions, as registrations. Both cite the same note this entry cites and both record the result as independently expert-verified, matching the grades here, so no grade moved.",
+        "url": "https://vibemathed.com/problem/generalized-riemann-hypothesis"
       }
     ]
   },
@@ -16296,7 +16322,23 @@
       "additive-combinatorics",
       "argument"
     ],
-    "added": "2026-11-26"
+    "added": "2026-11-26",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "rohrbach-s-conjecture-for-finite-groups",
+        "url": "https://vibemathed.com/problem/rohrbach-s-conjecture-for-finite-groups",
+        "title": "Rohrbach's conjecture on thin h-bases of finite groups"
+      }
+    ],
+    "revisions": [
+      {
+        "date": "2026-11-30",
+        "kind": "correction",
+        "note": "Recorded the vibemathed record for this result as a registration. It lists the claim as unreviewed, which matches the grade here, so no grade moved.",
+        "url": "https://vibemathed.com/problem/rohrbach-s-conjecture-for-finite-groups"
+      }
+    ]
   },
   {
     "id": "2026-11-12-petty-polar-projection-conjecture",
@@ -16327,7 +16369,23 @@
       "geometric-tomography",
       "argument"
     ],
-    "added": "2026-11-26"
+    "added": "2026-11-26",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "petty-s-polar-projection-conjecture",
+        "url": "https://vibemathed.com/problem/petty-s-polar-projection-conjecture",
+        "title": "Petty's polar projection problem"
+      }
+    ],
+    "revisions": [
+      {
+        "date": "2026-11-30",
+        "kind": "correction",
+        "note": "Recorded the vibemathed record for this result as a registration. It lists the claim as unreviewed, which matches the grade here, so no grade moved.",
+        "url": "https://vibemathed.com/problem/petty-s-polar-projection-conjecture"
+      }
+    ]
   },
   {
     "id": "2026-11-12-lusztig-fourier-matrix-noncrystallographic",
@@ -16364,7 +16422,23 @@
       "fusion-categories",
       "computation"
     ],
-    "added": "2026-11-26"
+    "added": "2026-11-26",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "lusztig-s-fourier-matrix-conjecture",
+        "url": "https://vibemathed.com/problem/lusztig-s-fourier-matrix-conjecture",
+        "title": "Lusztig's Fourier matrix conjecture for noncrystallographic Coxeter groups"
+      }
+    ],
+    "revisions": [
+      {
+        "date": "2026-11-30",
+        "kind": "correction",
+        "note": "Recorded the vibemathed record for this result as a registration. It lists the claim as unreviewed, which matches the grade here, so no grade moved.",
+        "url": "https://vibemathed.com/problem/lusztig-s-fourier-matrix-conjecture"
+      }
+    ]
   },
   {
     "id": "2026-11-12-symmetric-function-nonnegativity-undecidable",
@@ -16445,7 +16519,23 @@
       "combinatorics",
       "argument"
     ],
-    "added": "2026-11-26"
+    "added": "2026-11-26",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "the-relations-of-a-lie-subalgebra-considered-by-tao-a-complete-presentation",
+        "url": "https://vibemathed.com/problem/the-relations-of-a-lie-subalgebra-considered-by-tao-a-complete-presentation",
+        "title": "Tao's question on the relations of a Lie subalgebra"
+      }
+    ],
+    "revisions": [
+      {
+        "date": "2026-11-30",
+        "kind": "correction",
+        "note": "Recorded the vibemathed record for this result as a registration. It lists the claim as unreviewed, which matches the grade here, so no grade moved.",
+        "url": "https://vibemathed.com/problem/the-relations-of-a-lie-subalgebra-considered-by-tao-a-complete-presentation"
+      }
+    ]
   },
   {
     "id": "2026-11-24-pherc-846-first-letters",
@@ -16644,5 +16734,492 @@
       "argument"
     ],
     "added": "2026-11-26"
+  },
+  {
+    "id": "2026-11-12-mols-lower-bounds-33-orders",
+    "title": "New lower bounds on mutually orthogonal Latin squares at 33 orders, machine-checked in Lean",
+    "claim": "GPT-6 Astra found sets of mutually orthogonal Latin squares that improve the known lower bound on \\(N(n)\\), the largest number of mutually orthogonal Latin squares of order \\(n\\), at 33 values of \\(n\\) from 22 to 494, and a separate author's Lean 4 development later re-checked every one of the 33 bounds against definitions copied from Google DeepMind's formalization.",
+    "field": "mathematics",
+    "date": "2026-11-12",
+    "lab": "Independent",
+    "model": "GPT-6 Astra (OpenAI), through ChatGPT Pro and the Codex harness; Claude Opus 5.5 for a separate reconstruction of the constructions",
+    "humans": [
+      "Christopher D. Rosin"
+    ],
+    "verification": "formal",
+    "autonomy": "ai-led",
+    "detail": "A Latin square of order \\(n\\) is an \\(n \\times n\\) array over \\(n\\) symbols with no symbol repeated in a row or a column, and two are orthogonal when superimposing them yields each ordered pair of symbols exactly once. \\(N(n)\\) is the largest size of a mutually orthogonal set, and for most \\(n\\) that are not prime powers the gap between the known upper and lower bounds is wide, so progress comes from exhibiting larger explicit sets at particular orders. The reference point is the 2024 compilation of Miller, Abel, Valkov and Fraser, which this paper improves at 33 orders using established machinery: difference matrices, quasi-difference matrices, orthogonal arrays and projective planes. The highlight is 4 mutually orthogonal squares of order 22, which with earlier results gives \\(N(n) \\ge 4\\) for every \\(n > 10\\). The model was used in two modes, long ChatGPT Pro conversations and 12-hour autonomous Codex runs at its highest reasoning effort, and the paper prints all of the prompts in an appendix. The separate Lean 4 development, by David I. Goldstick, re-checks every square and every pair in the kernel: rows and columns by bit masks and the pigeonhole principle, and orthogonality by constructing for each row the row carrying the entry of one square at the position given by the other, proving that construction correct, and checking that those rows have distinct entries in every column.",
+    "novelty_check": "arXiv, 2026-11-30, abs:\"mutually orthogonal Latin squares\" AND abs:\"lower bound\" returns 13 records over the whole archive, of which this is the newest; the nearest others are a 2020 bound on holey squares with equal-sized holes and cellular-automaton constructions from 2019, neither improving the table. The paper's own comparison is against the 2024 compilation (Miller, Abel, Valkov and Fraser, Symmetry 16 (2024), 1678) and the author states that no improvements have appeared since it, which is his own search; Palomar's independent provenance record cites the same compilation and the 2007 Handbook of Combinatorial Designs chapter as the only background, and nothing newer. This registry held no entry on Latin squares or combinatorial designs before this one.",
+    "caveats": "The formal grade covers the 33 bounds in the table and nothing more. Palomar records that the consequence \\(N(n) \\ge 4\\) for every \\(n > 10\\) is not formalized, since it depends on earlier literature, so that part of the claim rests on the paper. The Lean development is third-party work: Palomar's provenance block marks the author of the paper as not contacted, and Palomar's own review outcome is neutral with a model, codex:gpt-6-sol, as the reviewer, so no human has audited the formalization either. What makes the statement trustworthy despite that is narrower and better: \\(N(n)\\) is Erdos724.maxMOLS from Google DeepMind's formal-conjectures repository, copied verbatim along with the Latin-square and orthogonality definitions, so the quantity being bounded was defined by a third party before this proof existed. Autonomy is ai-led rather than autonomous because the author chose which orders to attack, steered the runs with 49 recorded prompts, discarded unsuccessful starting points, wrote the Python verification code himself and reviewed and lightly edited the construction descriptions the model wrote. As a separate check the paper reports giving the construction sections and data appendices, without the code, to Claude Opus 5.5, which reconstructed squares giving the same table.",
+    "registrations": [
+      {
+        "registry": "palomar",
+        "id": "PALOMAR-2026-11-29-000033",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000033&version=1",
+        "title": "Rosin's new lower bounds for mutually orthogonal Latin squares at 33 orders",
+        "repository": "innov8ion/mols-lower-bounds",
+        "commit": "abb3451614c488029811a966c95174667be94c9f",
+        "theorems": [
+          "MolsBounds.le_maxMOLS_22",
+          "MolsBounds.le_maxMOLS_45",
+          "MolsBounds.le_maxMOLS_50",
+          "MolsBounds.le_maxMOLS_54",
+          "MolsBounds.le_maxMOLS_60",
+          "MolsBounds.le_maxMOLS_72",
+          "MolsBounds.le_maxMOLS_74",
+          "MolsBounds.le_maxMOLS_78",
+          "MolsBounds.le_maxMOLS_80",
+          "MolsBounds.le_maxMOLS_85",
+          "MolsBounds.le_maxMOLS_90",
+          "MolsBounds.le_maxMOLS_92",
+          "MolsBounds.le_maxMOLS_96",
+          "MolsBounds.le_maxMOLS_98",
+          "MolsBounds.le_maxMOLS_144",
+          "MolsBounds.le_maxMOLS_162",
+          "MolsBounds.le_maxMOLS_175",
+          "MolsBounds.le_maxMOLS_183",
+          "MolsBounds.le_maxMOLS_192",
+          "MolsBounds.le_maxMOLS_207",
+          "MolsBounds.le_maxMOLS_225",
+          "MolsBounds.le_maxMOLS_288",
+          "MolsBounds.le_maxMOLS_324",
+          "MolsBounds.le_maxMOLS_328",
+          "MolsBounds.le_maxMOLS_335",
+          "MolsBounds.le_maxMOLS_427",
+          "MolsBounds.le_maxMOLS_430",
+          "MolsBounds.le_maxMOLS_442",
+          "MolsBounds.le_maxMOLS_456",
+          "MolsBounds.le_maxMOLS_469",
+          "MolsBounds.le_maxMOLS_482",
+          "MolsBounds.le_maxMOLS_486",
+          "MolsBounds.le_maxMOLS_494"
+        ],
+        "checked": "2026-11-29",
+        "note": "Trust level high, checked by the nanoda kernel, permitted axioms exactly propext, Quot.sound and Classical.choice. The definitions of a Latin square, of orthogonality and of maxMOLS are copied verbatim from Google DeepMind's formal-conjectures. Submitted by the author of the formalization, not of the paper."
+      }
+    ],
+    "sources": [
+      {
+        "label": "arXiv 2611.16299: Improved lower bounds for mutually orthogonal Latin squares (MOLS) at 33 orders",
+        "url": "https://arxiv.org/abs/2611.16299",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: innov8ion/mols-lower-bounds, the Lean 4 proof of all 33 bounds",
+        "url": "https://github.com/innov8ion/mols-lower-bounds",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Constructive-Codes/MOLS, the squares and the author's verification code",
+        "url": "https://github.com/Constructive-Codes/MOLS",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "combinatorics",
+      "latin-squares",
+      "design-theory",
+      "lean",
+      "formalization",
+      "construction"
+    ],
+    "added": "2026-11-30"
+  },
+  {
+    "id": "2026-11-25-minimal-absent-words-maw",
+    "title": "A Claude-designed algorithm computes genomic minimal absent words up to 186 times faster",
+    "claim": "A single author reports that Claude designed, implemented, optimized, validated and benchmarked a new algorithm for the minimal absent words of a genome, and wrote the paper, from 49 prompts and 4 to 8 hours of his time: it reproduces his 2015 human-genome result exactly, all 8,377,095,148 minimal absent words, in 29 seconds, and is 49 times faster than the fastest earlier program he could run and 186 times faster than the software used in 2015.",
+    "field": "biology",
+    "date": "2026-11-25",
+    "lab": "iProov Sweden / Trälhavet Technologies",
+    "model": "Claude Opus 5.5 through Claude Code, at xhigh effort with adaptive thinking; an unrecorded model in an initial claude.ai web conversation",
+    "humans": [
+      "Nicolas Innocenti"
+    ],
+    "verification": "author-verified",
+    "autonomy": "ai-led",
+    "detail": "A minimal absent word of a sequence is a string that does not occur in it although all of its proper substrings do, and the set of them has been used to compare genomes since 2009. The author's own 2015 study needed several days on a one-terabyte supercomputer to get the length distribution of the minimal absent words of the 12-gigabase Norway spruce genome and its reverse complement; the new program, mawmetal, does it in under four minutes on a laptop with 32 GB of memory, and lists all of them in seven. On the human genome it reproduces the 2015 distribution exactly, all 8,377,095,148 of them, in 29 seconds. The work took about five days of the author's spare time across ten Claude Code sessions, some in parallel, on a 20 dollar monthly subscription; the author states he wrote no code and no prose, and that his part was to choose the problem, ask questions, object and set priorities. The gain is attributed not to asymptotics but to fitting the algorithm to the unified-memory GPU of Apple Silicon: the paper's own retrospective is that ten years of hardware bought a factor of 2 to 7 and asymptotically better algorithms little more. Every program the author could obtain and build was benchmarked on four laptops from 2012 to 2023, among them the MAW suite, bwtman and the 2009 reference implementation, redistributed with its author's permission so the comparison can be rerun.",
+    "novelty_check": "Europe PMC, 2026-11-30, TITLE:\"minimal absent words\" returns 7 records, the most recent being a 2025 influenza study and the most recent algorithmic one emMAW in 2017 (external memory); none targets a GPU or unified memory, and the 2014 suffix-array paper is the linear-time baseline the new work measures itself against. The paper's claim to outperform every published program it could obtain and run is the author's own comparison over his own selection of programs, not an independent benchmark. This registry carried no entry on string algorithms or genome indexing before this one.",
+    "caveats": "Author-verified and nothing stronger: the only validation and the only timings are the author's, on his own four machines, and nobody has rerun them. Exact reproduction of the published 2015 human-genome distribution is a strong internal check, but it was performed by the author of both. The result is an engineering one, a constant-factor gain from matching the architecture, which the paper says plainly rather than claiming an asymptotic improvement. The paper is written by the model, which the abstract discloses, so its framing of its own contribution is not independent. The paper also reports an error that was not caught in time, a test of two identical 2.2-gigabase copies rerun without noticing it sends everything to one tail, which drove the laptop to 23 GB of swap; three other model errors were caught by its own tests or measurements. Autonomy is ai-led rather than autonomous because the author posed the problem and steered with 49 prompts, which the appendix prints verbatim.",
+    "sources": [
+      {
+        "label": "arXiv 2611.35294: Minimal absent words ten years later, old computers, new algorithms, and a frontier large language model",
+        "url": "https://arxiv.org/abs/2611.35294",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: tralhavet/mawmetal, the program, the benchmark and the paper",
+        "url": "https://github.com/tralhavet/mawmetal",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "bioinformatics",
+      "genomics",
+      "algorithms",
+      "gpu",
+      "computation"
+    ],
+    "added": "2026-11-30"
+  },
+  {
+    "id": "2026-11-30-screentrust-mri",
+    "title": "Randomised trial of supplemental MRI for women an AI flagged after a negative mammogram (ScreenTrustMRI)",
+    "claim": "Of 59,810 women with a negative screening mammogram at Karolinska University Hospital, an AI model scored 4,555 (7.6%) as at high risk of a cancer the mammogram had missed; 1,315 of them joined the randomised comparison, and over 27 months delayed detection fell from 26 to 5 per 1,000 women in the group offered supplemental MRI.",
+    "field": "medicine",
+    "date": "2026-11-30",
+    "lab": "Karolinska Institutet and Karolinska University Hospital, with KTH Royal Institute of Technology",
+    "model": "AISmartDensity, a research tool with no regulatory approval, developed at KTH and SciLifeLab",
+    "humans": [
+      "Mattie Salim",
+      "Alessio Crippa",
+      "Hossein Azizpour",
+      "Martin Eklund",
+      "Kevin Smith",
+      "Fredrik Strand"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-led",
+    "detail": "Mammography misses cancers, and MRI finds more but is too scarce and expensive to offer everyone, so the question the trial asks is whether a model can pick the small group for whom supplemental MRI is worth it. AISmartDensity scores a mammogram by combining several kinds of image information into one risk estimate meant to reflect the chance that a clinically significant cancer is present and unseen. Women whose screen was read as negative but whose score was in the top band were offered trial participation and, on agreeing, randomised either to supplemental MRI or to routine screening alone. The primary endpoint, reported in this paper, is delayed detection at 27 months, defined as a cancer found between screening rounds, an invasive component larger than 15 mm, or spread to the lymph nodes. The trial's secondary endpoints were published first, in Nature Medicine in 2024: at a 6.9% selection threshold the AI score was nearly four times as efficient as traditional breast-density selection, 64 against 16.5 cancers detected per 1,000 MRI examinations, and most of the extra cancers were invasive. Among the women the model scored as low risk, who were not randomised, delayed detection was just under 3 per 1,000.",
+    "novelty_check": "Europe PMC, 2026-11-30, supplemental MRI screening with an AI or deep-learning risk model in the title returns 5 records: this trial's own 2024 secondary-endpoint paper in Nature Medicine, two 2023 Radiology papers on mammography-based deep learning for risk assessment ahead of supplemental MRI, a 2026 Annals of Internal Medicine study of density-targeted supplemental MRI, and a 2026 Journal of Breast Imaging study in high-risk women. None reports a randomised primary endpoint, so the novelty here is the primary outcome of a trial whose earlier results are already published rather than a new trial. ClinicalTrials.gov: NCT04832594, the ScreenTrust MRI substudy, lead sponsor Karolinska University Hospital, started April 2021. This registry's existing mammography entry, 2026-01-30-masai-ai-mammography, is a different trial in a different Swedish region, testing a different and commercially cleared product (Transpara) as a reading aid against double reading, not risk stratification for supplemental MRI.",
+    "caveats": "This entry is written without the primary paper: The Lancet refuses automated access, so the figures come from the Karolinska Institutet press release, the trial registration and Crossref metadata, and no confidence intervals, arm sizes or adjusted analyses were available. Treat the numbers as the institution's own account until someone reads the paper. Only 1,315 of the 4,555 flagged women entered the randomised comparison and the release does not say how that subset arose, which is the first thing to check. The endpoint is a surrogate: delayed detection combines interval cancer, tumour size and nodal status, and the authors say longer follow-up is needed before anything can be said about mortality or cost-effectiveness. The low-risk figure is observational, not randomised. One hospital, one country, one screening programme, and a research tool that holds no regulatory authorization. Funding was public and charitable, from the Swedish Cancer Society, the Swedish Breast Cancer Association, Region Stockholm and MedTechLabs, but Fredrik Strand and Kevin Smith are co-founders of ClearScanAI, which commercialises AI for breast radiology, and Smith led the model's development. The registration still shows an estimated enrolment of 2,500 and was last updated in October 2023, so it does not corroborate the reported numbers. Autonomy is ai-led: the score alone decided which women were offered MRI, with no radiologist reviewing the flag, and the MRI and the radiologists reading it then supplied every diagnosis, which is the confirmatory step the grade describes. The model detected nothing by itself.",
+    "registrations": [
+      {
+        "registry": "clinicaltrials-gov",
+        "id": "NCT04832594",
+        "url": "https://clinicaltrials.gov/study/NCT04832594",
+        "title": "Using AI to Select Women for Supplemental MRI in Breast Cancer Screening (ScreenTrust MRI)",
+        "note": "Status still listed as unknown, last updated 2023-10-04, with an estimated enrolment of 2,500."
+      }
+    ],
+    "sources": [
+      {
+        "label": "The Lancet: Supplemental MRI screening for breast cancer in women identified as high risk using artificial intelligence in Sweden (ScreenTrustMRI), a randomised controlled trial",
+        "url": "https://doi.org/10.1016/S0140-6736(26)01728-9",
+        "kind": "research"
+      },
+      {
+        "label": "Nature Medicine: AI-based selection of individuals for supplemental MRI in population-based breast cancer screening, the randomized ScreenTrustMRI trial (secondary endpoints, 2024)",
+        "url": "https://doi.org/10.1038/s41591-024-03093-5",
+        "kind": "research"
+      },
+      {
+        "label": "Karolinska Institutet: AI identifies high-risk group following a healthy mammogram",
+        "url": "https://www.eurekalert.org/news-releases/1153681",
+        "kind": "announcement"
+      }
+    ],
+    "tags": [
+      "breast-cancer",
+      "screening",
+      "mammography",
+      "mri",
+      "risk-stratification",
+      "rct",
+      "prospective"
+    ],
+    "added": "2026-11-30"
+  },
+  {
+    "id": "2026-11-29-ltaoc-halide-electrolyte",
+    "title": "A halide solid electrolyte chosen by LLM literature mining and machine learning, then synthesized and cycled",
+    "claim": "Large language models pulled hundreds of halide solid-electrolyte records out of more than 100 papers, a machine-learning regression model picked out cationic potential, lithium content and charge density as the features governing ionic conductivity and nominated aluminium as the best dopant, and the team then made the predicted material, LiTa0.9Al0.1O0.5Cl4.8, and ran it in all-solid-state cells.",
+    "field": "materials",
+    "date": "2026-11-29",
+    "lab": "Tianjin University, with the Institute of Chemistry of the Chinese Academy of Sciences and the University of Chinese Academy of Sciences",
+    "model": "Unnamed large language models for literature extraction, with a machine-learning regression model for conductivity; neither architecture is stated in the sources read here",
+    "humans": [
+      "Deyuan Li",
+      "Zhenyi Lin",
+      "Feifei Luo",
+      "Can Xiao",
+      "Zhuoni Dai",
+      "Zequn Ye",
+      "Qilong Wang",
+      "Yu-Guo Guo",
+      "Chunpeng Yang"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "search-scaffold",
+    "detail": "Halide solid electrolytes combine high ionic conductivity with tolerance of high voltages, which makes them attractive for all-solid-state batteries, but their discovery has largely been trial and error and the structure-property relationships governing lithium transport are not well understood. The workflow here is a loop: language models read more than 100 published papers into a structured dataset of halide electrolytes, with the extraction checked for reliability and duplicates filtered; a regression model then related chemical features to measured conductivity and singled out three, cationic potential, lithium content and cationic charge density; screening metal-doped lithium-tantalum-oxychloride compositions against those features nominated aluminium; and the team synthesized the nominated composition and tested it. The reported material has higher room-temperature conductivity and lower activation energy than the undoped LiTaO0.5Cl5, with diffraction and electron microscopy indicating an amorphous matrix and spectroscopy and secondary ion mass spectrometry pointing to aluminium-oxygen-chlorine clustering, more lithium-chlorine coordination and transport along chlorine-terminated paths. In cells with a nickel-rich LiNi0.9Co0.05Mn0.05O2 cathode it supported long cycling at high loading. The authors present the repeatable loop, rather than the one composition, as the result.",
+    "novelty_check": "Not independently searched against the halide solid-electrolyte literature, which is the main gap in this entry: no novelty query was run for prior aluminium-doped lithium-tantalum-oxychloride compositions or for prior LLM-built electrolyte datasets, so whether either is first is unestablished here. The claim recorded above is the press release's, that the workflow connected text mining, feature analysis, synthesis and cell-level validation in one loop. This registry's related entries are 2023-11-29-gnome and 2025-01-16-mattergen, both generative or screening pipelines over crystal structures rather than language-model extraction from literature, and 2023-11-29-a-lab-synthesis for autonomous synthesis.",
+    "caveats": "Written from the press release and Crossref metadata only: the primary paper in eScience was not read, so the verbatim AI disclosure, the identity and size of the models, the extraction accuracy figures and every numerical result (conductivity, activation energy, cycle count, areal capacity) are unconfirmed here, and the press release gives none of them. The date is the online publication date rather than a stated result date. Whether the regression step is anything more than routine statistics is exactly what the unread paper would settle, and it bears on whether this belongs in the registry at all. The novelty check is missing, as recorded above. Autonomy is search-scaffold: humans framed the problem, chose the composition space and the dopant candidates, and did the synthesis and the measurements, with the models supplying dataset construction and ranking inside that frame, which is the same shape as the other screening-pipeline entries here.",
+    "sources": [
+      {
+        "label": "eScience: Data-driven chemical feature extraction and material design for halide solid-state electrolytes",
+        "url": "https://doi.org/10.1016/j.esci.2026.100590",
+        "kind": "research"
+      },
+      {
+        "label": "KeAi Communications: AI-guided feature extraction for halide solid electrolyte design",
+        "url": "https://www.eurekalert.org/news-releases/1153743",
+        "kind": "announcement"
+      }
+    ],
+    "tags": [
+      "batteries",
+      "solid-electrolytes",
+      "materials-discovery",
+      "literature-mining",
+      "construction"
+    ],
+    "added": "2026-11-30"
+  },
+  {
+    "id": "2026-11-20-navier-stokes-unforced-blowup",
+    "title": "Finite-time blowup claimed for the unforced three-dimensional Navier-Stokes equations",
+    "claim": "Levent Alpoge and Tristan Buckmaster, using Anthropic models throughout, claim smooth compactly supported divergence-free data on \\(\\mathbb{R}^3\\) and smooth periodic data on the torus whose solutions of the Navier-Stokes equations with no external force blow up in finite time, which would disprove alternatives (A) and (B) of the Clay Millennium problem; the Lean theorems are conditional on the existence of a self-similar profile, which rests on a certificate not yet released.",
+    "field": "mathematics",
+    "date": "2026-11-20",
+    "lab": "Independent",
+    "model": "Claude (Anthropic models; the paper names no version)",
+    "humans": [
+      "Levent Alpoge",
+      "Tristan Buckmaster"
+    ],
+    "year_posed": 1934,
+    "verification": "claimed",
+    "autonomy": "collaborative",
+    "detail": "This is the unforced regularity question, alternatives (A) and (B) in Fefferman's problem description, and so the part of the Clay problem that the phrase is usually taken to name; the registry's existing entry 2026-09-08-navier-stokes-forced-blowup settles the breakdown alternatives (C) and (D), which permit a smooth external force. The claimed solutions converge in self-similar variables to a backward discretely self-similar solution and blow up at its rate, \\((T-t)^{-1/4}\\) in \\(\\dot{H}^1\\). The route is the one long expected for this problem: build an approximate discretely self-similar profile numerically, then convert it into an exact one by rigorous perturbation theory. That conversion runs through a certificate, a finite collection of functions and numbers satisfying explicit inequalities; the paper gives the certificate's SHA-256 hash and says it will be released. The Lean package proves that such a profile, or data meeting the certificate conditions stated in Appendix B, gives blowup on space and on the torus, and it contains no data at all. Terence Tao, writing the same day, described the work as generated with heavy AI usage, said the general strategy is broadly clear and the paper technically human-readable, and added that more work is needed to turn it into a professionally written proof. A companion result from the same authors with Matei Coiculescu, a human-readable proof of unforced three-dimensional Euler blowup, was released alongside it and is not yet an entry here.",
+    "novelty_check": "No prior claim of unforced Navier-Stokes blowup was found. The question goes back to Leray in 1934 and was posed as Clay alternatives (A) to (D) by Fefferman in 2000. This registry's neighbouring entries are all weaker or different statements: 2026-09-08-navier-stokes-forced-blowup (alternatives (C) and (D), with forcing), 2026-09-08-euler-unforced-blowup (Euler, not Navier-Stokes), 2026-09-15-ipm-forced-blowup and 2026-10-22-euler-2d-unforced-nonuniqueness. Tao's post of 2026-11-20, which lists the three results of that week, records no earlier unforced Navier-Stokes claim either. The paper's own introduction places the prior literature at non-uniqueness in the style of Jia and Sverak, blowup for modified or forced equations, and the authors' own unreleased drafts, and credits the idea of pursuing discretely self-similar solutions to the second author's paper with Coiculescu and Li.",
+    "caveats": "The headline Lean theorems are conditional, which is the single most important thing about this claim: breakdown_on_space and breakdown_on_torus assume PeriodicSimilarityProfileExists, and the cell-layer forms assume conditions on data that no data in the repository satisfies. Nothing in the package proves the profile exists. That step rests on a certificate the paper has not released, verified by an interval-arithmetic computation, 128 bits of precision with Arb through FLINT, that is not part of the formalization and not in the repository either. The repository's own README says the package was patched on 20 November and not rebuilt afterwards. No mathematician outside the two authors is on record as having checked the argument, and vibemathed, which read Challenge.lean in full on 29 November at the cited commit, lowered its own label to unreviewed for exactly this reason: the formal statements of blowup on space and on the torus faithfully express (C) and (D) with zero force, but Lean does not prove the headline outright. Eight issues are open and none closed on the repository as of 30 November, several of them substantive: that Proposition B.1 is stated in the paper without the joins across one plane that the Lean statement carries, an axisymmetric test of one term in a stated inequality, a request to pin down the hash algorithm and file list so the promised certificate can be checked against it, and two offers of independent verifiers waiting on the certificate. There is also no LICENSE file. Autonomy is collaborative rather than ai-led: the paper's own AI statement describes agents given a curated dossier of leads drawn from the authors' unreleased work and then guidance, a draft generated from an initial Lean proof with Scott Armstrong's enslopification skills and then rewritten with Claude under the authors' direction, and the problem, the strategy and the numerical groundwork all human. Tao's independent description, heavy AI usage, agrees with that reading.",
+    "independent_checks": [
+      {
+        "who": "vibemathed.com statement audit",
+        "url": "https://vibemathed.com/problem/finite-time-blowup-for-unforced-navier-stokes",
+        "outcome": "At commit ad53419 on 2026-11-29, read Challenge.lean in full and found BreakdownOnSpace and BreakdownOnTorus to state Clay alternatives (C) and (D) with zero force faithfully, but the proved theorems conditional on a periodic self-similar profile. A grep of the 2,271 Lean files found sorry only in the ten statement files and no axiom, native_decide, implemented_by, unsafe, opaque or extern. Not rebuilt. Label lowered from Lean-verified to unreviewed."
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "finite-time-blowup-for-unforced-navier-stokes",
+        "url": "https://vibemathed.com/problem/finite-time-blowup-for-unforced-navier-stokes",
+        "note": "Recorded there as a candidate with review pending and verification unreviewed."
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub: tristanbuckmaster/navier-stokes, the paper and the Lean package at the cited commit",
+        "url": "https://github.com/tristanbuckmaster/navier-stokes/tree/ad53419de079eb8f95f60313473374624a348546",
+        "kind": "research"
+      },
+      {
+        "label": "Finite-time blow-up for the Navier-Stokes equations, by Alpoge and Buckmaster (PDF, 79 pages, 20 November 2026)",
+        "url": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "Lean README: how the formal statements relate to Theorem 1.1, Theorem 7.1 and Appendix B",
+        "url": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/lean/README.md",
+        "kind": "research"
+      },
+      {
+        "label": "Clay Mathematics Institute: the official problem description",
+        "url": "https://www.claymath.org/millennium/navier-stokes-equation/",
+        "kind": "research"
+      },
+      {
+        "label": "Terence Tao: unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis",
+        "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+        "kind": "commentary"
+      },
+      {
+        "label": "vibemathed: finite-time blowup for the unforced Navier-Stokes equations",
+        "url": "https://vibemathed.com/problem/finite-time-blowup-for-unforced-navier-stokes",
+        "kind": "commentary"
+      },
+      {
+        "label": "Open issues on the repository, including Proposition B.1 and the unreleased certificate",
+        "url": "https://github.com/tristanbuckmaster/navier-stokes/issues",
+        "kind": "challenge"
+      }
+    ],
+    "tags": [
+      "fluid-dynamics",
+      "partial-differential-equations",
+      "singularity-formation",
+      "millennium-prize",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-11-30"
+  },
+  {
+    "id": "2026-11-23-vp-vnp-separation",
+    "title": "VP and VNP claimed separated over every field by an internal Anthropic model",
+    "claim": "A paper credited to Claude, with no human author, claims that over every field the Hamiltonian cycle polynomial, and the permanent outside characteristic 2, need more than \\(m^{c(\\log_2 m)^{1/3}}\\) gates, so \\(\\mathsf{VP} \\ne \\mathsf{VNP}\\) and \\(\\mathsf{VNP}\\) is not contained in the closure of \\(\\mathsf{VP}\\); the repository's own README says both the paper and its Lean proof were written by AI models and that no human mathematician has checked them.",
+    "field": "computer-science",
+    "date": "2026-11-23",
+    "lab": "Anthropic",
+    "model": "Internal research Claude model, not named or versioned in the release",
+    "year_posed": 1979,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Valiant posed the question in 1979: \\(\\mathsf{VP}\\) is the class of polynomial families of polynomially bounded degree computed by polynomial-size arithmetic circuits, \\(\\mathsf{VNP}\\) the families obtained by summing a \\(\\mathsf{VP}\\) family over Boolean values of polynomially many extra variables, and the conjecture is that they differ, equivalently that the permanent needs superpolynomial arithmetic circuits. The claimed bound is superpolynomial but far from exponential, and the release is explicit that it leaves P against NP untouched. The artifacts are a paper whose author line is Claude (Anthropic) and a Lean 4 development in the vp-vnp folder of the anthropics/formal-math repository, with Statement.lean importing only Mathlib and stating the main theorem, its approximating-circuit version and the two class separations, and a Comparator challenge checked by a second independently written kernel, nanoda. Appendix Q of the paper tabulates which Lean declaration corresponds to each numbered statement and where they differ. A concurrent OpenAI claim of the same separation landed about four hours later, by a different route, and neither cites the other.",
+    "novelty_check": "The conjecture dates to Valiant's 1979 STOC paper and has stood since. No prior claimed proof is in this registry, which held no entry on Valiant's classes before this one. The priority question here is not against the old literature but against a concurrent claim: OpenAI's manuscript \"Paths, trees and grids separate Valiant's hierarchy\", dated 24 November 2026, proves \\(\\mathsf{VP} \\ne \\mathsf{VNP}\\) over every field from a state sum on a square grid with a bound of \\(n^{\\Omega((\\log n)^{1/12})}\\), and a companion, \"Circuit lower bounds for Hamiltonian cycle and the permanent\", gives \\(\\exp(c(\\log N)^2/(\\log\\log N)^2)\\) for the same two polynomials this paper treats. Both were read at commit 3344da5 on 2026-11-30 and are part of the release covered by 2026-10-06-openai-math-collection, with their own Lean scope document (family 379). Anthropic's commit was merged on 23 November at 21:43 UTC and OpenAI's on 24 November at 01:30 UTC, so which proof came first is unsettled, and neither has been checked.",
+    "caveats": "Graded claimed, and the reason is stronger than the usual absence of review. The repository's README states that no machine checks that Statement.lean says what is claimed, so the Lean check establishes that some theorems are proved, not that they are the theorems in the title; the registry's formal grade needs the second thing. The same README says the paper and the formalization were both written by AI models and no human mathematician has read the proof, and Appendix Q's judgement of whether the formal statements say what is meant was made, per vibemathed, by AI readers. Nobody outside Anthropic has reviewed any of it. Remark N.6, on determinantal complexity, is not formalized. The concurrent OpenAI claim is unreconciled with this one; if both are correct they are independent proofs of the same theorem within four hours, and if either is wrong that is the more likely explanation for the coincidence. The model is unreleased and unnamed, so nothing about its provenance can be checked, and no human author is named who could be asked. Autonomy is ai-led rather than autonomous, following the treatment of the other lab-internal releases here such as 2026-10-26-eth-refuted-claude and 2026-10-06-openai-math-collection: the disclosure says the result was discovered by an internal research Claude model but says nothing about whether the run was unsteered, so the strictest defensible reading is not autonomous.",
+    "independent_checks": [
+      {
+        "who": "vibemathed.com statement audit",
+        "url": "https://vibemathed.com/problem/valiant-s-conjecture-mathsf-vp-ne-mathsf-vnp-over-every-field",
+        "outcome": "At commit 918c8e2 on 2026-11-29, read Statement.lean in full and found MainTheorem, MainTheoremApprox, Separation and SeparationClosure stating the headline with no added hypothesis and nothing vacuous; a grep of all 324 Lean files found sorry only in Challenge.lean and no axiom declarations, native_decide, implemented_by, unsafe, opaque or extern; the repository's own CI run on that commit passed lake build and the Comparator step. Not rebuilt, and the statement is not independently anchored, which the audit summarises as Lean-checked, not Lean-verified."
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "valiant-s-conjecture-mathsf-vp-ne-mathsf-vnp-over-every-field",
+        "url": "https://vibemathed.com/problem/valiant-s-conjecture-mathsf-vp-ne-mathsf-vnp-over-every-field",
+        "note": "Recorded there as a candidate with review pending, verification Lean-checked with the statement unaudited."
+      },
+      {
+        "registry": "mathdb",
+        "id": "333990",
+        "title": "Valiant's VP versus VNP conjecture",
+        "url": "https://mathdb.com/p/333990/valiant-s-vp-versus-vnp-conjecture",
+        "note": "Listed as open as of 2026-11-30; neither this claim nor OpenAI's concurrent one is recorded there."
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub: anthropics/formal-math, the vp-vnp folder at the cited commit",
+        "url": "https://github.com/anthropics/formal-math/tree/918c8e2778aee18b0283dc5a33ed39ab3cd63a96/vp-vnp",
+        "kind": "research"
+      },
+      {
+        "label": "VP is not equal to VNP over every field, by Claude (Anthropic), paper PDF",
+        "url": "https://github.com/anthropics/formal-math/blob/918c8e2778aee18b0283dc5a33ed39ab3cd63a96/vp-vnp/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "Statement.lean: the formal definitions and theorem statements, Mathlib imports only",
+        "url": "https://github.com/anthropics/formal-math/blob/918c8e2778aee18b0283dc5a33ed39ab3cd63a96/vp-vnp/Statement.lean",
+        "kind": "research"
+      },
+      {
+        "label": "OpenAI: Paths, trees and grids separate Valiant's hierarchy, the concurrent claim",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf",
+        "kind": "challenge"
+      },
+      {
+        "label": "vibemathed: Valiant's conjecture over every field",
+        "url": "https://vibemathed.com/problem/valiant-s-conjecture-mathsf-vp-ne-mathsf-vnp-over-every-field",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "algebraic-complexity",
+      "circuit-lower-bounds",
+      "arithmetic-circuits",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-11-30"
+  },
+  {
+    "id": "2026-11-25-oridtp-dual-target-peptides",
+    "title": "Dual-target peptides designed de novo by ORIDTP, tested in obese, diabetic and tumour-bearing mice",
+    "claim": "Tencent's ORIDTP platform designed peptides that hit two receptors at once: six GLP-1 and glucagon receptor co-agonists beat the strongest natural binder of each receptor in bioactivity, the lead peptide produced substantial weight loss and glycaemic improvement in obese and diabetic mice without signs of nausea or aversion, and the same platform designed, zero-shot, dual inhibitors of the unrelated checkpoints PD-1 and CTLA-4, of which 8 of 15 blocked both and the best suppressed tumour volume by 94.2% in checkpoint knock-in mice.",
+    "field": "medicine",
+    "date": "2026-11-25",
+    "lab": "Tencent AI for Life Sciences Lab, with Shenzhen University of Advanced Technology and collaborators",
+    "model": "ORIDTP, a peptide design platform combining a diffusion generator (PepDif) with single-target knowledge transfer and dual-target reinforcement learning (PepDRL)",
+    "humans": [
+      "Tianxu Lv",
+      "Bing He",
+      "Lei Guan",
+      "Jianhua Yao",
+      "Ting Li",
+      "Jun Lu"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "search-scaffold",
+    "detail": "A peptide that modulates two targets at once is attractive for complex disease but hard to design, because success rates are low and potency usually suffers. ORIDTP addresses that by transferring what it learns about each target separately and then optimizing against both under reinforcement learning, in design rounds that take experimental results back as feedback: fifteen candidates were tested in each of five rounds for the metabolic programme, which started from a 276.2 nM reference. The designed GLP-1 and glucagon receptor co-agonists were assayed in receptor-expressing cells, and the lead, GA-Dual.R5.S3, was compared head to head in diet-induced obese mice against semaglutide and mazdutide at ten times its dose, and tested in db/db mice. The second programme is the stronger evidence for the platform rather than the molecule: without retraining on either target, ORIDTP designed peptides against PD-1 and CTLA-4, two structurally and mechanistically unrelated immune checkpoints, and of 15 synthesized, 8 blocked both interactions and 3 showed antitumour activity in mice carrying human checkpoint knock-ins. The paper was received in June 2025 and accepted in October 2026.",
+    "novelty_check": "Europe PMC, 2026-11-30. Machine-learning design of GLP-1 and glucagon receptor dual agonists is not new: a 2024 Nature Chemistry paper reports machine learning designing new GCGR and GLP-1R dual agonists with enhanced potency, and there is a 2025 preprint on blind de novo design of dual cyclic peptide agonists for the same pair, alongside AI-designed long-acting single-target GLP-1 agonists in 2025 and an open-source generative triple agonist in 2025. A title search for dual-target peptide design returns only two other records, an AI-designed HDAC6 and EZH2 dual-target peptide inhibitor in 2026 and a 2019 bifunctional fusion protein. So the claim to novelty is not dual-target peptide design as such, nor these receptors, but the reported potency relative to the natural ligands and the zero-shot transfer of the same platform to an unrelated checkpoint pair. Neither of those was checked against the literature here. This registry's neighbouring entries are generative design pipelines in other modalities: 2026-04-23-synthecin, 2026-10-26-pythia-full-length-antibodies and 2026-10-20-claude-scorpion-toxin-binders.",
+    "caveats": "Preclinical throughout: mice, no human data, and for the oncology arm a knock-in model chosen so human checkpoint blockers work in it. The entry is written from the abstract, the author list and affiliations, the figure captions and the declarations on the Nature article page; the full text is paywalled, so the methods, the per-peptide potency figures, the synthesis and screening counts behind the headline hit rates, and the verbatim AI-disclosure language were not read. The reported comparison against the strongest natural binders is the authors' own framing of their assay results, not an independent benchmark, and the 8-of-15 and 6-peptide figures are hit rates over candidate sets the platform itself chose, so they are not unbiased estimates of its precision. The lead metabolic peptide was compared with semaglutide and mazdutide at a tenth of their dose, which flatters a potency comparison and says nothing about durability or safety margins. The work is the developer's own: fourteen of the authors are at Tencent's AI for Life Sciences Lab or its collaborating institutions, four are named on three patent applications filed by Tencent on this work, and the wet-lab experiments were run with support from a contract research organisation. Model weights and processed data are on Zenodo and the source code is in Tencent's ori repository, which is more than most entries here can say. Autonomy is search-scaffold rather than ai-led: humans chose the targets, the assays and which candidates to synthesize, and the design ran inside a human-built loop with experimental feedback, the same shape as the other generative-design entries in this registry.",
+    "sources": [
+      {
+        "label": "Nature: De novo design of high-potency dual-target therapeutic peptides with ORIDTP",
+        "url": "https://doi.org/10.1038/s41586-026-11338-1",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: TencentAI4S/ori, the ORIDTP source code",
+        "url": "https://github.com/TencentAI4S/ori/tree/master/projects/oridtp",
+        "kind": "research"
+      },
+      {
+        "label": "Zenodo: processed data and model weights",
+        "url": "https://doi.org/10.5281/zenodo.15597537",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "peptide-design",
+      "drug-discovery",
+      "glp-1",
+      "immune-checkpoint",
+      "reinforcement-learning",
+      "generative-model",
+      "preclinical",
+      "in-vivo",
+      "construction"
+    ],
+    "added": "2026-11-30"
+  },
+  {
+    "id": "2024-11-27-sepsis-immunoscore",
+    "title": "Sepsis ImmunoScore, the first FDA-authorized AI tool for sepsis, developed and validated",
+    "claim": "In 3,457 adults with a blood culture ordered at five US hospitals, the Sepsis ImmunoScore, the first AI software the FDA authorized for identifying patients at risk of sepsis, reached an area under the curve of 0.85 in development, 0.80 in internal validation and 0.81 in external validation for sepsis within 24 hours, and its four risk tiers tracked in-hospital mortality from 0.0% to 18.2%.",
+    "field": "medicine",
+    "date": "2024-11-27",
+    "lab": "Prenosis",
+    "model": "Sepsis ImmunoScore, authorized by the FDA under De Novo DEN230036",
+    "humans": [
+      "Akhil Bhargava",
+      "Carlos López-Espina",
+      "Bobby Reddy"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "Sepsis is time-critical and presents heterogeneously, which is why prediction tools proliferate and why none had been authorized for commercial use in the United States before this one. Adults suspected of infection, marked by a blood culture order, were enrolled prospectively at five US institutions between April 2017 and July 2022 and split into a development cohort of 2,366, an internal validation cohort of 393 and an external validation cohort of 698. The primary endpoint was the presence of sepsis by the Sepsis-3 definition within 24 hours of the test. Discrimination was 0.85 (0.83 to 0.87) in development, 0.80 (0.74 to 0.86) internally and 0.81 (0.77 to 0.86) externally. The output is grouped into four risk tiers with likelihood ratios of 0.1, 0.5, 2.1 and 8.3, and those tiers also separated in-hospital mortality in external validation, 0.0%, 1.9%, 8.7% and 18.2%, with similar gradients for length of stay, ICU admission, mechanical ventilation and vasopressor use within 24 hours. The FDA granted the De Novo request on 2 April 2024, creating the classification \"software device to aid in the prediction or diagnosis of sepsis\" under regulation 880.6316.",
+    "novelty_check": "Europe PMC, 2026-11-30, sepsis with FDA or ImmunoScore in the title: this paper is the development and validation report for the first such authorization, and the FDA's own De Novo record (DEN230036, granted 2024-04-02 to Prenosis) confirms there was no earlier device of this type, since the De Novo pathway exists precisely for devices with no predicate. Later work on the same tool is already appearing and is not covered by this entry: a 2026 JAMIA Open paper on improving its interpretability with SHAP values, a multicentre prospective evaluation of its additive predictive value in 2026, and a 2026 Diagnostics comparison against clinical scores and common biomarkers. This registry's existing sepsis entries are different systems: 2022-07-21-trews-sepsis-early-warning, 2021-06-21-epic-sepsis-model-v1 and 2026-02-02-epic-sepsis-model-v2.",
+    "caveats": "The developer's own study: the first four authors and many others are at Prenosis, which makes the device, and the work was funded by the Defense Threat Reduction Agency among others. External validation here means a site outside the development set within the same study, run by the same investigators, which is not independent validation in the sense this registry uses, so the grade stays at peer-reviewed rather than independent. The endpoints are discrimination and risk stratification, both surrogates: no patient outcome was changed by the tool in this study and nothing was randomised, so nothing here shows that using it helps. Enrolment is restricted to patients for whom a clinician already ordered a blood culture, a group already under suspicion, which raises the base rate and limits what the figures say about unselected admissions. A correction notice was published in NEJM AI on 19 November 2026 under a separate DOI; this registry could not read it, because NEJM AI refuses automated access, and reported accounts say it revises the data-availability statement so that the data collected for the study will not be made available to others. That has not been verified here and should be read directly before being relied on; if it is accurate, the study data are now explicitly unavailable to outside investigators, and no model weights are published either. Autonomy is ai-assisted: the score is a decision aid returned to clinicians, who make every diagnostic and treatment decision.",
+    "registrations": [
+      {
+        "registry": "fda-ai-devices",
+        "id": "DEN230036",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?ID=DEN230036",
+        "title": "Sepsis ImmunoScore",
+        "note": "De Novo granted 2024-04-02 to Prenosis, Inc., creating classification 880.6316, product code SAK, software device to aid in the prediction or diagnosis of sepsis. No predetermined change control plan authorized."
+      }
+    ],
+    "sources": [
+      {
+        "label": "NEJM AI: FDA-authorized AI/ML tool for sepsis prediction, development and validation",
+        "url": "https://doi.org/10.1056/AIoa2400867",
+        "kind": "research"
+      },
+      {
+        "label": "FDA: De Novo DEN230036 record for the Sepsis ImmunoScore",
+        "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?ID=DEN230036",
+        "kind": "research"
+      },
+      {
+        "label": "NEJM AI: correction notice of 19 November 2026 (not readable by this registry)",
+        "url": "https://doi.org/10.1056/AIx2601439",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "sepsis",
+      "early-warning",
+      "diagnosis",
+      "prospective",
+      "external-validation",
+      "fda-cleared"
+    ],
+    "added": "2026-11-30"
   }
 ]

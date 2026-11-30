@@ -9,6 +9,135 @@
   "favicon": "https://whataifound.org/assets/brand/favicon.svg",
   "items": [
     {
+      "id": "https://whataifound.org/finding/2026-11-30-screentrust-mri",
+      "url": "https://whataifound.org/finding/2026-11-30-screentrust-mri",
+      "title": "Randomised trial of supplemental MRI for women an AI flagged after a negative mammogram (ScreenTrustMRI)",
+      "content_text": "Of 59,810 women with a negative screening mammogram at Karolinska University Hospital, an AI model scored 4,555 (7.6%) as at high risk of a cancer the mammogram had missed; 1,315 of them joined the randomised comparison, and over 27 months delayed detection fell from 26 to 5 per 1,000 women in the group offered supplemental MRI.  Mammography misses cancers, and MRI finds more but is too scarce and expensive to offer everyone, so the question the trial asks is whether a model can pick the small group for whom supplemental MRI is worth it. AISmartDensity scores a mammogram by combining several kinds of image information into one risk estimate meant to reflect the chance that a clinically significant cancer is present and unseen. Women whose screen was read as negative but whose score was in the top band were offered trial participation and, on agreeing, randomised either to supplemental MRI or to routine screening alone. The primary endpoint, reported in this paper, is delayed detection at 27 months, defined as a cancer found between screening rounds, an invasive component larger than 15 mm, or spread to the lymph nodes. The trial's secondary endpoints were published first, in Nature Medicine in 2024: at a 6.9% selection threshold the AI score was nearly four times as efficient as traditional breast-density selection, 64 against 16.5 cancers detected per 1,000 MRI examinations, and most of the extra cancers were invasive. Among the women the model scored as low risk, who were not randomised, delayed detection was just under 3 per 1,000.  Lab: Karolinska Institutet and Karolinska University Hospital, with KTH Royal Institute of Technology. Model: AISmartDensity, a research tool with no regulatory approval, developed at KTH and SciLifeLab. Verification: Peer reviewed. Autonomy: AI-led.",
+      "date_published": "2026-11-30T00:00:00+00:00",
+      "date_modified": "2026-11-30T00:00:00+00:00",
+      "tags": [
+        "breast-cancer",
+        "screening",
+        "mammography",
+        "mri",
+        "risk-stratification",
+        "rct",
+        "prospective"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-11-29-ltaoc-halide-electrolyte",
+      "url": "https://whataifound.org/finding/2026-11-29-ltaoc-halide-electrolyte",
+      "title": "A halide solid electrolyte chosen by LLM literature mining and machine learning, then synthesized and cycled",
+      "content_text": "Large language models pulled hundreds of halide solid-electrolyte records out of more than 100 papers, a machine-learning regression model picked out cationic potential, lithium content and charge density as the features governing ionic conductivity and nominated aluminium as the best dopant, and the team then made the predicted material, LiTa0.9Al0.1O0.5Cl4.8, and ran it in all-solid-state cells.  Halide solid electrolytes combine high ionic conductivity with tolerance of high voltages, which makes them attractive for all-solid-state batteries, but their discovery has largely been trial and error and the structure-property relationships governing lithium transport are not well understood. The workflow here is a loop: language models read more than 100 published papers into a structured dataset of halide electrolytes, with the extraction checked for reliability and duplicates filtered; a regression model then related chemical features to measured conductivity and singled out three, cationic potential, lithium content and cationic charge density; screening metal-doped lithium-tantalum-oxychloride compositions against those features nominated aluminium; and the team synthesized the nominated composition and tested it. The reported material has higher room-temperature conductivity and lower activation energy than the undoped LiTaO0.5Cl5, with diffraction and electron microscopy indicating an amorphous matrix and spectroscopy and secondary ion mass spectrometry pointing to aluminium-oxygen-chlorine clustering, more lithium-chlorine coordination and transport along chlorine-terminated paths. In cells with a nickel-rich LiNi0.9Co0.05Mn0.05O2 cathode it supported long cycling at high loading. The authors present the repeatable loop, rather than the one composition, as the result.  Lab: Tianjin University, with the Institute of Chemistry of the Chinese Academy of Sciences and the University of Chinese Academy of Sciences. Model: Unnamed large language models for literature extraction, with a machine-learning regression model for conductivity; neither architecture is stated in the sources read here. Verification: Peer reviewed. Autonomy: Search scaffold.",
+      "date_published": "2026-11-29T00:00:00+00:00",
+      "date_modified": "2026-11-30T00:00:00+00:00",
+      "tags": [
+        "batteries",
+        "solid-electrolytes",
+        "materials-discovery",
+        "literature-mining",
+        "construction"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-11-25-minimal-absent-words-maw",
+      "url": "https://whataifound.org/finding/2026-11-25-minimal-absent-words-maw",
+      "title": "A Claude-designed algorithm computes genomic minimal absent words up to 186 times faster",
+      "content_text": "A single author reports that Claude designed, implemented, optimized, validated and benchmarked a new algorithm for the minimal absent words of a genome, and wrote the paper, from 49 prompts and 4 to 8 hours of his time: it reproduces his 2015 human-genome result exactly, all 8,377,095,148 minimal absent words, in 29 seconds, and is 49 times faster than the fastest earlier program he could run and 186 times faster than the software used in 2015.  A minimal absent word of a sequence is a string that does not occur in it although all of its proper substrings do, and the set of them has been used to compare genomes since 2009. The author's own 2015 study needed several days on a one-terabyte supercomputer to get the length distribution of the minimal absent words of the 12-gigabase Norway spruce genome and its reverse complement; the new program, mawmetal, does it in under four minutes on a laptop with 32 GB of memory, and lists all of them in seven. On the human genome it reproduces the 2015 distribution exactly, all 8,377,095,148 of them, in 29 seconds. The work took about five days of the author's spare time across ten Claude Code sessions, some in parallel, on a 20 dollar monthly subscription; the author states he wrote no code and no prose, and that his part was to choose the problem, ask questions, object and set priorities. The gain is attributed not to asymptotics but to fitting the algorithm to the unified-memory GPU of Apple Silicon: the paper's own retrospective is that ten years of hardware bought a factor of 2 to 7 and asymptotically better algorithms little more. Every program the author could obtain and build was benchmarked on four laptops from 2012 to 2023, among them the MAW suite, bwtman and the 2009 reference implementation, redistributed with its author's permission so the comparison can be rerun.  Lab: iProov Sweden / Trälhavet Technologies. Model: Claude Opus 5.5 through Claude Code, at xhigh effort with adaptive thinking; an unrecorded model in an initial claude.ai web conversation. Verification: Author verified. Autonomy: AI-led.",
+      "date_published": "2026-11-25T00:00:00+00:00",
+      "date_modified": "2026-11-30T00:00:00+00:00",
+      "tags": [
+        "bioinformatics",
+        "genomics",
+        "algorithms",
+        "gpu",
+        "computation"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-11-25-oridtp-dual-target-peptides",
+      "url": "https://whataifound.org/finding/2026-11-25-oridtp-dual-target-peptides",
+      "title": "Dual-target peptides designed de novo by ORIDTP, tested in obese, diabetic and tumour-bearing mice",
+      "content_text": "Tencent's ORIDTP platform designed peptides that hit two receptors at once: six GLP-1 and glucagon receptor co-agonists beat the strongest natural binder of each receptor in bioactivity, the lead peptide produced substantial weight loss and glycaemic improvement in obese and diabetic mice without signs of nausea or aversion, and the same platform designed, zero-shot, dual inhibitors of the unrelated checkpoints PD-1 and CTLA-4, of which 8 of 15 blocked both and the best suppressed tumour volume by 94.2% in checkpoint knock-in mice.  A peptide that modulates two targets at once is attractive for complex disease but hard to design, because success rates are low and potency usually suffers. ORIDTP addresses that by transferring what it learns about each target separately and then optimizing against both under reinforcement learning, in design rounds that take experimental results back as feedback: fifteen candidates were tested in each of five rounds for the metabolic programme, which started from a 276.2 nM reference. The designed GLP-1 and glucagon receptor co-agonists were assayed in receptor-expressing cells, and the lead, GA-Dual.R5.S3, was compared head to head in diet-induced obese mice against semaglutide and mazdutide at ten times its dose, and tested in db/db mice. The second programme is the stronger evidence for the platform rather than the molecule: without retraining on either target, ORIDTP designed peptides against PD-1 and CTLA-4, two structurally and mechanistically unrelated immune checkpoints, and of 15 synthesized, 8 blocked both interactions and 3 showed antitumour activity in mice carrying human checkpoint knock-ins. The paper was received in June 2025 and accepted in October 2026.  Lab: Tencent AI for Life Sciences Lab, with Shenzhen University of Advanced Technology and collaborators. Model: ORIDTP, a peptide design platform combining a diffusion generator (PepDif) with single-target knowledge transfer and dual-target reinforcement learning (PepDRL). Verification: Peer reviewed. Autonomy: Search scaffold.",
+      "date_published": "2026-11-25T00:00:00+00:00",
+      "date_modified": "2026-11-30T00:00:00+00:00",
+      "tags": [
+        "peptide-design",
+        "drug-discovery",
+        "glp-1",
+        "immune-checkpoint",
+        "reinforcement-learning",
+        "generative-model",
+        "preclinical",
+        "in-vivo",
+        "construction"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-11-23-vp-vnp-separation",
+      "url": "https://whataifound.org/finding/2026-11-23-vp-vnp-separation",
+      "title": "VP and VNP claimed separated over every field by an internal Anthropic model",
+      "content_text": "A paper credited to Claude, with no human author, claims that over every field the Hamiltonian cycle polynomial, and the permanent outside characteristic 2, need more than m^(c(log₂ m)^(1/3)) gates, so VP ≠ VNP and VNP is not contained in the closure of VP; the repository's own README says both the paper and its Lean proof were written by AI models and that no human mathematician has checked them.  Valiant posed the question in 1979: VP is the class of polynomial families of polynomially bounded degree computed by polynomial-size arithmetic circuits, VNP the families obtained by summing a VP family over Boolean values of polynomially many extra variables, and the conjecture is that they differ, equivalently that the permanent needs superpolynomial arithmetic circuits. The claimed bound is superpolynomial but far from exponential, and the release is explicit that it leaves P against NP untouched. The artifacts are a paper whose author line is Claude (Anthropic) and a Lean 4 development in the vp-vnp folder of the anthropics/formal-math repository, with Statement.lean importing only Mathlib and stating the main theorem, its approximating-circuit version and the two class separations, and a Comparator challenge checked by a second independently written kernel, nanoda. Appendix Q of the paper tabulates which Lean declaration corresponds to each numbered statement and where they differ. A concurrent OpenAI claim of the same separation landed about four hours later, by a different route, and neither cites the other.  Lab: Anthropic. Model: Internal research Claude model, not named or versioned in the release. Verification: Claimed. Autonomy: AI-led.",
+      "date_published": "2026-11-23T00:00:00+00:00",
+      "date_modified": "2026-11-30T00:00:00+00:00",
+      "tags": [
+        "algebraic-complexity",
+        "circuit-lower-bounds",
+        "arithmetic-circuits",
+        "lean",
+        "argument"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-11-20-navier-stokes-unforced-blowup",
+      "url": "https://whataifound.org/finding/2026-11-20-navier-stokes-unforced-blowup",
+      "title": "Finite-time blowup claimed for the unforced three-dimensional Navier-Stokes equations",
+      "content_text": "Levent Alpoge and Tristan Buckmaster, using Anthropic models throughout, claim smooth compactly supported divergence-free data on ℝ³ and smooth periodic data on the torus whose solutions of the Navier-Stokes equations with no external force blow up in finite time, which would disprove alternatives (A) and (B) of the Clay Millennium problem; the Lean theorems are conditional on the existence of a self-similar profile, which rests on a certificate not yet released.  This is the unforced regularity question, alternatives (A) and (B) in Fefferman's problem description, and so the part of the Clay problem that the phrase is usually taken to name; the registry's existing entry 2026-09-08-navier-stokes-forced-blowup settles the breakdown alternatives (C) and (D), which permit a smooth external force. The claimed solutions converge in self-similar variables to a backward discretely self-similar solution and blow up at its rate, (T − t)^(−1/4) in Ḣ¹. The route is the one long expected for this problem: build an approximate discretely self-similar profile numerically, then convert it into an exact one by rigorous perturbation theory. That conversion runs through a certificate, a finite collection of functions and numbers satisfying explicit inequalities; the paper gives the certificate's SHA-256 hash and says it will be released. The Lean package proves that such a profile, or data meeting the certificate conditions stated in Appendix B, gives blowup on space and on the torus, and it contains no data at all. Terence Tao, writing the same day, described the work as generated with heavy AI usage, said the general strategy is broadly clear and the paper technically human-readable, and added that more work is needed to turn it into a professionally written proof. A companion result from the same authors with Matei Coiculescu, a human-readable proof of unforced three-dimensional Euler blowup, was released alongside it and is not yet an entry here.  Lab: Independent. Model: Claude (Anthropic models; the paper names no version). Verification: Claimed. Autonomy: Collaborative.",
+      "date_published": "2026-11-20T00:00:00+00:00",
+      "date_modified": "2026-11-30T00:00:00+00:00",
+      "tags": [
+        "fluid-dynamics",
+        "partial-differential-equations",
+        "singularity-formation",
+        "millennium-prize",
+        "lean",
+        "argument"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-11-12-mols-lower-bounds-33-orders",
+      "url": "https://whataifound.org/finding/2026-11-12-mols-lower-bounds-33-orders",
+      "title": "New lower bounds on mutually orthogonal Latin squares at 33 orders, machine-checked in Lean",
+      "content_text": "GPT-6 Astra found sets of mutually orthogonal Latin squares that improve the known lower bound on N(n), the largest number of mutually orthogonal Latin squares of order n, at 33 values of n from 22 to 494, and a separate author's Lean 4 development later re-checked every one of the 33 bounds against definitions copied from Google DeepMind's formalization.  A Latin square of order n is an n × n array over n symbols with no symbol repeated in a row or a column, and two are orthogonal when superimposing them yields each ordered pair of symbols exactly once. N(n) is the largest size of a mutually orthogonal set, and for most n that are not prime powers the gap between the known upper and lower bounds is wide, so progress comes from exhibiting larger explicit sets at particular orders. The reference point is the 2024 compilation of Miller, Abel, Valkov and Fraser, which this paper improves at 33 orders using established machinery: difference matrices, quasi-difference matrices, orthogonal arrays and projective planes. The highlight is 4 mutually orthogonal squares of order 22, which with earlier results gives N(n) ≥ 4 for every n > 10. The model was used in two modes, long ChatGPT Pro conversations and 12-hour autonomous Codex runs at its highest reasoning effort, and the paper prints all of the prompts in an appendix. The separate Lean 4 development, by David I. Goldstick, re-checks every square and every pair in the kernel: rows and columns by bit masks and the pigeonhole principle, and orthogonality by constructing for each row the row carrying the entry of one square at the position given by the other, proving that construction correct, and checking that those rows have distinct entries in every column.  Lab: Independent. Model: GPT-6 Astra (OpenAI), through ChatGPT Pro and the Codex harness; Claude Opus 5.5 for a separate reconstruction of the constructions. Verification: Formally verified. Autonomy: AI-led.",
+      "date_published": "2026-11-12T00:00:00+00:00",
+      "date_modified": "2026-11-30T00:00:00+00:00",
+      "tags": [
+        "combinatorics",
+        "latin-squares",
+        "design-theory",
+        "lean",
+        "formalization",
+        "construction"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2024-11-27-sepsis-immunoscore",
+      "url": "https://whataifound.org/finding/2024-11-27-sepsis-immunoscore",
+      "title": "Sepsis ImmunoScore, the first FDA-authorized AI tool for sepsis, developed and validated",
+      "content_text": "In 3,457 adults with a blood culture ordered at five US hospitals, the Sepsis ImmunoScore, the first AI software the FDA authorized for identifying patients at risk of sepsis, reached an area under the curve of 0.85 in development, 0.80 in internal validation and 0.81 in external validation for sepsis within 24 hours, and its four risk tiers tracked in-hospital mortality from 0.0% to 18.2%.  Sepsis is time-critical and presents heterogeneously, which is why prediction tools proliferate and why none had been authorized for commercial use in the United States before this one. Adults suspected of infection, marked by a blood culture order, were enrolled prospectively at five US institutions between April 2017 and July 2022 and split into a development cohort of 2,366, an internal validation cohort of 393 and an external validation cohort of 698. The primary endpoint was the presence of sepsis by the Sepsis-3 definition within 24 hours of the test. Discrimination was 0.85 (0.83 to 0.87) in development, 0.80 (0.74 to 0.86) internally and 0.81 (0.77 to 0.86) externally. The output is grouped into four risk tiers with likelihood ratios of 0.1, 0.5, 2.1 and 8.3, and those tiers also separated in-hospital mortality in external validation, 0.0%, 1.9%, 8.7% and 18.2%, with similar gradients for length of stay, ICU admission, mechanical ventilation and vasopressor use within 24 hours. The FDA granted the De Novo request on 2 April 2024, creating the classification \"software device to aid in the prediction or diagnosis of sepsis\" under regulation 880.6316.  Lab: Prenosis. Model: Sepsis ImmunoScore, authorized by the FDA under De Novo DEN230036. Verification: Peer reviewed. Autonomy: AI-assisted.",
+      "date_published": "2024-11-27T00:00:00+00:00",
+      "date_modified": "2026-11-30T00:00:00+00:00",
+      "tags": [
+        "sepsis",
+        "early-warning",
+        "diagnosis",
+        "prospective",
+        "external-validation",
+        "fda-cleared"
+      ]
+    },
+    {
       "id": "https://whataifound.org/finding/2026-11-26-twisted-paraproducts-banach-range",
       "url": "https://whataifound.org/finding/2026-11-26-twisted-paraproducts-banach-range",
       "title": "Bounds for higher-dimensional twisted paraproducts in the full open Banach range, machine-checked in Lean",
