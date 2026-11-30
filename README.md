@@ -14,15 +14,26 @@ record, marked as such.
 
 ## Quick start
 
-Requires Python 3 (Node only for the parity check and the `api/` tests).
+Python 3 runs the build. Node is needed to build output you intend to commit, and for the
+`api/` tests.
 
 ```bash
 git clone https://github.com/yigitisik/whataifound.git
 cd whataifound
+npm ci                            # before build.py: see below
 python3 scripts/build.py          # regenerate the site from data/entries.json
 python3 scripts/serve.py          # http://localhost:8000  (--lan for phone testing)
-npm ci && npm test                # the api/ unit tests
+npm test                          # the api/ unit tests
 ```
+
+**Run `npm ci` before a build you mean to commit.** Two of `build.py`'s steps degrade
+instead of failing when Node or terser is missing, and one of them drifts: `build-js.mjs`
+reuses the committed `js/*.js` and says so, while `build-site.py` has already written a
+per-entry table into `js/contribute.src.js`, so the source ends up ahead of the minified
+copy pages actually load. The build still reports success and every local verifier passes,
+because none of them reads `js/*.js`; CI then rebuilds and fails on the drift. This has
+happened (PR #39). `build-math.mjs` degrades more safely, reusing the committed
+`data/math.json`, which is only wrong if a formula changed.
 
 `serve.py` reproduces the clean URLs and 404 page Vercel serves in production. The static site has
 no tests, because it has no build to get wrong: `build.py` regenerates it and CI fails on any
@@ -48,18 +59,23 @@ Derived pages keep no list by hand: `/review` is every entry with no `independen
 contributor roll comes from the `reviewers` and `contributors` fields plus `CITATION.cff`, and a
 lab needs `HUB_MIN_ENTRIES` (3) entries before it gets a hub.
 
-`build.py` runs three generators (`build-site.py`, `build-feed.py`, `build-schema.py`) and then
-four verifiers (`verify-parity.py`, `verify-doors.py`, `check-integrity.py`, `check-mobile.py`). A
-failing step stops the run, so a bad entry never reaches a commit. Validation rejects a missing
-required field, an unknown grade or source `kind`, a malformed date, a duplicate or non-URL-safe
-`id`, a bad `youtube_id`, a non-`http(s)` URL, or an entry graded above `claimed` with no
-`research` source.
+`build.py` typesets the formulas first (`build-math.mjs`, when Node is present), then runs five
+generators (`build-site.py`, `build-css.py`, `build-js.mjs`, `build-feed.py`,
+`build-schema.py`) and four verifiers (`verify-parity.py`, `verify-doors.py`,
+`check-integrity.py`, `check-mobile.py`). A failing step stops the run, so a bad entry never
+reaches a commit. Validation rejects a missing required field, an unknown grade or source
+`kind`, a malformed date, a duplicate or non-URL-safe `id`, a bad `youtube_id`, a
+non-`http(s)` URL, or an entry graded above `claimed` with no `research` source.
 
 Three scripts run outside every build, because they hit the network or need a renderer:
 `check-links.py` (CI runs it on PRs touching the data, and weekly), `check-registries.py`
 (suggests cross-links to Palomar, vibemathed and ProofAtlas; it prints candidates and
-never writes one. MathDB records are found by hand, since it no longer serves scripted
-requests) and `build-icons.py` (run deliberately; outputs are committed).
+never writes one) and `build-icons.py` (run deliberately; outputs are committed).
+
+MathDB is not pooled by `check-registries.py` because its problem pages and its sitemap
+answer 403 to scripted requests, so there is nothing to build an index from. Its search API
+is still open, though, and is the quickest way to find the id a `registrations` row needs:
+`https://mathdb.com/api/search?q=<query>` returns JSON whose `number` is that id.
 
 Entries can cite the record another project keeps for the same result, through `registrations`.
 Each cited project states what its record establishes, which is not the same thing in each case:
@@ -85,8 +101,9 @@ in every generated file. Edit `data/entries.json` and rebuild.
 ```
 whataifound/
 ├── index.html              # registry: SEO head, JSON-LD, pre-rendered hero, reports, entries
-├── *.html                  # methodology · review · contributors · visuals · account
-│                           # contribute · admin · privacy · 404 (self-contained)
+├── *.html                  # methodology · review · contributors · visuals · registries
+│                           # developers · contact · account · signin · contribute
+│                           # admin · privacy · 404 (self-contained)
 ├── styles.src.css          # all styles; edit this one
 ├── styles.css              # GENERATED from styles.src.css (minified); what every page links
 ├── js/                     # browser scripts, nothing bundled: edit <name>.src.js;
@@ -102,12 +119,14 @@ whataifound/
 ├── finding/ topic/ lab/    # one page each, generated
 ├── assets/                 # brand/ · fonts/ · external-logos/
 ├── scripts/                # authoring toolchain, not deployed. build.py runs the rest
-├── docs/                   # SCHEMA · ARCHITECTURE · CONTRIBUTING · SETUP · entry.schema.json
-├── .github/                # workflows (integrity, rebuild, drift, link rot) + issue templates
+├── docs/                   # SCHEMA · ARCHITECTURE · CONTRIBUTING · SETUP
+├── .github/                # workflows (build + drift, link rot, rebuild bot, PR comment,
+│                           # deployment cleanup) + issue templates
 ├── vercel.json             # clean URLs, cache + security headers
 ├── robots.txt              # allows AI crawlers; points at sitemap + llms.txt
-└── generated at the root   # llms.txt · sitemap.xml · feed.xml · feed.json · favicon.ico
-                            # · apple-touch-icon.png · site.webmanifest
+└── generated at the root   # llms.txt · sitemap.xml · feed.xml · feed.json · openapi.json
+                            # · entry.schema.json (served from the root: it is the declared
+                            # $id) · favicon.ico · apple-touch-icon.png · site.webmanifest
 ```
 
 ## Front end
@@ -115,10 +134,10 @@ whataifound/
 No bundler, no framework, no runtime external requests. `styles.css` plus one script per page role:
 `chrome.js` (every page: theme switcher, account control, shared helpers), `app.js` (`/` and
 `/visuals`: URL state, search, filters, sort, charts), `entry.js` (finding pages), `signals.js`
-(finding pages + `/review`), and `account.js` / `contribute.js` / `admin.js` on their own pages.
-The split is by what a page actually needs: the theme switcher used to live in `app.js`, which
-loads on two of the seven page types, so five of them shipped a stored theme with no way to change
-it. That is why `chrome.js` exists.
+(finding pages + `/review`), and `account.js` / `contribute.js` / `admin.js` / `signin.js` on
+their own pages. The split is by what a page actually needs: the theme switcher used to live in
+`app.js`, which loaded on two page types out of seven at the time, so the rest shipped a stored
+theme with no way to change it. That is why `chrome.js` exists.
 
 - **Every view is a URL.** `q`, `field`, `lab`, `ver`, `aut`, `tag`, `sort` and `view` round-trip
   through the query string, so any view can be linked, bookmarked and stepped through with the back

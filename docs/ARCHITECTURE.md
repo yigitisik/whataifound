@@ -120,8 +120,8 @@ there is no include mechanism in plain static HTML, and the alternatives do not 
 **So the diff is made cheap to read instead.** Two things do that:
 
 `.gitattributes` marks `finding/`, `topic/`, `lab/` and the feeds `linguist-generated=true`,
-so GitHub collapses them behind "Load diff" and a chrome PR presents as the nine files
-somebody actually wrote. `index.html` is deliberately **not** marked: a quarter of it is
+so GitHub collapses them behind "Load diff" (345 of the 490 tracked files, as of November
+2026) and a chrome PR presents as the handful of files somebody actually wrote. `index.html` is deliberately **not** marked: a quarter of it is
 hand-written and outside the markers, which is exactly the region a smuggled payload would
 live in.
 
