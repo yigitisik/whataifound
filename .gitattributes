@@ -3,8 +3,8 @@
 # The site is served from the committed files, and check-integrity.py runs on those bytes
 # *before* CI rebuilds them, so committing the output is what makes that check mean
 # anything (see docs/ARCHITECTURE.md). The cost is that a change to the shared header or
-# footer touches every generated page at once, and a reviewer has to find the nine files
-# that were actually written by hand among the seventy-four that were not.
+# footer touches every generated page at once, and a reviewer has to find the few files
+# that were actually written by hand among the hundreds that were not.
 #
 # linguist-generated collapses these behind "Load diff" in a pull request and drops them
 # from the language statistics. They stay in the diff, one click away, which is the point:

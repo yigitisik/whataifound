@@ -137,6 +137,7 @@ people's email addresses, and push to the repository as the App.
 | `GH_APP_PRIVATE_KEY` | step 4, the whole `.pem` | optional | **never** |
 | `GH_INSTALLATION_ID` | step 4 | optional | **never** |
 | `GH_REPO` | `yigitisik/whataifound` | optional | **never** |
+| `GH_BASE_BRANCH` | leave unset, which means `main` | optional | **never** |
 
 With nothing set on Preview, a preview is the static site with the header reporting that
 accounts are not configured, which is all a reviewer needs from it.
