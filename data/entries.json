@@ -8646,7 +8646,7 @@
     "model": "Unreleased internal OpenAI model, not named in the release",
     "verification": "claimed",
     "autonomy": "ai-led",
-    "detail": "The repository's README says the model was posed about 4,000 open problems during an evaluation, that each result used on average three hours of ChatGPT Pro thinking compute, and that the output was aggregated into families and filtered for significance; a family groups a principal result with companions, consequences or alternative proofs. The families claimed include the full Birch-Swinnerton-Dyer formula in Selmer corank at most one, the quasi-Riemann hypothesis, a negative answer to Hilbert's tenth problem over the rationals, the Unique Games Conjecture, \\(\\mathsf{L}=\\mathsf{RL}=\\mathsf{BPL}\\), matrix multiplication with exponent at most \\(9/4\\), Kakeya in three and four dimensions, nonamenability of Thompson's group F, isomorphism of the free group factors and Kadison's similarity conjecture, alongside dozens of counterexamples to named conjectures. Lean 4 formalizations are linked from 235 families; the formalization catalogue lists 162 papers whose main result is formalized and Comparator challenge files for checking the statements against permitted axioms. Ten families also come with abridged summaries of the model's reasoning. The README names two exceptions to the fixed procedure, the work on a zero-free region for the Riemann zeta function and the Hodge conjecture for CM abelian varieties, and says the write-up of the \\(\\Re s > 11/12\\) zero-free region was edited by humans for readability. On 2026-10-07 OpenAI withdrew three manuscripts after a sign error in 'Algebraicity of Weil classes on split abelian eightfolds' invalidated a cancellation argument used by two dependent papers, 'Algebraicity of Kuga-Satake Correspondences for K3 Surfaces' and 'The rational Hodge conjecture for products of K3 surfaces'; revised 14 others with proof repairs and corrected statements; and added formalizations, bringing the share of top-line results formalized, by its own count, to 300 of 719. At commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb the manuscript map links Lean from 242 families. External reports now include MathVet's model-assisted, pre-referee statement readings and Comparator records, and Carlos Toledo's cert-machine kernel checks and family-level statement readings. For example, for family 049, MathVet reports Comparator acceptance of AbhyankarSathaye on 2026-10-08 at OpenAI commit adc7f1241b42e322a6451854ab7e4b4c146bf78a; cert-machine reports Lean and nanoda acceptance on 2026-10-10 at fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb. These are reports about that individual challenge, not kernel verdicts on the whole paper or collection.",
+    "detail": "The repository's README says the model was posed about 4,000 open problems during an evaluation, that each result used on average three hours of ChatGPT Pro thinking compute, and that the output was aggregated into families and filtered for significance; a family groups a principal result with companions, consequences or alternative proofs. The families claimed include the full Birch-Swinnerton-Dyer formula in Selmer corank at most one, the quasi-Riemann hypothesis, a negative answer to Hilbert's tenth problem over the rationals, the Unique Games Conjecture, \\(\\mathsf{L}=\\mathsf{RL}=\\mathsf{BPL}\\), matrix multiplication with exponent at most \\(9/4\\), Kakeya in three and four dimensions, nonamenability of Thompson's group F, isomorphism of the free group factors and Kadison's similarity conjecture, alongside dozens of counterexamples to named conjectures. Lean 4 formalizations are linked from 235 families; the formalization catalogue lists 162 papers whose main result is formalized and Comparator challenge files for checking the statements against permitted axioms. Ten families also come with abridged summaries of the model's reasoning. The README names two exceptions to the fixed procedure, the work on a zero-free region for the Riemann zeta function and the Hodge conjecture for CM abelian varieties, and says the write-up of the \\(\\Re s > 11/12\\) zero-free region was edited by humans for readability. On 2026-10-07 OpenAI withdrew three manuscripts after a sign error in 'Algebraicity of Weil classes on split abelian eightfolds' invalidated a cancellation argument used by two dependent papers, 'Algebraicity of Kuga-Satake Correspondences for K3 Surfaces' and 'The rational Hodge conjecture for products of K3 surfaces'; revised 14 others with proof repairs and corrected statements; and added formalizations, bringing the share of top-line results formalized, by its own count, to 300 of 719. At commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb the manuscript map links Lean from 242 families. External reports now include MathVet's model-assisted, pre-referee statement readings and Comparator records, and Carlos Toledo's cert-machine kernel checks and family-level statement readings. For example, for family 049, MathVet reports Comparator acceptance of AbhyankarSathaye on 2026-10-08 at OpenAI commit adc7f1241b42e322a6451854ab7e4b4c146bf78a; cert-machine reports Lean and nanoda acceptance on 2026-10-10 at fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb. These are reports about that individual challenge, not kernel verdicts on the whole paper or collection. The release has grown since: history.md records two manuscripts added on 26 October (local smoothing for the wave equation, and the refutation of the Exponential Time Hypothesis), one on 23 November (VP and VNP are different) and nine on 24 November in two new families, 379 on Euclidean tensor geometry and 380 on strongly polynomial linear programming. Entries split from these are 2026-10-26-local-smoothing-all-dimensions, 2026-10-26-eth-refuted-openai, 2026-11-24-strongly-polynomial-linear-programming, 2026-11-24-polynomial-hirsch-conjecture-disproof, 2026-11-24-erdos-rado-sunflower-conjecture and 2026-11-24-matmul-exponent-lower-bound.",
     "novelty_check": "Read the README, the manuscript map CONTENTS.md and the Lean catalogue lean/formalization.yaml at commit adc7f1241b42e322a6451854ab7e4b4c146bf78a on 2026-10-07. Novelty was not checked family by family, which at this scale is beyond one entry; the families split out as their own entries carry their own checks, starting with the quasi-Riemann hypothesis and Kakeya, then Artin's primitive root conjecture, modularity over imaginary quadratic fields, the Borel conjecture in dimension four, the hyperinvariant subspace problem, the \\(O(3)\\) model, Barnette's conjecture, eventual categoricity and the \\(9/4\\) matrix multiplication bound. A Hacker News commenter cross-referenced the list against ProofAtlas's ranking of 500 open problems and counted about 90 claimed full resolutions, among them Hilbert's tenth problem over the rationals, Unique Games, Landau-Siegel zeros, Baum-Connes and Hadwiger's conjecture; that count was not reproduced here. OpenAI said on 2026-09-21, when the Advisory Group on Mathematics and AI was announced, that an internal model had resolved more than 100 open problems; the registry carries no entry for that statement, which came without manuscripts.",
     "caveats": "Graded claimed throughout. The external sources cited here report checker outcomes and attributed statement readings, not a completed human referee review of the collection. MathVet's readings remain pre-referee, and cert-machine separates its statement readings from its kernel certificates. The cited OpenAI catalogue recorded its own review status as unchecked. The README says plainly that some of the unformalized results could have issues. Where Lean exists it covers the main result of a paper rather than every claim in it, and the Comparator statements were written by OpenAI alongside the proofs, so whether each one says what the literature means by the named conjecture is a separate question for each family. A text search of the Lean library found no sorry and no axiom declarations, which is not a build and not a statement audit. The account of provenance is not checkable: the model is unreleased, a spokesperson told Scientific American that almost every result came from a single prompt to a single agent and then that some may have taken multiple attempts, and Andrew Sutherland told the magazine that one-shot claims should be treated as unverified until the model is released and the results replicated. The Advisory Group on Mathematics and AI, hosted at the Institute for Advanced Study, recommended on 2026-09-29 that labs publish the model name, prompts, a summarized chain of thought, the time taken and the estimated compute cost, and asked labs to stop testing advanced problems on proprietary models; the release gives average compute and ten reasoning summaries, not per-result prompts or costs, and Scientific American reports OpenAI saying it is not bound by the recommendations. Terence Tao has criticized the pace of releases of this kind, while Daniel Litt argued in the same article that withholding results would harm mathematics. Autonomy is graded ai-led rather than autonomous because humans chose the 4,000 problems, aggregated the output and applied the significance filter, and because the README names exceptions to the fixed procedure without describing them. This entry is a container for the release; individual families will diverge from its grades as checks land. The first withdrawals came within a day of release, on OpenAI's own initiative after a sign error, which shows both that the unformalized results can fail and that the company is correcting them. Of the 242 families cert-machine read at commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, it records 127 whose Lean statements match the headline OpenAI wrote for them, 100 narrower than that headline, 11 different from it and 4 stating only a supporting result, so a kernel acceptance and a faithful statement of the advertised claim are not the same thing, and that spread is the reason this entry stays a container. The unchecked self-assessment in the catalogue is the same one that keeps 2026-09-08-navier-stokes-forced-blowup at claimed. Two families have since been machine-checked outside the company, each carrying an independent Lean formalization registered at Palomar: the \\(L^3\\) bound for the trilinear Hilbert transform, family 086, recorded here as 2026-10-20-trilinear-hilbert-transform-lean, and the uniform interior gradient Hölder estimate for infinity-harmonic functions, recorded as 2026-10-29-infinity-harmonic-c1alpha-lean, to which the release itself attached no Lean proof.",
     "sources": [
@@ -8749,6 +8749,12 @@
         "kind": "correction",
         "note": "Recorded a second family machine-checked outside the company, the interior gradient Hölder estimate for infinity-harmonic functions, which the release itself left unformalized. No grade moved.",
         "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-10-29-000040&version=1"
+      },
+      {
+        "date": "2026-12-03",
+        "kind": "correction",
+        "note": "Recorded the manuscripts added on 26 October, 23 November and 24 November, including families 379 and 380, and pointed to the entries split from them. No grade moved.",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/history.md"
       }
     ],
     "contributors": [
@@ -9538,7 +9544,7 @@
     "autonomy": "ai-led",
     "detail": "Every improvement since Coppersmith and Winograd's 2.376 of 1990 has come from refining the laser method and has moved the third or fourth decimal place; this proof does not use that route. It works in Strassen's asymptotic spectrum, with tensor characters that add on direct sums, multiply on tensor products and are monotone under restriction. A Fourier-projection separation turns blocks that share variables on one leg into independent blocks, and applied to polynomial multiplication it gives a profile \\(P(a, b)\\) with \\(P(a, 3h + a - 1) \\ge 3P(a, h)\\) and \\(P(1, b) = b\\), which force \\(P(a, a) \\ge a^{4/3}\\); comparing with the interpolation bound gives \\(t \\le 3/4\\) for every character and hence \\(\\omega \\le 9/4\\). Two companions in the family give \\(\\omega < 2.258\\) and \\(\\alpha > 0.465\\) in characteristic zero, and \\(\\omega < 2.371054886006746\\) over every field. The result concerns the arithmetic exponent and says nothing about practical matrix sizes.",
     "novelty_check": "Read the manuscript's introduction and the Lean scope document at commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb on 2026-10-12. The previous published bound is 2.371177 from Dupont and colleagues in August 2026 (2026-08-17-matmul-exponent), which the manuscript cites. A separate 2.3710449 bound over every commutative ring, LeanMMBound, was pushed to its repository hours before this release (2026-10-07-matmul-exponent-2371045). No earlier claim near 2.25 was found.",
-    "caveats": "Graded formal because the Lean proof has been rebuilt and extended outside OpenAI, not on OpenAI's own catalogue, which records its review status as unchecked. Jeroen Zuiddam, who works on the asymptotic spectrum of tensors the proof relies on, published a derived repository on 2026-10-07 importing 143 of OpenAI's modules (99 unchanged) and proving the bound over every field, restating the arithmetic model and proving the infimum is not vacuous; its CI build passed and its README reports a Comparator replay with only the three standard axioms. Sela Navot's separate extension, written with GPT-6 Astra and GPT-6.1 Sol under Navot's direction, is registered on Palomar for every field and, since 2026-10-11, every ring; each implies the complex statement. Those checks certify the Lean statement, not the manuscript: the arithmetic model is one standard definition of the exponent, and nobody outside OpenAI is on record as having read the paper's argument. Scientific American, which interviewed Virginia Vassilevska Williams, whose group set several of the previous records, on the problem's importance, still described the bound as an unverified claim on 2026-10-08. Autonomy is graded ai-led for the same reasons as the other families split from this release.",
+    "caveats": "Graded formal because the Lean proof has been rebuilt and extended outside OpenAI, not on OpenAI's own catalogue, which records its review status as unchecked. Jeroen Zuiddam, who works on the asymptotic spectrum of tensors the proof relies on, published a derived repository on 2026-10-07 importing 143 of OpenAI's modules (99 unchanged) and proving the bound over every field, restating the arithmetic model and proving the infimum is not vacuous; its CI build passed and its README reports a Comparator replay with only the three standard axioms. Sela Navot's separate extension, written with GPT-6 Astra and GPT-6.1 Sol under Navot's direction, is registered on Palomar for every field and, since 2026-10-11, every ring; each implies the complex statement. Those checks certify the Lean statement, not the manuscript: the arithmetic model is one standard definition of the exponent, and nobody outside OpenAI is on record as having read the paper's argument. Scientific American, which interviewed Virginia Vassilevska Williams, whose group set several of the previous records, on the problem's importance, still described the bound as an unverified claim on 2026-10-08. Autonomy is graded ai-led for the same reasons as the other families split from this release. A later OpenAI manuscript claims the matching lower bound, so that the exponent would be exactly 9/4; that claim is entered separately as 2026-11-24-matmul-exponent-lower-bound, graded claimed, and does not affect the formal grade here, which covers the upper bound only.",
     "independent_checks": [
       {
         "who": "Jeroen Zuiddam (University of Amsterdam)",
@@ -12123,9 +12129,9 @@
     "year_posed": 1971,
     "verification": "claimed",
     "autonomy": "ai-led",
-    "detail": "Schönhage and Strassen conjectured in 1971 that multiplying \\(n\\)-bit integers needs on the order of \\(n \\log n\\) bit operations, and Harvey and van der Hoeven reached that bound in 2021. Family 109 of OpenAI's release claims an algorithm running in \\(O(n (\\log n)^{1-\\kappa})\\) with \\(\\kappa = 2^{-182}\\), exact at every input length on one fixed finite-alphabet Turing machine with finitely many one-dimensional tapes. The manuscript is dated 23 September 2026 and was published with the release of 6 October. Harvey's note of 20 October describes three closely related manuscripts, says the work builds directly on the 2021 algorithm, and reports that others had already lowered the exponent of \\(\\log n\\) to about 0.9983. He argues that the size of \\(\\kappa\\) is beside the point, since saving a power of \\(\\log n\\) is exponentially larger than any earlier improvement in this line.",
+    "detail": "Schönhage and Strassen conjectured in 1971 that multiplying \\(n\\)-bit integers needs on the order of \\(n \\log n\\) bit operations, and Harvey and van der Hoeven reached that bound in 2021. Family 109 of OpenAI's release claims an algorithm running in \\(O(n (\\log n)^{1-\\kappa})\\) with \\(\\kappa = 2^{-182}\\), exact at every input length on one fixed finite-alphabet Turing machine with finitely many one-dimensional tapes. The manuscript is dated 23 September 2026 and was published with the release of 6 October. Harvey's note of 20 October describes three closely related manuscripts, says the work builds directly on the 2021 algorithm, and reports that others had already lowered the exponent of \\(\\log n\\) to about 0.9983. He argues that the size of \\(\\kappa\\) is beside the point, since saving a power of \\(\\log n\\) is exponentially larger than any earlier improvement in this line. On 24 November 2026 a further OpenAI manuscript, 'The logarithmic exponent of integer multiplication on tapes', claimed a single multitape machine that multiplies in \\(n(1+\\log n)^{1/2+o(1)}\\) time and, under the variable-count Weak Exponential Time Hypothesis, a matching \\(\\Omega(n\\sqrt{\\log n})\\) lower bound, so that the optimal exponent of \\(\\log n\\) would be \\(1/2\\); it belongs to family 379 and is not graded separately here.",
     "novelty_check": "arXiv, 2026-10-29: abs:\"integer multiplication\" AND abs:\"log n\" returned 13 records, none before the release claiming a bound below \\(n \\log n\\). Harvey, coauthor of the 2021 record, treats the claim as new. Within this registry the release is recorded at 2026-10-06-openai-math-collection, whose headline list does not name this family; the matrix multiplication entries concern a different problem.",
-    "caveats": "Entered at claimed: the catalogue links no Lean formalization for family 109, and Harvey says that as far as he can tell none exists. His is the only expert assessment found, and it is explicitly tentative: he writes that he has not actually read the paper, that he tried and gave up, and that he instead asked Claude Fable 5.1 to explain it, reaching after two weeks of questions the tentative belief that the main result is possibly correct. He stresses that he has not checked the proof in any serious level of detail and that his confidence would rise greatly with a formalization whose statement a Lean expert had checked. That is a domain expert's informed reading through an AI intermediary, not a check of the proof. The claim is for the multitape Turing model, and Harvey notes that Boolean-circuit and Turing-machine versions of the exponent may differ. The reliability of the surrounding collection is part of the context: OpenAI withdrew three manuscripts from it on 7 October 2026 over a sign error and revised 14 others. Autonomy is ai-led on the strictest defensible reading, as for the other families split from this release: the README attributes the results to an unreleased internal model following a single procedure, while humans chose the problems and ran the release, and no human author is named.",
+    "caveats": "Entered at claimed: at entry the catalogue linked no Lean formalization for family 109, and Harvey said that as far as he could tell none existed. OpenAI's 24 November 2026 update added one, as the Comparator statement IntegerMultiplication.sub_nlogn_integer_multiplication in NearSquareRootMultiplication.lean under family 379; no outside rebuild of it has been reported, so the grade stays at claimed. His is the only expert assessment found, and it is explicitly tentative: he writes that he has not actually read the paper, that he tried and gave up, and that he instead asked Claude Fable 5.1 to explain it, reaching after two weeks of questions the tentative belief that the main result is possibly correct. He stresses that he has not checked the proof in any serious level of detail and that his confidence would rise greatly with a formalization whose statement a Lean expert had checked. That is a domain expert's informed reading through an AI intermediary, not a check of the proof. The claim is for the multitape Turing model, and Harvey notes that Boolean-circuit and Turing-machine versions of the exponent may differ. The reliability of the surrounding collection is part of the context: OpenAI withdrew three manuscripts from it on 7 October 2026 over a sign error and revised 14 others. Autonomy is ai-led on the strictest defensible reading, as for the other families split from this release: the README attributes the results to an unreleased internal model following a single procedure, while humans chose the problems and ran the release, and no human author is named.",
     "sources": [
       {
         "label": "OpenAI: Integer multiplication below n log n (PDF)",
@@ -12144,7 +12150,15 @@
       "integer-multiplication",
       "argument"
     ],
-    "added": "2026-10-29"
+    "added": "2026-10-29",
+    "revisions": [
+      {
+        "date": "2026-12-03",
+        "kind": "correction",
+        "note": "Recorded that OpenAI's 24 November update formalizes this bound in Lean as a Comparator statement, and that a new manuscript in family 379 claims a stronger bound with a conditional matching lower bound. No grade moved.",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/NearSquareRootMultiplication.lean"
+      }
+    ]
   },
   {
     "id": "2026-10-26-local-smoothing-all-dimensions",
@@ -12962,6 +12976,19 @@
         "kind": "regraded",
         "note": "Regraded from claimed to formal: the committee released OpenAI's Lean proof, and its 10 November assessment reports a clean rebuild, an axiom audit and Comparator passes against its own target. The claim is narrowed to pure Yang-Mills existence, without uniqueness or a mass gap.",
         "url": "https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf"
+      },
+      {
+        "date": "2026-12-03",
+        "kind": "correction",
+        "note": "Recorded the vibemathed record for this result as a registration. It cites the same assessment. No grade moved."
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "quantum-yang-mills-theory",
+        "url": "https://vibemathed.com/problem/quantum-yang-mills-theory",
+        "note": "Records OpenAI's claim as a partial result, existence without a mass gap or uniqueness, citing the Yang-Mills group's assessment."
       }
     ]
   },
@@ -13671,7 +13698,13 @@
       "lean",
       "construction"
     ],
-    "added": "2026-11-09"
+    "added": "2026-11-09",
+    "discussion": [
+      {
+        "label": "Hacker News: Finding faster quantum algorithms with agents and formal verification",
+        "url": "https://news.ycombinator.com/item?id=50731215"
+      }
+    ]
   },
   {
     "id": "2026-11-02-pherc-306b-first-letters",
@@ -15345,7 +15378,13 @@
       "gauge-theory",
       "computation"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "discussion": [
+      {
+        "label": "Hacker News: Claude solves two open problems in the physics of black holes",
+        "url": "https://news.ycombinator.com/item?id=50563148"
+      }
+    ]
   },
   {
     "id": "2026-11-07-spinless-modular-bootstrap-slope",
@@ -15381,7 +15420,13 @@
       "black-holes",
       "argument"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "discussion": [
+      {
+        "label": "Hacker News: Claude solves two open problems in the physics of black holes",
+        "url": "https://news.ycombinator.com/item?id=50563148"
+      }
+    ]
   },
   {
     "id": "2026-11-15-sharp-logarithmic-kakeya",
@@ -15472,7 +15517,13 @@
       "rust",
       "software-bugs"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "discussion": [
+      {
+        "label": "Hacker News: Aristotle expands into Rust",
+        "url": "https://news.ycombinator.com/item?id=50520270"
+      }
+    ]
   },
   {
     "id": "2026-06-24-ecg-biomarker-sudden-cardiac-death",
@@ -15689,6 +15740,10 @@
       {
         "label": "Lean Zulip: Discussion: Alpöge Proves the Riemann Hypothesis",
         "url": "https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis"
+      },
+      {
+        "label": "Hacker News: Much shorter version of GRH Lean verification from Anthropic",
+        "url": "https://news.ycombinator.com/item?id=50648050"
       }
     ],
     "tags": [
@@ -16456,7 +16511,7 @@
     "autonomy": "ai-led",
     "detail": "A symmetric function in the power sums \\(p_1, p_2, \\ldots\\) restricts to a polynomial in every number of variables, and Acevedo, Blekherman, Debus and Riener asked whether nonnegativity in all dimensions is decidable. The paper maps each integer polynomial \\(P\\) to an even homogeneous symmetric function that is nonnegative in all dimensions exactly when \\(P\\) has no zero in the natural numbers, so undecidability follows from Hilbert's tenth problem, and by the authors' account it makes the validity of dimension-free moment criteria for entanglement undecidable too. The second result is the explicit octic \\(F = 4p_1^2(p_3 - 4p_1^3)^2 + 9p_2(p_6 - 8p_1^2p_4 + 16p_1^4p_2) - 16p_1^8\\), positive definite in every dimension, for which any sum-of-squares multiplier must grow in degree with the dimension, so Artin's solution of Hilbert's 17th problem and the Krivine-Stengle Positivstellensatz have no dimension-free version.",
     "novelty_check": "arXiv, 2026-11-26: the paper is 2611.16690v1, dated 12 November 2026. Its Remark 2.7 cites a four-page manuscript by K. Jin, prepared with OpenAI Codex and posted on 12 October 2026 in the AIM Open Applied Problems repository as problem 559, which already contains a proof that any-dimensional nonnegativity of symmetric functions is undecidable and asks for human review; the paper says its construction differs, being homogeneous and even. No earlier result for the second theorem is cited or was found. Nothing in this registry covered either.",
-    "caveats": "Graded author-verified: the authors write that they verified, simplified and strengthened the AI's proofs, and the result has not been refereed or checked by anyone else. The Lean development, almost entirely generated by coding agents, states both main theorems in the authors' own definitions of symmetric functions, truncation and sums of squares, has no Palomar or other registration, and carries exactly one sorry, Blekherman's theorem on symmetric sums of squares on the hypercube, on which Theorem 3.1 does not depend; Hilbert's tenth problem itself is not formalized, so the Lean proves the reduction, not the undecidability. The undecidability half is not the first such proof public, since Jin's AI-prepared manuscript came a month earlier, and the September discovery date the authors give is their own account. Autonomy is ai-led: the declaration credits GPT 6.0 Astra with the initial proofs of both main results, and the humans posed the question, checked, simplified and wrote up.",
+    "caveats": "Graded author-verified: the authors write that they verified, simplified and strengthened the AI's proofs, and the result has not been refereed or checked by anyone else. The Lean development, almost entirely generated by coding agents, states both main theorems in the authors' own definitions of symmetric functions, truncation and sums of squares, has no Palomar registration, and carries exactly one sorry, Blekherman's theorem on symmetric sums of squares on the hypercube, on which Theorem 3.1 does not depend; Hilbert's tenth problem itself is not formalized, so the Lean proves the reduction, not the undecidability. The undecidability half is not the first such proof public, since Jin's AI-prepared manuscript came a month earlier, and the September discovery date the authors give is their own account. Autonomy is ai-led: the declaration credits GPT 6.0 Astra with the initial proofs of both main results, and the humans posed the question, checked, simplified and wrote up.",
     "sources": [
       {
         "label": "Debus and Schabert: Hilbert's 17th problem for symmetric functions, undecidability and a counterexample (arXiv)",
@@ -16482,7 +16537,22 @@
       "argument",
       "lean"
     ],
-    "added": "2026-11-26"
+    "added": "2026-11-26",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "decidability-of-positivity-of-symmetric-functions",
+        "url": "https://vibemathed.com/problem/decidability-of-positivity-of-symmetric-functions",
+        "note": "Records the paper as a candidate with review pending, and notes K. Jin's earlier AIM manuscript as the first public proof."
+      }
+    ],
+    "revisions": [
+      {
+        "date": "2026-12-03",
+        "kind": "correction",
+        "note": "Recorded the vibemathed record for this result as a registration. It cites the same paper. No grade moved."
+      }
+    ]
   },
   {
     "id": "2026-11-17-tao-lie-subalgebra-relations",
@@ -17043,7 +17113,13 @@
       "lean",
       "argument"
     ],
-    "added": "2026-11-30"
+    "added": "2026-11-30",
+    "discussion": [
+      {
+        "label": "Hacker News: Finite-time blow-up for the Navier-Stokes equations",
+        "url": "https://news.ycombinator.com/item?id=50576232"
+      }
+    ]
   },
   {
     "id": "2026-11-23-vp-vnp-separation",
@@ -17057,7 +17133,7 @@
     "verification": "claimed",
     "autonomy": "ai-led",
     "detail": "Valiant posed the question in 1979: \\(\\mathsf{VP}\\) is the class of polynomial families of polynomially bounded degree computed by polynomial-size arithmetic circuits, \\(\\mathsf{VNP}\\) the families obtained by summing a \\(\\mathsf{VP}\\) family over Boolean values of polynomially many extra variables, and the conjecture is that they differ, equivalently that the permanent needs superpolynomial arithmetic circuits. The claimed bound is superpolynomial but far from exponential, and the release is explicit that it leaves P against NP untouched. The artifacts are a paper whose author line is Claude (Anthropic) and a Lean 4 development in the vp-vnp folder of the anthropics/formal-math repository, with Statement.lean importing only Mathlib and stating the main theorem, its approximating-circuit version and the two class separations, and a Comparator challenge checked by a second independently written kernel, nanoda. Appendix Q of the paper tabulates which Lean declaration corresponds to each numbered statement and where they differ. A concurrent OpenAI claim of the same separation landed about four hours later, by a different route, and neither cites the other.",
-    "novelty_check": "The conjecture dates to Valiant's 1979 STOC paper and has stood since. No prior claimed proof is in this registry, which held no entry on Valiant's classes before this one. The priority question here is not against the old literature but against a concurrent claim: OpenAI's manuscript \"Paths, trees and grids separate Valiant's hierarchy\", dated 24 November 2026, proves \\(\\mathsf{VP} \\ne \\mathsf{VNP}\\) over every field from a state sum on a square grid with a bound of \\(n^{\\Omega((\\log n)^{1/12})}\\), and a companion, \"Circuit lower bounds for Hamiltonian cycle and the permanent\", gives \\(\\exp(c(\\log N)^2/(\\log\\log N)^2)\\) for the same two polynomials this paper treats. Both were read at commit 3344da5 on 2026-11-30 and are part of the release covered by 2026-10-06-openai-math-collection, with their own Lean scope document (family 379). Anthropic's commit was merged on 23 November at 21:43 UTC and OpenAI's on 24 November at 01:30 UTC, so which proof came first is unsettled, and neither has been checked.",
+    "novelty_check": "The conjecture dates to Valiant's 1979 STOC paper and has stood since. No prior claimed proof is in this registry, which held no entry on Valiant's classes before this one. The priority question here is not against the old literature but against a concurrent claim: OpenAI's manuscript \"Paths, trees and grids separate Valiant's hierarchy\", dated 24 November 2026, proves \\(\\mathsf{VP} \\ne \\mathsf{VNP}\\) over every field from a state sum on a square grid with a bound of \\(n^{\\Omega((\\log n)^{1/12})}\\), and a companion, \"Circuit lower bounds for Hamiltonian cycle and the permanent\", gives \\(\\exp(c(\\log N)^2/(\\log\\log N)^2)\\) for the same two polynomials this paper treats. Both were read at commit 3344da5 on 2026-11-30 and are part of the release covered by 2026-10-06-openai-math-collection, with their own Lean scope document (family 379). They were not OpenAI's first claim: its commit e07100d, merged on 24 November at 01:30 UTC, about four hours after Anthropic's on 23 November at 21:43 UTC, added a manuscript titled \"VP and VNP are different\", which OpenAI's history.md says was obtained on 6 November 2026 and which the two papers above, merged a day later in commit 3344da5, subsume. Which proof came first is unsettled, OpenAI's stated date of 6 November cannot be checked, and none of the three has been checked.",
     "caveats": "Graded claimed, and the reason is stronger than the usual absence of review. The repository's README states that no machine checks that Statement.lean says what is claimed, so the Lean check establishes that some theorems are proved, not that they are the theorems in the title; the registry's formal grade needs the second thing. The same README says the paper and the formalization were both written by AI models and no human mathematician has read the proof, and Appendix Q's judgement of whether the formal statements say what is meant was made, per vibemathed, by AI readers. Nobody outside Anthropic has reviewed any of it. Remark N.6, on determinantal complexity, is not formalized. The concurrent OpenAI claim is unreconciled with this one; if both are correct they are independent proofs of the same theorem within four hours, and if either is wrong that is the more likely explanation for the coincidence. The model is unreleased and unnamed, so nothing about its provenance can be checked, and no human author is named who could be asked. Autonomy is ai-led rather than autonomous, following the treatment of the other lab-internal releases here such as 2026-10-26-eth-refuted-claude and 2026-10-06-openai-math-collection: the disclosure says the result was discovered by an internal research Claude model but says nothing about whether the run was unsteered, so the strictest defensible reading is not autonomous.",
     "independent_checks": [
       {
@@ -17115,7 +17191,21 @@
       "lean",
       "argument"
     ],
-    "added": "2026-11-30"
+    "added": "2026-11-30",
+    "discussion": [
+      {
+        "label": "Hacker News: VP ≠ VNP over every field",
+        "url": "https://news.ycombinator.com/item?id=50620102"
+      }
+    ],
+    "revisions": [
+      {
+        "date": "2026-12-03",
+        "kind": "correction",
+        "note": "Corrected the priority account: the OpenAI manuscript merged four hours after Anthropic's was \"VP and VNP are different\", which OpenAI dates to 6 November, not the 24 November paper on paths, trees and grids that subsumed it a day later. No grade moved.",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/history.md"
+      }
+    ]
   },
   {
     "id": "2026-11-25-oridtp-dual-target-peptides",
@@ -17221,5 +17311,1575 @@
       "fda-cleared"
     ],
     "added": "2026-11-30"
+  },
+  {
+    "id": "2026-11-19-ctransnet-gastric-cancer-tls",
+    "title": "CT deep learning model predicts tertiary lymphoid structures and peritoneal recurrence in gastric cancer across eight Chinese cohorts",
+    "claim": "CTransNet, a convolutional and transformer model on CT images, classified tertiary lymphoid structure status with training-cohort AUCs of 0.91 to 0.95 and separated gastric cancer patients by 5-year peritoneal recurrence risk across eight retrospective Chinese cohorts, including three external validation cohorts and two immunotherapy cohorts.",
+    "field": "medicine",
+    "date": "2026-11-19",
+    "lab": "Nanfang Hospital and collaborating Chinese cancer centres",
+    "model": "CTransNet (ResNet50 and Transformer hybrid)",
+    "humans": [
+      "Zihan Li",
+      "Taojun Zhang",
+      "Wei Wang",
+      "Xiangde Luo",
+      "Wenbo Zheng",
+      "Zhen Han",
+      "M Usman Ahmad",
+      "Qingyu Yuan",
+      "Chuanli Chen",
+      "Sujuan Xi",
+      "Lin Wu",
+      "Wencheng Li",
+      "Jingjing Xie",
+      "Wanying Feng"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "Tertiary lymphoid structures, immune aggregates within tumours, track prognosis and response to therapy, but assessing them needs tissue. CTransNet predicts their presence and maturity (TLS0, TLS1, TLS2) and peritoneal recurrence-free survival from CT. Retrospective data from patients treated between 2005 and early 2022 at Nanfang Hospital, Sun Yat-sen University Cancer Center, Yunnan Cancer Hospital and Guangdong Provincial Hospital of Chinese Medicine formed one training cohort, two internal and three external validation cohorts, and two cohorts treated with PD-1 or PD-L1 inhibitors. In training, AUCs were 0.910, 0.925 and 0.953 for TLS0, TLS1 and TLS2, and the concordance index for peritoneal recurrence-free survival was 0.654. Across cohorts, low-score patients had much higher 5-year peritoneal recurrence, for example 66.7% against 26.3%, and the authors relate the scores to chemotherapy and immunotherapy response.",
+    "novelty_check": "Europe PMC searched on 2026-12-03 for deep learning CT tertiary lymphoid structures gastric cancer: earlier radiomics and deep learning models for tertiary lymphoid structures and, separately, for peritoneal recurrence turned up; this one predicts both jointly. Whether any earlier model came from the same group or cohorts was not checked.",
+    "caveats": "Retrospective, single-country, developed and validated by the same group across hospitals in southern China, so the external cohorts are external to the training site but not to the developers; the registry does not count that as independent. The survival concordance of 0.654 is modest, and the headline AUCs are training-cohort figures. Recurrence was ascertained from imaging, clinical signs or reoperation. No funding was declared, and access to the data and weights is not stated in the abstract. Autonomy is ai-assisted: the model informs risk stratification that clinicians would act on, and no care decision was made by it in the study.",
+    "sources": [
+      {
+        "label": "The Lancet Digital Health: Multimodal multitask deep learning for predicting tertiary lymphoid structures and peritoneal recurrence in gastric cancer",
+        "url": "https://doi.org/10.1016/j.landig.2026.101075",
+        "kind": "research"
+      },
+      {
+        "label": "Europe PMC record PMID 43058006",
+        "url": "https://europepmc.org/article/MED/43058006",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "gastric-cancer",
+      "oncology",
+      "radiology",
+      "ct",
+      "immunotherapy",
+      "retrospective",
+      "external-validation"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-20-cluster-editing-subexponential",
+    "title": "Cluster Editing in subexponential parameterized time, conditional on the claimed refutations of ETH",
+    "claim": "Alexander Firbas and Manuel Sorge prove a sparsification theorem that transfers any 3-SAT running time to Cluster Editing, and combined with OpenAI's and Anthropic's claimed subexponential 3-SAT algorithms this would give \\(2^{o(k)} n^{O(1)}\\) time, proving Cao and Chen's conjecture; they write that GPT-6.1 Sol developed the main proof ideas.",
+    "field": "computer-science",
+    "date": "2026-11-20",
+    "lab": "Independent",
+    "model": "GPT-6.1 Sol, with Claude Fable 5.2 for writing",
+    "humans": [
+      "Alexander Firbas",
+      "Manuel Sorge"
+    ],
+    "year_posed": 2010,
+    "verification": "author-verified",
+    "autonomy": "ai-led",
+    "detail": "Cluster Editing asks whether at most \\(k\\) edge edits turn a graph into a disjoint union of cliques. Böcker's \\(O(1.62^k + n^{O(1)})\\) had been the fastest algorithm for over a decade, and Cao and Chen conjectured that \\(2^{o(k)} n^{O(1)}\\) is possible, which would contradict the Exponential Time Hypothesis. The paper's unconditional contribution is the transfer: if 3-SAT with \\(m\\) clauses takes \\(T(m)\\), Cluster Editing takes \\(2^{O((k\\log r)/r)} \\cdot T(2^{O(r^2\\log r)} k) \\cdot n^{O(1)}\\), through a sparsification theorem that reduces an instance to \\(2^{O((k\\log r)/r)}\\) weighted instances with \\(O(rk)\\) vertices and degree \\(O(r)\\), the counterpart of the Sparsification Lemma. Plugging in the subexponential 3-SAT algorithms claimed by OpenAI and Anthropic in October gives \\(2^{O(k(\\log\\log\\log k)^{3/2}/\\sqrt{\\log\\log k})} n^{O(1)}\\). The authors' AI statement: 'GPT 6.1 Sol developed the main proof ideas. The manuscript was written in collaboration with Claude Fable 5.2. The authors have carefully checked all claims in the manuscript.'",
+    "novelty_check": "Searched this registry for Cluster Editing and parameterized algorithms: no earlier entry; the 3-SAT results it depends on are 2026-10-26-eth-refuted-openai and 2026-10-26-eth-refuted-claude. The year recorded is that of Cao and Chen's arXiv paper (arXiv:1008.4250).",
+    "caveats": "Graded author-verified for the transfer theorem, which the authors say they checked. The headline resolution of Cao and Chen's conjecture is conditional on the ETH refutations, both graded claimed in this registry; if both fail, what stands is the reduction from 3-SAT. No one outside the authors is on record as having checked it. Autonomy is ai-led: the model developed the main proof ideas and the authors checked them.",
+    "sources": [
+      {
+        "label": "arXiv:2611.27956, Cluster Editing in Subexponential Fixed-Parameter Time",
+        "url": "https://arxiv.org/abs/2611.27956",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: Cluster Editing in subexponential FPT time",
+        "url": "https://vibemathed.com/problem/cluster-editing-in-subexponential-fixed-parameter-time",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "cluster-editing-in-subexponential-fixed-parameter-time",
+        "url": "https://vibemathed.com/problem/cluster-editing-in-subexponential-fixed-parameter-time",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "algorithms",
+      "parameterized-complexity",
+      "graphs",
+      "fine-grained-complexity",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-20-nl-equals-ul",
+    "title": "NL = UL proved by William Hoza, who says GPT-6.2 Astra discovered the proof",
+    "claim": "William Hoza gives a log-space generator of polynomially bounded vertex weights that makes the minimum-weight path unique in every layered digraph for some seed, which with Reinhardt and Allender's 2000 reduction proves that nondeterministic log-space equals unambiguous log-space, \\(\\mathsf{NL} = \\mathsf{UL}\\); he writes that he used GPT-6.2 Astra to discover the proof.",
+    "field": "computer-science",
+    "date": "2026-11-20",
+    "lab": "University of Chicago",
+    "model": "GPT-6.2 Astra",
+    "humans": [
+      "William M. Hoza"
+    ],
+    "year_posed": 1991,
+    "verification": "author-verified",
+    "autonomy": "ai-led",
+    "detail": "UL, the languages decided by log-space machines with at most one accepting path, was introduced by Buntrock, Jenner, Lange and Rossmanith in 1991, and it has been conjectured to equal NL. Reinhardt and Allender showed \\(\\mathsf{NL} \\subseteq \\mathsf{UL/poly}\\) by an inductive counting argument and reduced the uniform question to constructing min-isolating weights in log-space; Allender, Reinhardt and Zhou, and later Li, Pyne and Tell, proved equality under hardness assumptions, and van Melkebeek and Prakriya got unambiguous machines with \\(O(\\log^{3/2} n)\\) space unconditionally. The 7-page report supplies the missing generator, with a seed of length \\(O(\\log(wn))\\), and calls its construction and analysis remarkably simple. Hoza's disclosure: 'I used GPT-6.2 Astra to discover the proof and help with preparing this paper. I acknowledge that I am responsible for all claims in the paper.' He thanks Dieter van Melkebeek for comments on a draft. On 1 December Oded Goldreich posted an ECCC comment digesting the generator.",
+    "novelty_check": "Searched this registry for NL, UL, unambiguous and isolation: no earlier entry. The report's survey covers the conditional results and the best unconditional space bound; no earlier unconditional proof of equality was found.",
+    "caveats": "Graded author-verified: Hoza states that he is responsible for all claims. Goldreich's comment presents a digest of the generator and refers readers to Hoza's paper for the result; it is an exposition, not a statement that he has checked it, and it is not recorded as an independent check. Van Melkebeek is thanked for comments on a draft, which is also not a check on record. The proof is short enough that a confirmation or refutation from specialists is likely soon. Autonomy is ai-led: the model discovered the proof, and Hoza chose the problem, checked it and prepared the paper.",
+    "sources": [
+      {
+        "label": "ECCC TR26-323, NL = UL",
+        "url": "https://eccc.weizmann.ac.il/report/2026/323/",
+        "kind": "research"
+      },
+      {
+        "label": "Oded Goldreich: On the PRG underlying the NL=UL result, comment 1 to TR26-323",
+        "url": "https://eccc.weizmann.ac.il/report/2026/323/",
+        "kind": "commentary"
+      },
+      {
+        "label": "vibemathed: NL = UL",
+        "url": "https://vibemathed.com/problem/nondeterministic-logspace-equals-unambiguous-logspace-mathsf-nl-mathsf-ul",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "nondeterministic-logspace-equals-unambiguous-logspace-mathsf-nl-mathsf-ul",
+        "url": "https://vibemathed.com/problem/nondeterministic-logspace-equals-unambiguous-logspace-mathsf-nl-mathsf-ul",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "complexity",
+      "space-bounded-computation",
+      "derandomization",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-20-ritt-problem-decidable",
+    "title": "The Ritt problem is decidable, argument generated with ChatGPT-6 Astra",
+    "claim": "Jason Fang, James Freitag and Matthew Harrison-Trainor give an affirmative solution to Ritt's problem on deciding when a singular solution of a system of ordinary algebraic differential equations lies in the general component; they write that the argument was generated using ChatGPT-6 Astra.",
+    "field": "mathematics",
+    "date": "2026-11-20",
+    "lab": "Independent",
+    "model": "ChatGPT-6 Astra",
+    "humans": [
+      "Jason Fang",
+      "James Freitag",
+      "Matthew Harrison-Trainor"
+    ],
+    "year_posed": 1936,
+    "verification": "author-verified",
+    "autonomy": "ai-led",
+    "detail": "Ritt studied in the 1930s when a singular solution of an algebraic differential equation, one where a separant vanishes, is a specialization of the generic solution, that is, whether one differential prime ideal contains another; his low power theorem settles low-order cases, and he solved the problem for equations of order at most two. The general question of whether this containment is decidable became known as the Ritt problem. The 18-page paper answers it affirmatively, following a strategy based on Morrison's work and pursued by Cohn, of witnessing the containment of differential prime ideals. Its declaration of AI use: 'The argument described in this paper was generated using ChatGPT-6 Astra. This manuscript was written by the authors and they take responsibility for the correctness of the results presented.' Harrison-Trainor had ChatGPT Pro through OpenAI's academic researcher programme. Freitag is also an author of 2026-08-31-stable-forking.",
+    "novelty_check": "Searched this registry for Ritt, differential algebra and differential ideals: no earlier entry. The paper treats the problem as open since Ritt and builds on Morrison and Cohn; no earlier solution was found.",
+    "caveats": "Graded author-verified: the authors take responsibility for correctness. No one outside the authors is on record as having checked it. The abstract is a single sentence and the paper is short, so specialist reading should be quick to settle it. Autonomy is ai-led: the argument was generated by the model, and the authors posed the problem, checked it and wrote the paper.",
+    "sources": [
+      {
+        "label": "arXiv:2611.27008, The Ritt problem is decidable",
+        "url": "https://arxiv.org/abs/2611.27008",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: decidability of the Ritt problem",
+        "url": "https://vibemathed.com/problem/decidability-of-the-ritt-problem-for-ordinary-differential-fields",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "decidability-of-the-ritt-problem-for-ordinary-differential-fields",
+        "url": "https://vibemathed.com/problem/decidability-of-the-ritt-problem-for-ordinary-differential-fields",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "differential-algebra",
+      "decidability",
+      "model-theory",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-21-bruck-conjecture",
+    "title": "Brück's conjecture proved, with ChatGPT and Codex assistance and a Palomar-registered Lean proof",
+    "claim": "Pengcheng Fang, Tao Hu, Yanyang Li, Quanyu Tang and Haiqi Zhang prove Brück's 1996 conjecture that a nonconstant entire function of finite hyper-order, not a positive integer, sharing a finite value counting multiplicities with its derivative satisfies \\(f' - a = c(f - a)\\); the main theorem is machine-checked in Lean and registered on Palomar.",
+    "field": "mathematics",
+    "date": "2026-11-21",
+    "lab": "Independent",
+    "model": "ChatGPT and Codex (OpenAI)",
+    "humans": [
+      "Pengcheng Fang",
+      "Tao Hu",
+      "Yanyang Li",
+      "Quanyu Tang",
+      "Haiqi Zhang"
+    ],
+    "year_posed": 1996,
+    "verification": "formal",
+    "autonomy": "ai-assisted",
+    "detail": "Brück conjectured in 1996 that if \\(f\\) and \\(f'\\) share a finite value \\(a\\) counting multiplicities, then \\(f' - a = c(f - a)\\) for a nonzero constant \\(c\\), under a growth condition on the hyper-order. Partial results covered finite order (Gundersen and Yang), restricted hyper-order (Chen and Shon, Cao, and Chen, Gao and Zhang for hyper-order below 1) and various special classes. The 10-page Hexagon preprint proves the full conjecture through a hyper-order classification and a local contour estimate built on Wiman-Valiron theory. The Lean challenge, read for this entry, defines sharing counting multiplicities through analytic orders and the hyper-order through Mathlib's Nevanlinna characteristic, and states bruck_conjecture for nonconstant entire \\(f\\) with finite hyper-order not equal to a positive integer. The authors' statement: 'ChatGPT assisted in developing certain technical arguments in the proof of the main theorem. OpenAI's Codex assisted with the Lean 4 formalization of the main theorem.'",
+    "novelty_check": "Searched this registry for Brück, entire functions and value sharing: no earlier entry. The preprint's references cover the partial results listed above, the most recent from 2024; a MathDB search found no record of the conjecture, and vibemathed's record cites this preprint.",
+    "caveats": "Graded formal: Palomar registered the formalization on 2026-11-21 with high statement trust, checked by the nanoda and con-ron kernels against a 45-line Mathlib-only challenge, with only the three standard axioms permitted, and the challenge's statement matches the conjecture as the preprint states it. Palomar's own automated review was neutral and was run by a model. What the formal grade certifies is the Lean theorem, not the preprint's prose argument, which nobody outside the authors has reported reading; Hexagon labels the manuscript as mixing human-written and AI-generated text with human understanding of some parts. Palomar's provenance cites as the formalized source a paper titled Value Sharing and a First-Order Complex Differential Equation, by Yixin He, Tao Hu and Quanyu Tang, rather than this preprint; the theorem is the same. Autonomy is ai-assisted on the authors' description of ChatGPT as assisting with certain technical arguments.",
+    "sources": [
+      {
+        "label": "Hexagon 2611.00826, The Brück conjecture and the growth of entire solutions of a differential equation",
+        "url": "https://hexagonmath.org/2611.00826v1",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: QuanyuTang/bruck-conjecture-formalization at the registered commit",
+        "url": "https://github.com/QuanyuTang/bruck-conjecture-formalization/tree/00f71637fc70ed8d12f51d79f6ff2f211592d6b4",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: Brück's conjecture",
+        "url": "https://vibemathed.com/problem/bruck-conjecture",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "palomar",
+        "id": "PALOMAR-2026-11-21-000020",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-21-000020&version=1",
+        "title": "Brück's conjecture",
+        "repository": "QuanyuTang/bruck-conjecture-formalization",
+        "commit": "00f71637fc70ed8d12f51d79f6ff2f211592d6b4",
+        "theorems": [
+          "Bruck.bruck_conjecture"
+        ],
+        "checked": "2026-11-21",
+        "note": "Permitted axioms are exactly propext, Quot.sound and Classical.choice; statement trust high."
+      },
+      {
+        "registry": "vibemathed",
+        "id": "bruck-conjecture",
+        "url": "https://vibemathed.com/problem/bruck-conjecture",
+        "note": "Recorded there as a candidate, verification Lean-checked."
+      }
+    ],
+    "tags": [
+      "complex-analysis",
+      "entire-functions",
+      "nevanlinna-theory",
+      "lean",
+      "formalization",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-22-multitape-sorting-below-n-log-n",
+    "title": "Sorting in o(N log N) tape steps on a multitape Turing machine, constructions developed with ChatGPT",
+    "claim": "Yann Tal gives a deterministic multitape Turing machine algorithm that stably sorts keys of total length \\(N\\) in time \\(O(N\\log n/(\\log\\log\\log n)^{1/2-o(1)})\\), so \\(o(N\\log N)\\), and a matching circuit construction; it relies on OpenAI's claimed integer multiplication algorithm, and the author says ChatGPT developed the tape and circuit constructions.",
+    "field": "computer-science",
+    "date": "2026-11-22",
+    "lab": "Independent",
+    "model": "ChatGPT (GPT-6)",
+    "humans": [
+      "Yann Tal"
+    ],
+    "verification": "author-verified",
+    "autonomy": "ai-led",
+    "detail": "On a multitape Turing machine, where data can only be moved along tapes, the natural sorting bound is \\(N\\log N\\) tape steps, and the paper proves that any algorithm that sorts by comparing keys and copies each output bit from its input needs \\(\\Omega(N\\log N)\\). It escapes that model: applying Harvey and van der Hoeven's reduction to OpenAI's integer multiplication algorithm gives faster matrix transposition on tapes, which it uses to adapt the external-memory sorting algorithm of Li, Li and Liu, grouping keys by digit. The same routing yields Boolean circuits. The ECCC report was posted on 22 November and revised on 25 and 28 November. The author's disclosure: 'The author used OpenAI's ChatGPT (GPT-6) to develop the tape and circuit constructions, including balanced-word routing and deterministic block shifts, and to refine the proofs and exposition.'",
+    "novelty_check": "Searched this registry for sorting and multitape Turing machines: no earlier entry. The report's own survey and lower bound frame the \\(N\\log N\\) barrier; no earlier \\(o(N\\log N)\\) multitape sort was found.",
+    "caveats": "Graded author-verified on the author's own account. No one outside the authors is on record as having checked it. The result depends on OpenAI's integer multiplication manuscript, entered here as 2026-10-06-integer-multiplication-below-n-log-n and graded claimed; if that fails, so does the speedup. The improvement is a slowly growing factor, \\((\\log\\log\\log n)^{1/2-o(1)}\\). The report was revised twice within a week. Autonomy is ai-led on the disclosure that the model developed the constructions.",
+    "sources": [
+      {
+        "label": "ECCC TR26-331, Sorting with o(N log N) Tape Steps and Boolean Gates",
+        "url": "https://eccc.weizmann.ac.il/report/2026/331/",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: sorting in o(N log N) on a multitape Turing machine",
+        "url": "https://vibemathed.com/problem/sorting-in-o-n-log-n-time-on-a-multitape-turing-machine",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "sorting-in-o-n-log-n-time-on-a-multitape-turing-machine",
+        "url": "https://vibemathed.com/problem/sorting-in-o-n-log-n-time-on-a-multitape-turing-machine",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "algorithms",
+      "sorting",
+      "turing-machines",
+      "complexity",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-22-resolution-automatable-tseitin",
+    "title": "Resolution is automatable on Tseitin formulas, main argument found with ChatGPT Astra 6.0",
+    "claim": "Dmitry Itsykson and Petr Smirnov prove that regular and unrestricted resolution are automatable on Tseitin formulas, answering a question of Alekhnovich and Razborov, via resolution lower bounds of \\(2^{\\Omega(\\mathrm{tw}(G))}\\); they say the main argument was found with the help of ChatGPT Astra 6.0.",
+    "field": "computer-science",
+    "date": "2026-11-22",
+    "lab": "Independent",
+    "model": "ChatGPT Astra 6.0",
+    "humans": [
+      "Dmitry Itsykson",
+      "Petr Smirnov"
+    ],
+    "year_posed": 2011,
+    "verification": "author-verified",
+    "autonomy": "collaborative",
+    "detail": "A proof system is automatable if a proof can be found in time polynomial in the size of the shortest one; resolution is not automatable in general unless P = NP (Atserias and Müller), so the question is which formula families allow it. Alekhnovich and Razborov asked about Tseitin formulas, the parity contradictions on graphs. The paper shows that known proof-search algorithms parameterized by the treewidth of the primal graph suffice, by proving unrestricted resolution lower bounds of \\(2^{\\Omega(\\mathrm{tw}(G))}\\) on any connected graph and \\(2^{\\Omega(\\mathrm{tw}(L(G)))}\\) on bridgeless ones, and it gets a polynomial equivalence of regular and unrestricted resolution on these formulas, a weak form of Urquhart's conjecture. The authors write: 'The main argument was found with the help of ChatGPT Astra 6.0. The authors simplified the argument and reorganized its presentation to make it easier to follow.'",
+    "novelty_check": "Searched this registry for resolution, proof complexity and Tseitin: no earlier entry. The paper presents this as resolving Alekhnovich and Razborov's question from Computational Complexity (2011); no earlier resolution was found.",
+    "caveats": "Graded author-verified: the authors take full responsibility for correctness. No one outside the authors is on record as having checked it. It is an ECCC technical report, not a refereed paper. Autonomy is collaborative rather than ai-led because 'found with the help of' does not say who found the key idea, and the authors simplified and reorganized the argument; on the strictest reading the weaker grade wins.",
+    "sources": [
+      {
+        "label": "ECCC TR26-332, Resolution Is Automatable on Tseitin Formulas",
+        "url": "https://eccc.weizmann.ac.il/report/2026/332/",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: resolution is automatable on Tseitin formulas",
+        "url": "https://vibemathed.com/problem/resolution-is-automatable-on-tseitin-formulas",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "resolution-is-automatable-on-tseitin-formulas",
+        "url": "https://vibemathed.com/problem/resolution-is-automatable-on-tseitin-formulas",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "proof-complexity",
+      "resolution",
+      "complexity",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-23-deterministic-linear-time-mst",
+    "title": "Deterministic linear-time minimum spanning tree, with the main ideas generated by GPT Astra 6.2",
+    "claim": "Sanjeev Khanna, Aaron Putterman and Junkai Song show that the deterministic comparison complexity of minimum spanning tree is linear, so by Pettie and Ramachandran's reduction there is a deterministic \\(O(m)\\) algorithm, the first improvement on Chazelle's \\(O(m\\,\\alpha(m, n))\\) since 2000; they write that the main ideas were entirely generated by GPT Astra 6.2.",
+    "field": "computer-science",
+    "date": "2026-11-23",
+    "lab": "Independent",
+    "model": "GPT Astra 6.2 (Ultra and Max effort), a team of agents",
+    "humans": [
+      "Sanjeev Khanna",
+      "Aaron Putterman",
+      "Junkai Song"
+    ],
+    "verification": "author-verified",
+    "autonomy": "ai-led",
+    "detail": "Karger, Klein and Tarjan gave a randomized linear-time algorithm in 1995, and Chazelle's deterministic algorithm runs in \\(O(m\\,\\alpha(m, n))\\) with \\(\\alpha\\) the inverse Ackermann function. Pettie and Ramachandran gave in 2002 a deterministic algorithm whose running time equals the problem's decision-tree complexity, whatever that is, so proving the comparison complexity linear yields a linear-time algorithm. The 30-page paper does that. Its AI acknowledgement is unusually detailed: a direct prompt for linear complexity failed; asked instead for any \\(o(m\\alpha)\\) bound, a team of 15 agents produced \\(O(m\\,\\alpha/\\log(\\alpha)^{1/3})\\) after 15 hours, and repeated prompting then improved it step by step. The authors write that 'the main ideas in this paper were entirely generated by AI, specifically 6.2 Astra, on a mixture of Ultra and Max effort, with minimal human intellectual intervention', and that they then verified, simplified and clarified the treatment. It is posted as a PDF in a GitHub repository rather than on arXiv.",
+    "novelty_check": "Searched this registry for minimum spanning tree: no earlier entry. The paper's history section places the deterministic record at Chazelle's 2000 bound, with Fredman and Willard's linear bound only in a stronger word-RAM model; a web search found no earlier deterministic linear-time comparison algorithm.",
+    "caveats": "Graded author-verified: the authors state they carefully verified the AI's argument. No one outside the authors is on record as having checked it. The paper is not on arXiv or in a venue; it sits in a personal GitHub repository, uploaded by Putterman, whose history shows earlier intermediate PDFs deleted on 22 November, a working record rather than a withdrawal. The algorithm is explicit only through Pettie and Ramachandran's optimal-algorithm construction, so its constants are not given. Autonomy is ai-led on the authors' own account: the AI generated the main ideas after humans chose the problem and reformulated the prompt.",
+    "sources": [
+      {
+        "label": "A Deterministic Linear Time Algorithm for Minimum Spanning Tree (PDF, GitHub)",
+        "url": "https://github.com/Louiealbp/DLMST/blob/0072335716b145032b418760883daed2a89809db/final.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Louiealbp/DLMST",
+        "url": "https://github.com/Louiealbp/DLMST/tree/0072335716b145032b418760883daed2a89809db",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: deterministic linear-time minimum spanning tree",
+        "url": "https://vibemathed.com/problem/deterministic-linear-time-minimum-spanning-tree-in-the-comparison-model",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "deterministic-linear-time-minimum-spanning-tree-in-the-comparison-model",
+        "url": "https://vibemathed.com/problem/deterministic-linear-time-minimum-spanning-tree-in-the-comparison-model",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "algorithms",
+      "minimum-spanning-tree",
+      "graphs",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-24-erdos-rado-sunflower-conjecture",
+    "title": "Erdős–Rado sunflower conjecture claimed proved by an unreleased OpenAI model",
+    "claim": "An OpenAI manuscript with no human author claims that for every \\(r \\ge 3\\) a family of more than \\(B_r^k\\) distinct sets of size at most \\(k\\) contains \\(r\\) sets with identical pairwise intersections, where \\(B_r\\) depends only on \\(r\\), proving the 1960 Erdős–Rado sunflower conjecture; the existence of such a base is machine-checked, its stated size is not.",
+    "field": "mathematics",
+    "date": "2026-11-24",
+    "lab": "OpenAI",
+    "model": "Unreleased internal OpenAI model, not named in the release",
+    "year_posed": 1960,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "An \\(r\\)-sunflower is \\(r\\) sets whose pairwise intersections all equal one core. Erdős and Rado showed in 1960 that more than \\(k!(r-1)^k\\) sets of size \\(k\\) force one and conjectured that the threshold is \\(C_r^k\\), exponential in \\(k\\) with a base depending only on \\(r\\); the lower bound \\((r-1)^k\\) shows exponential growth is necessary. The 2019 work of Alweiss, Lovett, Wu and Zhang, sharpened by Rao and by Bell, Chueluecha and Warnke, brought the bound to the form \\((Cr\\log k)^k\\), still not exponential in \\(k\\). The manuscript claims a base with \\(\\log B_r = O((\\log r)^4(\\log\\log(2r))^{5/2})\\). Its argument reduces by random colouring to families of words over \\(k\\) classes, where the obstruction to a sunflower is a column with a partial repetition, and then prices the conversion of independent labels into a shared one using the tensor costs of the companion manuscript on Euclidean geometry in the asymptotic spectrum of tensors, the same machinery family 379 uses for its VP versus VNP and matrix multiplication claims. The paper notes that whether the optimal base is \\(O(r)\\) remains open. Kalai, who ran the Polymath10 project on this conjecture in 2015 and 2016, called it correct in his 28 November post on the release.",
+    "novelty_check": "Searched this registry for sunflower and asymptotic spectrum: no earlier entry. The best published bound before this was of the form \\((Cr\\log k)^k\\), and MathDB lists the sunflower conjecture (315913) as open. Two 2026 arXiv preprints found by a web search are distinct results: a proof of the Erdős–Szemerédi sunflower conjecture (arXiv:2610.26686), which is a different, weaker statement about subsets of an \\(n\\)-element set, and the conjecture for families of bounded VC-dimension (arXiv:2609.18995), a restricted case.",
+    "caveats": "Graded claimed, although an outside machine check exists. On 2 December a contributor to the Left to Solve project, writing under a pseudonym, reported building OAI.Combinatorics.Sunflower.FixedBase at commit 3344da5, replaying its whole import closure with leanchecker from an empty environment, and finding only the three standard axioms; they also compared the statement with the conjecture as given on erdosproblems.com and Wikipedia and found no deviation. The statement erdosRadoSunflower in Sunflower.lean, read for this entry, agrees with that reading. What the check does not cover is the paper's explicit base \\(B_r\\) or its form for sets of size at most \\(k\\), which only changes the base. The registry has graded a family from this release formal only after a named outside researcher rebuilt and restated it (2026-10-06-matmul-exponent-nine-fourths), and the checker's logs come from their own container rather than a public CI run, so this entry stays at claimed until such a reproduction is on record. No human outside OpenAI has reported reading the argument. OpenAI's README calls the collection raw research data rather than polished papers, and the release's record is part of the context: three manuscripts were withdrawn on 7 October 2026 over a sign error and 14 others revised. Autonomy is ai-led on the strictest defensible reading, as for the other families split from this release: the README attributes the manuscripts to an unreleased internal model following a single procedure, while humans chose the problems and ran the release, and no human author is named.",
+    "independent_checks": [
+      {
+        "who": "Left to Solve contributor krokantegraafnageltosti (pseudonymous), GitHub issue in lefttosolve2/open-math-agents",
+        "url": "https://github.com/lefttosolve2/open-math-agents/issues/184577",
+        "outcome": "On 2026-12-02, built OAI.Combinatorics.Sunflower.FixedBase at openai/math commit 3344da5 with Lean 4.34.1 and the official Mathlib cache, re-checked it with leanchecker --fresh from an empty environment, and found the kernel accepted erdosRadoSunflower against a Mathlib-only copy of the Comparator statement with only propext, Classical.choice and Quot.sound. Logs are from the contributor's own container, not public CI; the explicit base is unformalized."
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI: An exponential bound for sunflowers (PDF, 24 November 2026)",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: scope of the Lean formalization for family 379",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/379.md",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: Comparator challenge statement (Sunflower.lean)",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Sunflower.lean",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math release history, 24 November 2026 entry",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/history.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Left to Solve issue 184577: outside build and kernel re-check of the sunflower Lean proof",
+        "url": "https://github.com/lefttosolve2/open-math-agents/issues/184577",
+        "kind": "commentary"
+      },
+      {
+        "label": "Gil Kalai: The polynomial Hirsch conjecture is false and other big news on linear programming",
+        "url": "https://gilkalai.wordpress.com/2026/11/28/the-polynomial-hirsch-conjecture-is-false-and-other-big-news-on-linear-programming/",
+        "kind": "commentary"
+      },
+      {
+        "label": "vibemathed: The Erdős–Rado sunflower conjecture (Erdős Problem #20)",
+        "url": "https://vibemathed.com/problem/erdos-problem-20-erdos-rado-sunflower-conjecture-for-every-fixed-petal-count",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "erdos-problem-20-erdos-rado-sunflower-conjecture-for-every-fixed-petal-count",
+        "url": "https://vibemathed.com/problem/erdos-problem-20-erdos-rado-sunflower-conjecture-for-every-fixed-petal-count",
+        "note": "Recorded there as a candidate with review pending, verification Lean-checked."
+      },
+      {
+        "registry": "mathdb",
+        "id": "315913",
+        "title": "Sunflower conjecture",
+        "url": "https://mathdb.com/p/315913/sunflower-conjecture",
+        "note": "Listed as open when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "combinatorics",
+      "extremal-set-theory",
+      "erdos-problems",
+      "tensors",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-24-gorenstein-symmetry-fails-noetherian",
+    "title": "A two-sided noetherian ring without Gorenstein symmetry, constructed with Claude",
+    "claim": "Liran Shaul constructs a two-sided noetherian ring with injective dimension 1 on the left and infinite injective dimension on the right, so Gorenstein symmetry can fail for two-sided noetherian rings, and shows it satisfies the Auslander condition, answering a question of Huang negatively; the paper says the key construction came from interactions with Claude.",
+    "field": "mathematics",
+    "date": "2026-11-24",
+    "lab": "Independent",
+    "model": "Claude Fable 5.1 and Claude Opus 5.5",
+    "humans": [
+      "Liran Shaul"
+    ],
+    "verification": "author-verified",
+    "autonomy": "collaborative",
+    "detail": "For a two-sided noetherian ring, Zaks showed that if the injective dimensions of the ring as a left and as a right module over itself are both finite, they are equal; whether one being finite forces the other to be is the symmetry question, called the Gorenstein symmetry conjecture for artin algebras, where it remains open. The 51-page paper gives a counterexample among two-sided noetherian rings, over any field of characteristic other than 2, built from a quaternionic division ring and an intersection of idealizers. The ring has a dualizing complex, its derived category of right modules fails injective generation in the sense of Rickard and Keller, and, added in v2 of 30 November, it satisfies the Auslander condition, which answers Huang's question of whether that condition implies Gorenstein symmetry. The paper's statement on the use of AI: 'The construction used in Theorem 3.40 was obtained from interactions of the author with Claude Fable 5.1 and Claude Opus 5.5. The paper itself was fully human written.' vibemathed lists the record under a title implying a positive result; the paper's result is a counterexample.",
+    "novelty_check": "Searched this registry for Gorenstein, injective dimension and noetherian rings: no earlier entry. The paper notes that for artinian rings no such example can exist, by a result of Hoshino, and that the artin algebra conjecture is untouched; it cites no earlier counterexample among noetherian rings.",
+    "caveats": "Graded author-verified, on the paper's statement that it was written entirely by the author. No one outside the authors is on record as having checked it. The result does not touch the Gorenstein symmetry conjecture for artin algebras. Autonomy is collaborative: the decisive construction came from interactions with the models, and the author wrote and proved the rest; the paper does not say who proposed the idea, so the weaker grade between ai-led and collaborative is used.",
+    "sources": [
+      {
+        "label": "arXiv:2611.32871, Gorenstein symmetry can fail for noetherian rings",
+        "url": "https://arxiv.org/abs/2611.32871",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: Gorenstein symmetry for two-sided noetherian rings",
+        "url": "https://vibemathed.com/problem/gorenstein-symmetry-for-two-sided-noetherian-rings",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "gorenstein-symmetry-for-two-sided-noetherian-rings",
+        "url": "https://vibemathed.com/problem/gorenstein-symmetry-for-two-sided-noetherian-rings",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "ring-theory",
+      "homological-algebra",
+      "construction"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-24-hadwiger-covering-three-dimensions",
+    "title": "Hadwiger's covering conjecture in three dimensions, found by a Google harness on Gemini 4 Carbon",
+    "claim": "Dror Aiger, Sariel Har-Peled and Goran Žužić prove that every convex body in \\(\\mathbb{R}^3\\) can be covered by eight smaller positive homothetic copies of itself, the three-dimensional case of Hadwiger's 1957 covering conjecture; they say an experimental Google harness on Gemini 4 Carbon discovered the proof with minimal human steering.",
+    "field": "mathematics",
+    "date": "2026-11-24",
+    "lab": "Google Research",
+    "model": "Gemini 4 Carbon in an experimental Google harness",
+    "humans": [
+      "Dror Aiger",
+      "Sariel Har-Peled",
+      "Goran Žužić"
+    ],
+    "year_posed": 1957,
+    "verification": "author-verified",
+    "autonomy": "ai-led",
+    "detail": "Hadwiger conjectured in 1957 that every convex body in \\(\\mathbb{R}^d\\) can be covered by \\(2^d\\) smaller homothets of itself, with the cube needing all of them; equivalently, its boundary can be illuminated from \\(2^d\\) directions. Levi settled the plane in 1955. In three dimensions the best general bounds were \\(34\\) and \\(20\\) (Lassak), \\(16\\) (Papadoperakis) and \\(14\\) (Prymak, 2023), and the conjectured 8 was known only for symmetric families. The 20-page paper proves 8 for every convex body, using a curve-covering lemma, an illumination of the shadow boundary for a segment-free direction, and an averaging bound \\(4w(\\Delta) < 12\\) on the central symmetral in John's position. The authors' disclosure: 'An experimental harness at Google on top of Gemini 4 Carbon discovered the proof with minimal human steering from Dror Aiger and Goran Žužić, and an agentic harness on Gemini 4 Carbon produced the formal verification in Lean 4. Dror Aiger, Sariel Har-Peled, and Goran Žužić verified the mathematics and prepared the presentation of the paper.' Version 3, of 27 November, adds the Lean formalization as ancillary files.",
+    "novelty_check": "Searched this registry for Hadwiger, covering and illumination: no earlier entry. The paper's survey places the general three-dimensional record at Prymak's 14 (SIAM J. Discrete Math. 2023), and vibemathed records this as a candidate resolution. The question of whether every body other than an affine parallelepiped needs at most 7 stays open, as the paper notes.",
+    "caveats": "Graded author-verified: the three authors state that they verified the mathematics. No one outside the authors is on record as having checked it. A Lean 4 formalization produced by an agentic harness is attached to arXiv v3 as ancillary files, which would support a formal grade once someone outside the authors has rebuilt it and read its statement against the conjecture; that has not been reported, and the files were not rebuilt for this entry. Lab is Google Research, where Aiger and Žužić work and the harness was built; Har-Peled is at the University of Illinois. Autonomy is ai-led: the harness discovered the proof with what the authors call minimal steering, and the humans checked and rewrote it.",
+    "sources": [
+      {
+        "label": "arXiv:2611.32334, Hadwiger's Covering Conjecture in Three Dimensions",
+        "url": "https://arxiv.org/abs/2611.32334",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: Hadwiger's covering conjecture in three dimensions",
+        "url": "https://vibemathed.com/problem/hadwigers-covering-conjecture-in-three-dimensions",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "hadwigers-covering-conjecture-in-three-dimensions",
+        "url": "https://vibemathed.com/problem/hadwigers-covering-conjecture-in-three-dimensions",
+        "note": "Recorded there as a candidate, verification Lean-checked."
+      }
+    ],
+    "tags": [
+      "convex-geometry",
+      "discrete-geometry",
+      "covering",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-24-matmul-exponent-lower-bound",
+    "title": "Matrix multiplication exponent claimed to be exactly 9/4 by an unreleased OpenAI model",
+    "claim": "An OpenAI manuscript with no human author claims that over every field a formal arithmetic circuit multiplying two \\(n \\times n\\) matrices needs at least \\(n^{9/4}/2\\) multiplication or division gates, which with the known upper bound would make the exponent \\(\\omega\\) exactly \\(9/4\\) and refute the long-standing conjecture that \\(\\omega = 2\\).",
+    "field": "computer-science",
+    "date": "2026-11-24",
+    "lab": "OpenAI",
+    "model": "Unreleased internal OpenAI model, not named in the release",
+    "year_posed": 1969,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "The upper bound \\(\\omega \\le 9/4\\) came from the same release in October and has been reproduced by people outside OpenAI; it is entered separately as 2026-10-06-matmul-exponent-nine-fourths, graded formal. Amanov, van den Berg and Zuiddam, who extended it to every field, also showed that 9/4 is the limit of that kind of argument, which is a barrier for the method and not a lower bound for all algorithms. The new manuscript supplies a lower bound. Before it, the best lower bounds on the rank of the \\(n \\times n\\) multiplication tensor were quadratic: Bläser's \\(\\tfrac52 n^2 - 3n\\) over every field and, over the complex numbers, Landsberg's \\(3n^2 - o(n^2)\\) and Landsberg and Michałek's border-rank bound. The 111-page manuscript claims geometric border rank at least \\(n^{9/4}\\) and asymptotic rank exactly \\(n^{9/4}\\) for every \\(n \\ge 2\\) over every field, a rectangular bound of \\(\\max\\{ab, bc, ca, (abc)^{3/4}\\}\\), and \\(1/2 \\le \\alpha \\le 2/3\\) for the dual exponent. Its argument is that saving any fixed power below \\(n^{9/4}\\) would compress tensor networks enough to violate a lower bound for testing whether the entries of several independent lists are distinct, measured with the Euclidean tensor prices of the companion manuscript in family 379. The Lean Comparator states that for division-free straight-line programs over every field, counting additions, subtractions and multiplications and requiring formal polynomial identities, the exponent equals 9/4.",
+    "novelty_check": "Searched this registry for matrix multiplication and tensor rank: the only related entries are the October upper bound (2026-10-06-matmul-exponent-nine-fourths) and the earlier record 2026-08-17-matmul-exponent, both upper bounds. No superquadratic lower bound on \\(\\omega\\) was found in the literature the manuscript surveys or in a web search. MathDB records whether the exponent is 2 (388199) as claimed progress. The manuscript itself notes that its finite-size bound conflicts with Zhi-Wei Sun's unrefereed September 2026 preprint arXiv:2610.13971, filed under math.GM, which claims \\(\\omega = 2\\).",
+    "caveats": "Graded claimed, although the formal statement has been checked outside OpenAI. Carlos Toledo's cert-machine declared a certified verdict on 25 November under rules sealed before the run: the statement that the exponent is 9/4, the dual exponent is 1/2 and the stated rectangular formula holds, for division-free straight-line programs over every field, was rebuilt from commit 92b516ef with only the three standard axioms, checked by three independent kernels on a second machine, and matched against two statements written blind from textbooks. Those blind statements were written by AI agents, one GPT-6.2 and one Claude, and cert-machine's own verdict says that no human has checked the mathematics and that the paper's per-\\(n\\) count of nonscalar gates and its geometric border rank bound are absent from the release. The registry graded the October upper bound formal only after a named outside researcher rebuilt and restated it, so this entry waits for the same. Two readings of the lower-bound proof by cert-machine found no counterexample and both named the imported list-distinctness bound as the first place to challenge it. The Lean scope states the dual exponent as exactly 1/2 and an exact rectangular formula, which is more than the manuscript's own Corollary 1.3 states. A result that \\(\\omega > 2\\) runs against the expectation of most specialists, and Andreas Maier's 30 November account found no independent specialist assessment. Sun's conflicting \\(\\omega = 2\\) preprint is not a serious challenge on present evidence: cert-machine's two reconstructions of its construction could not decide it because the maps behind its main theorem are not printed. OpenAI's README calls the collection raw research data rather than polished papers, and the release's record is part of the context: three manuscripts were withdrawn on 7 October 2026 over a sign error and 14 others revised. Autonomy is ai-led on the strictest defensible reading, as for the other families split from this release: the README attributes the manuscripts to an unreleased internal model following a single procedure, while humans chose the problems and ran the release, and no human author is named.",
+    "independent_checks": [
+      {
+        "who": "Carlos Toledo, cert-machine",
+        "url": "https://github.com/carlostoledo1891/cert-machine/blob/801cd9c19c7dfa3ff339088bebe1e5c1bf07d1cf/corpus/omega-nine-fourths/VERDICT.md",
+        "outcome": "Certified on 2026-11-25: the square exponent 9/4, dual exponent 1/2 and rectangular formula for division-free straight-line programs over every field, proved in Lean 4.34.1 from openai/math 92b516ef with only propext, Classical.choice and Quot.sound, checked by Lean's kernel, nanoda and con-leche on a second machine, and matched against two statements written blind by AI agents. States that no human has checked the mathematics and that the per-n nonscalar gate count and geometric border rank bound are not in the release."
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI: The matrix multiplication exponent is nine fourths (PDF, 24 November 2026)",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: scope of the Lean formalization for family 379",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/379.md",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: Comparator challenge statement (MatrixExponent.lean)",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math release history, 24 November 2026 entry",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/history.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "cert-machine: omega equals nine fourths, verdict and scope",
+        "url": "https://github.com/carlostoledo1891/cert-machine/blob/801cd9c19c7dfa3ff339088bebe1e5c1bf07d1cf/corpus/omega-nine-fourths/VERDICT.md",
+        "kind": "commentary"
+      },
+      {
+        "label": "Andreas Maier: Matrix multiplication has an exponent of 9/4, OpenAI claims, and not 2",
+        "url": "https://akmaier.substack.com/p/matrix-multiplication-has-an-exponent",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "mathdb",
+        "id": "388199",
+        "title": "Is the exponent of matrix multiplication 2?",
+        "url": "https://mathdb.com/p/388199/is-the-exponent-of-matrix-multiplication-2",
+        "note": "Recorded as claimed progress when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "algorithms",
+      "matrix-multiplication",
+      "complexity",
+      "tensors",
+      "lower-bounds",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-24-polynomial-hirsch-conjecture-disproof",
+    "title": "Polynomial Hirsch conjecture claimed false by an unreleased OpenAI model",
+    "claim": "An OpenAI manuscript with no human author constructs, for every large \\(n\\), a bounded simple rational polytope with exactly \\(n\\) facets and dimension \\(n^{o(1)}\\) whose graph diameter exceeds every fixed power of \\(n\\), which would disprove the polynomial Hirsch conjecture.",
+    "field": "mathematics",
+    "date": "2026-11-24",
+    "lab": "OpenAI",
+    "model": "Unreleased internal OpenAI model, not named in the release",
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Hirsch proposed in 1957 that a \\(d\\)-dimensional polyhedron with \\(n\\) facets has graph diameter at most \\(n - d\\). Klee and Walkup refuted it for unbounded polyhedra and Santos for bounded polytopes in 2012, but his counterexamples exceed the bound only by a linear amount, while the best general upper bounds, from Kalai and Kleitman, are quasipolynomial. The polynomial Hirsch conjecture, stated as Conjecture 1.3 in Santos's paper, asks for a single polynomial bound valid in every dimension. The manuscript's Theorem 1.1 gives simple rational polytopes with \\(n\\) facets, dimension \\(n^{o(1)}\\) and diameter \\(n^{\\omega(1)}\\), even when a single move may cross any face of dimension up to a prescribed \\(s(n) = n^{o(1)}\\), and shows that on these polytopes any two vertices whose values of one linear objective differ by at least \\(n^{-\\alpha}\\) of its range are superpolynomially far apart. Theorem 1.2 gives a bound with dimension and facet excess both prescribed. Corollary 14.3 makes the link to the simplex method concrete: packing linear programs in which every edge path from the minimizer to the maximizer of the coordinate sum is superpolynomially long, so no edge-following pivot rule is polynomial in the worst case. Gil Kalai, who ran the Polymath3 project on the conjecture in 2010, notes that the construction is geometric and does not work in the more general abstract setting. It was released on 24 November 2026 as family 380, beside the strongly polynomial linear programming claim.",
+    "novelty_check": "Searched this registry for polytope, Hirsch, diameter and simplex: no earlier entry. The manuscript cites Santos's bounded counterexample to the original conjecture, Matschke, Santos and Weibel's 20-dimensional one, and the quasipolynomial upper bounds of Kalai and Kleitman and their refinements; none is superpolynomial. MathDB lists the polynomial Hirsch conjecture (397683) as open, and Kalai's 28 November post, by the person who posed and pursued the question for decades, treats this as the first disproof.",
+    "caveats": "Graded claimed. No one outside OpenAI has reported checking the construction. Kalai's post gives quick impressions, that the paper is well written, and is not a check. The Lean statement not_polynomialHirsch in Hirsch.lean, read for this entry, says that no polynomial in the facet count bounds the edge distance between vertices of simple polytopes, which is the conjecture's negation, but no outside rebuild or statement audit was found, and vibemathed records the formal side as Lean-checked with the statement unaudited. The result does not settle the true growth rate, since the quasipolynomial upper bounds stand. Ilan Adler, quoted by Kalai, points out that it does not rule out a strongly polynomial vertex-following algorithm for linear programming, because linear programs can be reduced to cases where the diameter is known to be small. OpenAI's README calls the collection raw research data rather than polished papers, and the release's record is part of the context: three manuscripts were withdrawn on 7 October 2026 over a sign error and 14 others revised. Autonomy is ai-led on the strictest defensible reading, as for the other families split from this release: the README attributes the manuscripts to an unreleased internal model following a single procedure, while humans chose the problems and ran the release, and no human author is named.",
+    "sources": [
+      {
+        "label": "OpenAI: Superpolynomial graph diameter of simple polytopes (PDF, 24 November 2026)",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: scope of the Lean formalization for family 380",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/380.md",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: Comparator challenge statement (Hirsch.lean)",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math release history, 24 November 2026 entry",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/history.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Gil Kalai: The polynomial Hirsch conjecture is false and other big news on linear programming",
+        "url": "https://gilkalai.wordpress.com/2026/11/28/the-polynomial-hirsch-conjecture-is-false-and-other-big-news-on-linear-programming/",
+        "kind": "commentary"
+      },
+      {
+        "label": "vibemathed: The polynomial Hirsch conjecture",
+        "url": "https://vibemathed.com/problem/polynomial-hirsch-conjecture-for-polytope-graph-diameter",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "polynomial-hirsch-conjecture-for-polytope-graph-diameter",
+        "url": "https://vibemathed.com/problem/polynomial-hirsch-conjecture-for-polytope-graph-diameter",
+        "note": "Recorded there as disproved, a candidate with review pending, verification Lean-checked with the statement unaudited."
+      },
+      {
+        "registry": "mathdb",
+        "id": "397683",
+        "title": "The Polynomial Hirsch Conjecture",
+        "url": "https://mathdb.com/p/397683/the-polynomial-hirsch-conjecture",
+        "note": "Listed as open when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "discrete-geometry",
+      "polytopes",
+      "linear-programming",
+      "lean",
+      "construction"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-24-strongly-polynomial-linear-programming",
+    "title": "Strongly polynomial linear programming claimed by an unreleased OpenAI model",
+    "claim": "An OpenAI manuscript with no human author claims a deterministic algorithm that solves any linear program with real coefficients in a number of arithmetic steps polynomial in the numbers of variables and constraints alone, answering Smale's ninth problem; its Lean formalization covers only rational inputs.",
+    "field": "computer-science",
+    "date": "2026-11-24",
+    "lab": "OpenAI",
+    "model": "Unreleased internal OpenAI model, not named in the release",
+    "year_posed": 1982,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Every polynomial-time algorithm for linear programming since Khachiyan's ellipsoid method in 1979 has had an operation count that grows with the bit length of the input, so two programs of the same dimensions can cost very different amounts. Megiddo asked whether the dimensions alone could bound the arithmetic, and Smale listed the question as the ninth of his problems for the century. Strongly polynomial algorithms were known only for structured classes: Tardos's for constraint matrices with short entries, Megiddo's for fixed dimension and for two variables per inequality, and the algorithm of Dadush, Koh, Natura, Olver and Végh for matrices with at most two nonzeros in each row or column. The 58-page manuscript claims Theorem 1 for arbitrary real \\(A\\), \\(b\\), \\(c\\) in a uniform real-arithmetic model, returning a strictly complementary primal-dual pair, an improving ray, or an infeasibility certificate with support at most \\(1 + \\operatorname{rank} A\\). Its method treats changes of the unit of each coordinate as queries that return reliably signed entries, combines the signs across queries to locate a witness, and replaces logarithms of subdeterminant magnitudes by short substitutes so that each query is an ordinary polynomial-time linear program on short rational data. Stated consequences are strongly polynomial convex quadratic programming and monotone linear complementarity, a deterministic algorithm for fixed points of max-norm contractions, strongly polynomial time for deterministic turn-based mean-payoff games, and polynomial bit time for stochastic ones with binary rational data. The paper does not mention parity games or Condon's simple stochastic games; vibemathed lists both as consequences through the standard reductions, and they are not entered separately here. It was released on 24 November 2026 as family 380, together with the disproof of the polynomial Hirsch conjecture.",
+    "novelty_check": "Searched this registry for linear programming, simplex, polytope, mean-payoff and stochastic games: no earlier entry. The manuscript's own survey of strongly polynomial methods (Tardos; Megiddo; Vavasis and Ye; Dadush, Huiberts, Natura and Végh; Dadush, Koh, Natura, Olver and Végh) covers only structured or condition-dependent classes, and MathDB lists Smale's ninth problem (400735) as open. Gil Kalai's post of 28 November, written after Jesús De Loera brought the release to his attention, treats it as the first strongly polynomial algorithm for general linear programming and names no earlier claim, and a web search for one turned up none. The year recorded is that of the earlier of the two Megiddo papers (1982 and 1983) the manuscript cites for the question; Smale's formulation is from 1998.",
+    "caveats": "Graded claimed. Nobody outside OpenAI has reported checking the argument; Kalai's post reports the result and says an online seminar to study it is planned, which is not a check. The Lean formalization is narrower than the headline: OpenAI's scope document states it for fixed rational RAM programs, with instruction counts polynomial in the dimensions and rational bit lengths polynomial in the input length, so the claim for arbitrary real coefficients, which is the setting of Smale's question, is not machine-checked. The Comparator statements were written by OpenAI alongside the proofs, and no outside statement audit or rebuild was found. OpenAI's README calls the collection raw research data rather than polished papers, and the release's record is part of the context: three manuscripts were withdrawn on 7 October 2026 over a sign error and 14 others revised. Autonomy is ai-led on the strictest defensible reading, as for the other families split from this release: the README attributes the manuscripts to an unreleased internal model following a single procedure, while humans chose the problems and ran the release, and no human author is named.",
+    "sources": [
+      {
+        "label": "OpenAI: Strongly polynomial linear programming (PDF, 24 November 2026)",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: scope of the Lean formalization for family 380",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/380.md",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: Comparator challenge statement (LinearProgramming.lean)",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LinearProgramming.lean",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math release history, 24 November 2026 entry",
+        "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/history.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Gil Kalai: The polynomial Hirsch conjecture is false and other big news on linear programming",
+        "url": "https://gilkalai.wordpress.com/2026/11/28/the-polynomial-hirsch-conjecture-is-false-and-other-big-news-on-linear-programming/",
+        "kind": "commentary"
+      },
+      {
+        "label": "vibemathed: Smale's ninth problem",
+        "url": "https://vibemathed.com/problem/strongly-polynomial-linear-programming-smale-s-ninth-problem",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "strongly-polynomial-linear-programming-smale-s-ninth-problem",
+        "url": "https://vibemathed.com/problem/strongly-polynomial-linear-programming-smale-s-ninth-problem",
+        "note": "Recorded there as a candidate with review pending, verification Lean-checked."
+      },
+      {
+        "registry": "mathdb",
+        "id": "400735",
+        "title": "Smale's Problem 9: strongly polynomial-time linear programming",
+        "url": "https://mathdb.com/p/400735/smale-s-problem-9-strongly-polynomial-time-linear-programming",
+        "note": "Listed as open when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "algorithms",
+      "linear-programming",
+      "optimization",
+      "complexity",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-25-cogentic-deterministic-factoring",
+    "title": "Deterministic subexponential integer factoring claimed by Google's Cogentic harness",
+    "claim": "A paper produced by Google's Cogentic agent harness on Gemini 4, with no human author, claims a deterministic algorithm that factors every composite \\(N\\) in time \\(\\exp(3(\\ln N)^{3/4})\\) without randomness or unproven hypotheses, and a deterministic construction of a quadratic nonresidue modulo a prime \\(p\\) in time \\(\\exp(O((\\ln p)^{1/2}\\ln\\ln p))\\), which would beat the Burgess barrier.",
+    "field": "computer-science",
+    "date": "2026-11-25",
+    "lab": "Google Research",
+    "model": "Gemini 4 inside the Cogentic multi-agent harness",
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Without randomness, factoring has been exponential: Pollard and Strassen reached \\(N^{1/4+o(1)}\\), and after nearly five decades Hittmeir reached \\(N^{2/9+o(1)}\\) and Harvey \\(N^{1/5+o(1)}\\). The 59-page paper claims \\(\\exp(3(\\ln N)^{3/4}) = L_N[3/4, o(1)]\\) unconditionally and deterministically. Its second result constructs a quadratic nonresidue modulo an odd prime \\(p\\) deterministically in subexponential time, against the unconditional \\(\\tilde O(p^{1/(4\\sqrt e)})\\) of Burgess and Vinogradov; under the generalized Riemann hypothesis this is easy, so the claim is that the hypothesis is not needed. The method pulls a quadratic character back into many quadratic fields and their biquadratic composita and walks short principal ideals with weighted lattice reduction. Every paper in the batch carries the same footnote: it 'was entirely obtained by Cogentic, an agentic framework for mathematical discovery, using Gemini 4 as the base model', with 'no human interaction other than the initial prompt for Cogentic to generate a full proof', and the harness was built by Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas and Di Wang. The harness paper (arXiv:2609.40324) describes an orchestrator that allocates independent provers across proof directions and passes their output through adversarial verifier agents before admitting it to a persistent ledger.",
+    "novelty_check": "Searched this registry for factoring and quadratic nonresidue: no earlier entry. The paper's survey places the deterministic record at Harvey's \\(N^{1/5+o(1)}\\) with later refinements at the same exponent. vibemathed titles this record as resolving 'Rudich and Rousseau's Conjecture 1', dated 2026, but that phrase does not appear in the paper, and no such conjecture was found; the entry does not use the framing.",
+    "caveats": "Graded claimed. Moving deterministic factoring from \\(N^{1/5}\\) to subexponential, and nonresidues past Burgess without the Riemann hypothesis, would each be a major result. No human author is named on the paper; the seven people credited built the harness, and none is on record as having checked this result. The Cogentic harness paper says its earlier results were each verified by domain experts, but the 25 November papers make no such statement, and no outside reader, Lean formalization or referee report was found as of 2026-12-03; coverage so far is from aggregators only. The repository README carries Google's standard disclaimer that this is not an official Google product. Autonomy is ai-led rather than autonomous: the disclosure says there was no human input after the prompt, which would support autonomous, but it is a self-report that cannot be checked, and the registry has given autonomous only to results whose proofs were machine-checked (compare 2026-07-20-gaussian-moments and 2026-10-26-eth-refuted-claude, both ai-led on similar disclosures).",
+    "sources": [
+      {
+        "label": "Cogentic: Unconditional Deterministic Subexponential Integer Factoring and Quadratic Nonresidue Construction (PDF)",
+        "url": "https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/deterministic_factoring_l34/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "google-research: index of Cogentic research papers",
+        "url": "https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/README.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Cogentic: Multi-Agent Orchestration for Automated Proof Discovery (arXiv:2609.40324)",
+        "url": "https://arxiv.org/abs/2609.40324",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: deterministic subexponential integer factoring",
+        "url": "https://vibemathed.com/problem/deterministic-integer-factoring-in-exp-o-ln-n-3-4-time",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "deterministic-integer-factoring-in-exp-o-ln-n-3-4-time",
+        "url": "https://vibemathed.com/problem/deterministic-integer-factoring-in-exp-o-ln-n-3-4-time",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "algorithms",
+      "number-theory",
+      "factoring",
+      "derandomization",
+      "complexity",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-25-cogentic-discrete-log-small-characteristic",
+    "title": "Discrete logarithms in small characteristic below quasi-polynomial time claimed by Google's Cogentic harness",
+    "claim": "A paper produced by Google's Cogentic agent harness on Gemini 4, with no human author, claims an unconditional zero-error algorithm for discrete logarithms in \\(\\mathbb{F}_{p^n}^\\times\\) for fixed \\(p\\) running in time \\(\\exp((2+o(1))(\\ln n)^2/\\ln\\ln\\ln n) = (p^n)^{o(\\log n)}\\), below the quasi-polynomial bounds of Kleinjung and Wesolowski.",
+    "field": "computer-science",
+    "date": "2026-11-25",
+    "lab": "Google Research",
+    "model": "Gemini 4 inside the Cogentic multi-agent harness",
+    "year_posed": 2014,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Barbulescu, Gaudry, Joux and Thomé showed heuristically in 2014 that discrete logarithms in finite fields of small characteristic take quasi-polynomial time \\((p^n)^{O(\\log n)}\\), and Kleinjung and Wesolowski made a quasi-polynomial bound rigorous in 2022, with Lido extending it in 2026. The 36-page paper claims to go below quasi-polynomial, by a factor \\(\\ln\\ln\\ln n\\) in the exponent, unconditionally. It replaces the degree-halving Frobenius polynomials of the earlier descent by sparse linearized Frobenius pencils over a slowly growing intermediate field, so that each descent step reduces divisor degrees by an unbounded factor, and controls the splitting probabilities with Hasse-Weil bounds on restricted monodromy groups. vibemathed records it as a partial resolution, since polynomial time remains open. Every paper in the batch carries the same footnote: it 'was entirely obtained by Cogentic, an agentic framework for mathematical discovery, using Gemini 4 as the base model', with 'no human interaction other than the initial prompt for Cogentic to generate a full proof', and the harness was built by Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas and Di Wang. The harness paper (arXiv:2609.40324) describes an orchestrator that allocates independent provers across proof directions and passes their output through adversarial verifier agents before admitting it to a persistent ledger.",
+    "novelty_check": "Searched this registry for discrete logarithm and finite fields: no earlier entry. The paper compares itself with Barbulescu, Gaudry, Joux and Thomé (2014), Kleinjung and Wesolowski (2022) and Lido (2026); no sub-quasi-polynomial bound before it was found. The year recorded is that of the 2014 heuristic algorithm, which posed the question of what the true complexity is.",
+    "caveats": "Graded claimed. The improvement is in a slowly growing factor of the exponent, so even if correct it does not change the practical security of any deployed system, which already avoids small-characteristic fields. No human author is named on the paper; the seven people credited built the harness, and none is on record as having checked this result. The Cogentic harness paper says its earlier results were each verified by domain experts, but the 25 November papers make no such statement, and no outside reader, Lean formalization or referee report was found as of 2026-12-03; coverage so far is from aggregators only. The repository README carries Google's standard disclaimer that this is not an official Google product. Autonomy is ai-led rather than autonomous: the disclosure says there was no human input after the prompt, which would support autonomous, but it is a self-report that cannot be checked, and the registry has given autonomous only to results whose proofs were machine-checked (compare 2026-07-20-gaussian-moments and 2026-10-26-eth-refuted-claude, both ai-led on similar disclosures).",
+    "sources": [
+      {
+        "label": "Cogentic: Discrete Logarithms in Finite Fields of Fixed Characteristic in Sub-Quasi-Polynomial Time (PDF)",
+        "url": "https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/discrete_logarithm/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "google-research: index of Cogentic research papers",
+        "url": "https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/README.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Cogentic: Multi-Agent Orchestration for Automated Proof Discovery (arXiv:2609.40324)",
+        "url": "https://arxiv.org/abs/2609.40324",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: discrete logarithms in finite fields of small characteristic",
+        "url": "https://vibemathed.com/problem/discrete-logarithms-in-finite-fields-of-fixed-characteristic-in-sub-quasi-polyno",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "discrete-logarithms-in-finite-fields-of-fixed-characteristic-in-sub-quasi-polyno",
+        "url": "https://vibemathed.com/problem/discrete-logarithms-in-finite-fields-of-fixed-characteristic-in-sub-quasi-polyno",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "algorithms",
+      "number-theory",
+      "cryptography",
+      "finite-fields",
+      "complexity",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-25-cogentic-edge-reconstruction-linear-density",
+    "title": "Edge reconstruction for graphs of linear density claimed by Google's Cogentic harness",
+    "claim": "A paper produced by Google's Cogentic agent harness on Gemini 4, with no human author, claims that every simple graph on \\(n \\ge 4\\) vertices with at least \\(1000n\\) edges is determined up to isomorphism by its deck of single-edge-deleted subgraphs, lowering Müller's 1977 threshold of \\(n\\log_2 n\\) edges to linear density.",
+    "field": "mathematics",
+    "date": "2026-11-25",
+    "lab": "Google Research",
+    "model": "Gemini 4 inside the Cogentic multi-agent harness",
+    "year_posed": 1964,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Harary's 1964 edge reconstruction conjecture says every simple graph with at least four edges is determined by the multiset of its edge-deleted subgraphs. Lovász proved it in 1972 for graphs with more than half of all possible edges, and Müller lowered the threshold in 1977 to \\(m > n\\log_2 n\\), which has been the general unconditional bound since. The 47-page paper claims it for every graph with \\(m \\ge 1000n\\), so in particular for every graph of average degree at least 2000. Its argument orders a Kruskal spanning tree lexicographically by degree across dyadic degree thresholds, shows that a counterexample would concentrate entropy on low-multiplicity components, and rules that out with three polynomial-counting mechanisms. It is a partial result: the conjecture for sparse graphs remains open. Every paper in the batch carries the same footnote: it 'was entirely obtained by Cogentic, an agentic framework for mathematical discovery, using Gemini 4 as the base model', with 'no human interaction other than the initial prompt for Cogentic to generate a full proof', and the harness was built by Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas and Di Wang. The harness paper (arXiv:2609.40324) describes an orchestrator that allocates independent provers across proof directions and passes their output through adversarial verifier agents before admitting it to a persistent ledger.",
+    "novelty_check": "Searched this registry for graph reconstruction: no earlier entry. The paper's survey places the general threshold at Müller's \\(n\\log_2 n\\) from 1977; a web search found no linear-density result before it.",
+    "caveats": "Graded claimed. Even if correct this is a restricted case of the conjecture, which remains open below average degree 2000. No human author is named on the paper; the seven people credited built the harness, and none is on record as having checked this result. The Cogentic harness paper says its earlier results were each verified by domain experts, but the 25 November papers make no such statement, and no outside reader, Lean formalization or referee report was found as of 2026-12-03; coverage so far is from aggregators only. The repository README carries Google's standard disclaimer that this is not an official Google product. Autonomy is ai-led rather than autonomous: the disclosure says there was no human input after the prompt, which would support autonomous, but it is a self-report that cannot be checked, and the registry has given autonomous only to results whose proofs were machine-checked (compare 2026-07-20-gaussian-moments and 2026-10-26-eth-refuted-claude, both ai-led on similar disclosures).",
+    "sources": [
+      {
+        "label": "Cogentic: Unconditional Edge Reconstruction of Simple Graphs of Linear Density (PDF)",
+        "url": "https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/edge_reconstruction/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "google-research: index of Cogentic research papers",
+        "url": "https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/README.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Cogentic: Multi-Agent Orchestration for Automated Proof Discovery (arXiv:2609.40324)",
+        "url": "https://arxiv.org/abs/2609.40324",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: Harary's edge reconstruction conjecture at linear density",
+        "url": "https://vibemathed.com/problem/unconditional-edge-reconstruction-of-simple-graphs-of-linear-density",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "unconditional-edge-reconstruction-of-simple-graphs-of-linear-density",
+        "url": "https://vibemathed.com/problem/unconditional-edge-reconstruction-of-simple-graphs-of-linear-density",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "graph-theory",
+      "graph-reconstruction",
+      "combinatorics",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-25-cogentic-factoring-l-one-third",
+    "title": "Unconditional integer factoring in time L[1/3] claimed by Google's Cogentic harness",
+    "claim": "A paper produced by Google's Cogentic agent harness on Gemini 4, with no human author, claims a zero-error randomized algorithm that factors every integer \\(N\\) in expected time \\(L_N[1/3, 105]\\) with no unproven hypotheses, which would put the number field sieve's heuristic exponent \\(1/3\\) on a rigorous footing for the first time.",
+    "field": "computer-science",
+    "date": "2026-11-25",
+    "lab": "Google Research",
+    "model": "Gemini 4 inside the Cogentic multi-agent harness",
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "The fastest practical factoring method, the general number field sieve, runs in heuristic time \\(L_N[1/3, c]\\), but its analysis rests on unproven assumptions about the smoothness of the numbers it generates; the best rigorous bound has been \\(L_N[1/2, 1]\\), from Lenstra and Pomerance in 1992. The 54-page paper claims a Las Vegas algorithm on a multitape Turing machine with expected time \\(L_N[1/3, 105]\\) and workspace \\(L_N[1/3, 40]\\), every prime factor certified by the AKS primality test and every constant effectively computable. The constant 105 is far above the sieve's heuristic constant, so the claim concerns the exponent, not speed in practice. The abstract names four ingredients: a smooth weight that avoids Siegel zeros, a truncated discrete Laplace sampler, a backward telescoping along a geometric descent ladder, and Stark-Chebotarev square certification with deterministic 3-adic square roots. Every paper in the batch carries the same footnote: it 'was entirely obtained by Cogentic, an agentic framework for mathematical discovery, using Gemini 4 as the base model', with 'no human interaction other than the initial prompt for Cogentic to generate a full proof', and the harness was built by Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas and Di Wang. The harness paper (arXiv:2609.40324) describes an orchestrator that allocates independent provers across proof directions and passes their output through adversarial verifier agents before admitting it to a persistent ledger.",
+    "novelty_check": "Searched this registry for factoring, number field sieve and smoothness: no earlier entry. The paper's own survey places the rigorous record at Lenstra and Pomerance's \\(L_N[1/2, 1]\\) from 1992, and a web search found no rigorous \\(L[1/3]\\) result before it.",
+    "caveats": "Graded claimed. A rigorous \\(L[1/3]\\) bound would settle a question open since the number field sieve was introduced around 1990, and it is the most consequential claim in the batch; it does not break RSA, since the sieve already achieves this exponent in practice. No human author is named on the paper; the seven people credited built the harness, and none is on record as having checked this result. The Cogentic harness paper says its earlier results were each verified by domain experts, but the 25 November papers make no such statement, and no outside reader, Lean formalization or referee report was found as of 2026-12-03; coverage so far is from aggregators only. The repository README carries Google's standard disclaimer that this is not an official Google product. Autonomy is ai-led rather than autonomous: the disclosure says there was no human input after the prompt, which would support autonomous, but it is a self-report that cannot be checked, and the registry has given autonomous only to results whose proofs were machine-checked (compare 2026-07-20-gaussian-moments and 2026-10-26-eth-refuted-claude, both ai-led on similar disclosures).",
+    "sources": [
+      {
+        "label": "Cogentic: Unconditional Integer Factorization in Time L_N[1/3, O(1)] (PDF)",
+        "url": "https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/integer_factorization/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "google-research: index of Cogentic research papers",
+        "url": "https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/README.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Cogentic: Multi-Agent Orchestration for Automated Proof Discovery (arXiv:2609.40324)",
+        "url": "https://arxiv.org/abs/2609.40324",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: rigorous number field sieve exponent",
+        "url": "https://vibemathed.com/problem/unconditional-integer-factorization-in-time-l-n-1-3-o-1",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "unconditional-integer-factorization-in-time-l-n-1-3-o-1",
+        "url": "https://vibemathed.com/problem/unconditional-integer-factorization-in-time-l-n-1-3-o-1",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "algorithms",
+      "number-theory",
+      "factoring",
+      "complexity",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-25-cogentic-log-rank-square-root-barrier",
+    "title": "Log-rank conjecture: square-root barrier claimed broken by Google's Cogentic harness",
+    "claim": "A paper produced by Google's Cogentic agent harness on Gemini 4, with no human author, claims that every Boolean matrix of real rank \\(r\\) has deterministic communication complexity \\(O(r^{1/2-\\varepsilon})\\) with \\(\\varepsilon = 5 \\times 10^{-6}\\), the first polynomial improvement on the \\(O(\\sqrt r)\\) bound toward the Lovász-Saks log-rank conjecture.",
+    "field": "computer-science",
+    "date": "2026-11-25",
+    "lab": "Google Research",
+    "model": "Gemini 4 inside the Cogentic multi-agent harness",
+    "year_posed": 1988,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Lovász and Saks conjectured in 1988 that the deterministic communication complexity of a Boolean matrix is polynomial in the logarithm of its rank. The best upper bounds have been \\(O(\\sqrt r \\log r)\\) (Lovett, 2016) and \\(O(\\sqrt r)\\) (Sudakov and Tomon, 2023), and the paper notes that the methods behind them, through the \\(\\gamma_2\\) norm or discrepancy, apply to arbitrary real matrices and cannot go below \\(\\sqrt r\\). The 37-page paper claims \\(O(r^{1/2-\\varepsilon})\\) with a tiny explicit \\(\\varepsilon\\), and a monochromatic rectangle of density \\(2^{-O(r^{1/2-\\varepsilon})}\\), by building a product measure under which the sign matrix is biased yet stable, expressing its singular vectors as quadratic forms in third-moment tensors, and ruling out the resulting slices with a degree-2 Gaussian tilt and hypercontractivity. It is a polynomial improvement in the exponent, far from the conjectured polylogarithmic bound. Every paper in the batch carries the same footnote: it 'was entirely obtained by Cogentic, an agentic framework for mathematical discovery, using Gemini 4 as the base model', with 'no human interaction other than the initial prompt for Cogentic to generate a full proof', and the harness was built by Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas and Di Wang. The harness paper (arXiv:2609.40324) describes an orchestrator that allocates independent provers across proof directions and passes their output through adversarial verifier agents before admitting it to a persistent ledger.",
+    "novelty_check": "Searched this registry for communication complexity and log-rank: no earlier entry. The paper's survey places the record at Sudakov and Tomon's \\(O(\\sqrt r)\\); a web search found no earlier sub-square-root bound.",
+    "caveats": "Graded claimed. The improvement in the exponent is \\(5 \\times 10^{-6}\\), so the claim stands or falls on the barrier-crossing argument rather than on its size. No human author is named on the paper; the seven people credited built the harness, and none is on record as having checked this result. The Cogentic harness paper says its earlier results were each verified by domain experts, but the 25 November papers make no such statement, and no outside reader, Lean formalization or referee report was found as of 2026-12-03; coverage so far is from aggregators only. The repository README carries Google's standard disclaimer that this is not an official Google product. Autonomy is ai-led rather than autonomous: the disclosure says there was no human input after the prompt, which would support autonomous, but it is a self-report that cannot be checked, and the registry has given autonomous only to results whose proofs were machine-checked (compare 2026-07-20-gaussian-moments and 2026-10-26-eth-refuted-claude, both ai-led on similar disclosures).",
+    "sources": [
+      {
+        "label": "Cogentic: Breaking the Square-Root Barrier for the Log-Rank Conjecture (PDF)",
+        "url": "https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/logrank_conjecture/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "google-research: index of Cogentic research papers",
+        "url": "https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/README.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Cogentic: Multi-Agent Orchestration for Automated Proof Discovery (arXiv:2609.40324)",
+        "url": "https://arxiv.org/abs/2609.40324",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: the log-rank conjecture below square-root rank",
+        "url": "https://vibemathed.com/problem/breaking-the-square-root-barrier-for-the-log-rank-conjecture",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "breaking-the-square-root-barrier-for-the-log-rank-conjecture",
+        "url": "https://vibemathed.com/problem/breaking-the-square-root-barrier-for-the-log-rank-conjecture",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "communication-complexity",
+      "complexity",
+      "boolean-matrices",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-25-cogentic-one-fifth-nash",
+    "title": "Exact polynomial-time 1/5-approximate Nash equilibria claimed by Google's Cogentic harness",
+    "claim": "A paper produced by Google's Cogentic agent harness on Gemini 4, with no human author, claims a deterministic polynomial-time algorithm that outputs an exact \\(1/5\\)-approximate Nash equilibrium of any bimatrix game with payoffs in \\([0, 1]\\), improving the best polynomial-time guarantee from about \\(0.3095 + \\delta\\).",
+    "field": "computer-science",
+    "date": "2026-11-25",
+    "lab": "Google Research",
+    "model": "Gemini 4 inside the Cogentic multi-agent harness",
+    "year_posed": 2006,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Computing an exact Nash equilibrium of a two-player game is PPAD-complete, so the question since 2006 has been how small an additive approximation can be found in polynomial time. The sequence of records runs from \\(1/2\\) and \\(0.382\\) (Daskalakis, Mehta and Papadimitriou) through \\(0.3639\\) (Bosse, Byrka and Markakis), \\(0.3393\\) (Tsaknakis and Spirakis) and \\(1/3 + \\delta\\) (Deligkas, Fasoulakis and Markakis) to about \\(0.30954 + \\delta\\) (Li and Li, 2026). The 41-page paper claims \\(1/5\\) exactly, by computing the zero-sum security values, returning the minimax profile when both are at most \\(1/5\\), and otherwise running a constant-horizon bank of averaged strategies against a 'kite' linear program, with an analysis through a Volterra integral inequality and an exact rational certificate that a three-variable function stays below \\(-1/3000\\). Every paper in the batch carries the same footnote: it 'was entirely obtained by Cogentic, an agentic framework for mathematical discovery, using Gemini 4 as the base model', with 'no human interaction other than the initial prompt for Cogentic to generate a full proof', and the harness was built by Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas and Di Wang. The harness paper (arXiv:2609.40324) describes an orchestrator that allocates independent provers across proof directions and passes their output through adversarial verifier agents before admitting it to a persistent ledger.",
+    "novelty_check": "Searched this registry for Nash equilibrium and bimatrix games: no earlier entry. The paper's Table 1 surveys the polynomial-time records listed above. Its first version omitted Li and Li (arXiv:2610.05317); a revision the same day, at commit 49cfe083, added the citation and says no algorithmic or proof content changed. The year recorded is that of Daskalakis, Mehta and Papadimitriou's constant-factor algorithms, first presented at WINE 2006, which opened the question.",
+    "caveats": "Graded claimed. The step from about 0.31 to 0.2 is much larger than any earlier step in the sequence. Aranyak Mehta, one of the seven people who built the harness, is a coauthor of the 2006 paper that opened this line of work, which is context for why the problem was chosen, not evidence about the proof. No human author is named on the paper; the seven people credited built the harness, and none is on record as having checked this result. The Cogentic harness paper says its earlier results were each verified by domain experts, but the 25 November papers make no such statement, and no outside reader, Lean formalization or referee report was found as of 2026-12-03; coverage so far is from aggregators only. The repository README carries Google's standard disclaimer that this is not an official Google product. Autonomy is ai-led rather than autonomous: the disclosure says there was no human input after the prompt, which would support autonomous, but it is a self-report that cannot be checked, and the registry has given autonomous only to results whose proofs were machine-checked (compare 2026-07-20-gaussian-moments and 2026-10-26-eth-refuted-claude, both ai-led on similar disclosures).",
+    "sources": [
+      {
+        "label": "Cogentic: An Exact Polynomial-Time Algorithm for 1/5-Approximate Nash Equilibria in Bimatrix Games (PDF, revised to cite Li and Li)",
+        "url": "https://github.com/google-research/google-research/blob/49cfe083b61d9b72a1676c65afcb4f5ce6a90c86/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "google-research: index of Cogentic research papers",
+        "url": "https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/README.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Cogentic: Multi-Agent Orchestration for Automated Proof Discovery (arXiv:2609.40324)",
+        "url": "https://arxiv.org/abs/2609.40324",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: approximate Nash equilibria in bimatrix games",
+        "url": "https://vibemathed.com/problem/an-exact-polynomial-time-algorithm-for-1-5-approximate-nash-equilibria-in-bimatr",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "an-exact-polynomial-time-algorithm-for-1-5-approximate-nash-equilibria-in-bimatr",
+        "url": "https://vibemathed.com/problem/an-exact-polynomial-time-algorithm-for-1-5-approximate-nash-equilibria-in-bimatr",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "algorithms",
+      "game-theory",
+      "nash-equilibria",
+      "complexity",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-25-graceful-leaf-extensions-threshold",
+    "title": "Polynomial threshold for graceful leaf extensions of trees, from an anonymous AI-assisted working preprint",
+    "claim": "A working preprint credited only to Aky-lab proves that attaching leaves to any \\(n\\)-vertex tree in any prescribed numbers yields a graceful tree once the final edge count is at least \\(3{,}955{,}201 n^7\\), with both graph theorems formalized in Lean; the general Graceful Tree Conjecture remains open.",
+    "field": "mathematics",
+    "date": "2026-11-25",
+    "lab": "Independent (Aky-lab)",
+    "model": "Unnamed research agents, Dot for Lean, and Codex",
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "A tree with \\(N\\) edges is graceful if its vertices can be labelled \\(0, \\dots, N\\) so that the edge differences are exactly \\(1, \\dots, N\\); the Graceful Tree Conjecture, that every tree is graceful, is open. The 5-page preprint shows that any prescribed leaf extension of any tree is graceful above a degree-seven polynomial threshold in the original tree's order, without assuming the original tree is graceful, using the parities of the leaf counts to choose between two labelling constructions; equivalently, a counterexample with \\(N\\) edges has more than \\((N/3{,}955{,}201)^{1/7}\\) internal vertices. Release v1.2 holds 165 Lean files whose default build fails if either graph theorem depends on an axiom beyond the standard three, plus a Python replay of 143,780 cutoff cases. The README says: 'AI assistance was substantive: research agents developed labeling constructions and quantitative bounds, Dot produced Lean formalizations, and Codex maintained the manuscripts, reviewed statements, and replayed computational checks.'",
+    "novelty_check": "Searched this registry for graceful labelling: no earlier entry. The README cites Superdock's 2014 result for many leaves at one vertex and Lapierre and McGuinness's attachment constructions, and says it found no earlier publication posing this exact quantitative question, so the question appears to be self-posed.",
+    "caveats": "Graded claimed. No human author is named anywhere in the preprint, the repository or the GitHub account; vibemathed names a person as giving project direction, but nothing in the artifact supports the name, so it is not used here. The Lean build was not rerun for this entry and is not registered, and the theorem statements were not audited against the preprint. Three releases appeared within an hour on 25 November. The result is a partial one toward the conjecture, and the threshold constant is very large. Autonomy is ai-led on the README's description of the research agents' role.",
+    "sources": [
+      {
+        "label": "Polynomial thresholds for graceful leaf extensions of arbitrary trees (PDF, release v1.2)",
+        "url": "https://github.com/Aky-lab/graceful-leaf-threshold-preprint/blob/099ec10e6484e778d9f8108298d8de7afd91fc5c/fixed_core.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Aky-lab/graceful-leaf-threshold-preprint, release v1.2 with build transcript",
+        "url": "https://github.com/Aky-lab/graceful-leaf-threshold-preprint/releases/tag/v1.2",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: graceful leaf extensions of arbitrary trees",
+        "url": "https://vibemathed.com/problem/polynomial-threshold-for-graceful-leaf-extensions-of-arbitrary-trees",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "polynomial-threshold-for-graceful-leaf-extensions-of-arbitrary-trees",
+        "url": "https://vibemathed.com/problem/polynomial-threshold-for-graceful-leaf-extensions-of-arbitrary-trees",
+        "note": "Recorded there as a partial result, verification Lean-checked."
+      }
+    ],
+    "tags": [
+      "graph-theory",
+      "graceful-labelling",
+      "trees",
+      "lean",
+      "construction"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-25-sssp-almost-linear-undirected",
+    "title": "Almost-linear single-source shortest paths for real-weighted undirected graphs, proved with GPT Astra assistance",
+    "claim": "Iman Gholami and MohammadTaghi Hajiaghayi give a comparison-addition algorithm for single-source shortest paths in undirected graphs with nonnegative real lengths in expected time \\(O(m + n\\log\\log\\log n)\\), linear whenever \\(m = \\Omega(n\\log\\log\\log n)\\), and near-linear randomized algorithms for exact global minimum cut; their AI acknowledgement says GPT Astra models assisted with some proofs.",
+    "field": "computer-science",
+    "date": "2026-11-25",
+    "lab": "Independent",
+    "model": "GPT Astra 6.2 and GPT Astra 6, with Gemini Neon and GPT Sol for writing",
+    "humans": [
+      "Iman Gholami",
+      "MohammadTaghi Hajiaghayi"
+    ],
+    "verification": "author-verified",
+    "autonomy": "ai-assisted",
+    "detail": "Dijkstra's algorithm with Fibonacci heaps takes \\(O(m + n\\log n)\\) on real lengths, and Thorup reached linear time for integer weights on undirected graphs using word operations. In the comparison-addition model, where lengths are opaque reals, Pettie and Ramachandran's hierarchy approach paid \\(n\\log\\log r\\) in the weight spread \\(r\\), and the recent line that broke the sorting barrier reached \\(O(m\\sqrt{\\log n\\log\\log n})\\) for undirected graphs (Duan, Mao, Shu and Yin, later derandomized by Yan). The 86-page paper claims expected \\(O(m + n\\log\\log\\log n)\\), independent of the weight ratio, with exact distances and a shortest-path tree on every terminating run. It also gives exact global minimum cut in \\(O_h(m + n\\log^{(h)} n)\\) for each fixed \\(h\\) and \\(O((m+n)2^{O(\\log^* n)})\\) uniformly. The authors' AI acknowledgement reads: 'OpenAI's GPT Astra 6.2 and GPT Astra 6 assisted with the development of some proofs and with drafting and exposition. Gemini Neon and GPT Sol also assisted with the writing.' Lean files for both results are in the authors' repositories.",
+    "novelty_check": "Searched this registry for shortest paths and minimum cut: no earlier entry. The paper's survey places the undirected comparison-addition record at \\(O(m\\sqrt{\\log n\\log\\log n})\\) and states that neither argument gives a uniform linear-time algorithm, which is the open question it leaves. vibemathed records the result as a partial resolution.",
+    "caveats": "Graded author-verified: the authors state that responsibility for correctness rests with them. No one outside the authors is on record as having checked it. The paper was revised on 2 December (v2, 107 KB against 65 KB), and the bound is linear only when \\(m = \\Omega(n\\log\\log\\log n)\\). Lean formalizations are released in igholami/sssp-lean and igholami/mincut-lean but were not rebuilt for this entry and are not registered anywhere, and which statements they cover was not checked. Autonomy is ai-assisted on the authors' own description, that the models assisted with some proofs.",
+    "sources": [
+      {
+        "label": "arXiv:2611.34911, Linear Single-Source Shortest Path, Almost",
+        "url": "https://arxiv.org/abs/2611.34911",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: igholami/sssp-lean",
+        "url": "https://github.com/igholami/sssp-lean",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: igholami/mincut-lean",
+        "url": "https://github.com/igholami/mincut-lean",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: undirected single-source shortest paths in near-linear time",
+        "url": "https://vibemathed.com/problem/undirected-single-source-shortest-paths-in-o-m-n-log-log-log-n-expected-time",
+        "kind": "commentary"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "undirected-single-source-shortest-paths-in-o-m-n-log-log-log-n-expected-time",
+        "url": "https://vibemathed.com/problem/undirected-single-source-shortest-paths-in-o-m-n-log-log-log-n-expected-time",
+        "note": "Recorded there as unreviewed when checked on 2026-12-03."
+      }
+    ],
+    "tags": [
+      "algorithms",
+      "shortest-paths",
+      "graphs",
+      "minimum-cut",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-27-ai-hypertension-adherence-pilot-rct",
+    "title": "Pilot randomised trial finds AI education assistant comparable to human case managers for home blood pressure monitoring adherence in Taiwan",
+    "claim": "In a pilot trial randomising 1,957 participants in Taiwan to an AI health education assistant or a human case manager on an incentive-based digital platform, adherence to the 7-2-2 home blood pressure protocol was 50.9% against 50.5%, and blood pressure changes were similar in an interim complete-case analysis of 292.",
+    "field": "medicine",
+    "date": "2026-11-27",
+    "lab": "Taipei Veterans General Hospital and collaborators",
+    "model": "AI Health Education Assistant on a digital hypertension platform; underlying model not named in the abstract",
+    "humans": [
+      "Tzu-Han Chen",
+      "Ching-Fen Shen",
+      "Yann-Yuh Jou",
+      "Ming-Yueh Shih",
+      "Shu-Mei Yang",
+      "Wan-Yu Yeh",
+      "Cheng-Kuo Chang",
+      "Hao-Min Cheng",
+      "Ren-Hao Pan"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "The pilot ran from August to December 2024 and assigned 1,957 participants 1:1 to AI-assisted education or human case management on a platform that rewards home blood pressure measurement under Taiwan's 7-2-2 protocol. Adherence was 50.9% against 50.5%, a difference of 0.4 points (95% CI \\(-4.7\\) to \\(5.5\\)), which met non-inferiority against a 5-point margin that the authors call exploratory and post hoc; counting all randomised participants, it was 37.9% against 37.4%. For the protocol's blood pressure endpoint, baseline-adjusted differences were \\(-0.49\\) mmHg systolic and \\(0.40\\) mmHg diastolic, within a prespecified 3 mmHg margin, in an interim complete-case analysis of 292 that the authors say was not powered for a confirmatory conclusion.",
+    "novelty_check": "Europe PMC searched on 2026-12-03 for artificial intelligence hypertension home blood pressure monitoring randomized: earlier digital and chatbot hypertension interventions exist; a randomised comparison of an AI assistant against human case managers on the same platform was not found before this. ClinicalTrials.gov checked for NCT07147413.",
+    "caveats": "A pilot. The adherence non-inferiority margin was chosen post hoc, the blood pressure analysis is interim and complete-case in 292 of 1,957 participants, and both endpoints are surrogates. The comparator is human case management, not usual care, so the result says the AI matched case managers on this platform, not that either improved outcomes. The trial registration the paper cites, NCT07147413, was first posted on 29 August 2025 with a start date of September 2025 and is still recruiting 1,726 participants, so it was not a prospective registration of this 2024 pilot and probably describes the follow-on trial. Single country and health system. Autonomy is ai-assisted on the strictest reading: the abstract describes AI-assisted education and support, without saying whether clinicians reviewed what the assistant told participants.",
+    "sources": [
+      {
+        "label": "Hypertension Research: Incentive-based digital hypertension management, a pilot randomized controlled trial",
+        "url": "https://doi.org/10.1038/s41440-026-02876-2",
+        "kind": "research"
+      },
+      {
+        "label": "Europe PMC record PMID 43104012",
+        "url": "https://europepmc.org/article/MED/43104012",
+        "kind": "research"
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "clinicaltrials-gov",
+        "id": "NCT07147413",
+        "url": "https://clinicaltrials.gov/study/NCT07147413",
+        "title": "Digital Health Platform Blood Pressure Management Study",
+        "note": "Cited by the paper; first posted 2025-08-29, after the 2024 pilot ended."
+      }
+    ],
+    "tags": [
+      "hypertension",
+      "cardiology",
+      "digital-health",
+      "conversational-ai",
+      "rct",
+      "prospective"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-29-erh-totally-real-fields",
+    "title": "Extended Riemann hypothesis for Dedekind zeta functions of totally real fields, from Axiom, conditional on three published theorems",
+    "claim": "Axiom claims a proof that the Dedekind zeta function of every totally real number field, and of every CM field, has no zeros with real part above \\(1/2\\), with a Lean 4 deduction of these statements from three published theorems that enter as axioms; the release names no human author and states no account of how AI was used.",
+    "field": "mathematics",
+    "date": "2026-11-29",
+    "lab": "Axiom Math",
+    "model": "Not stated in the release",
+    "verification": "claimed",
+    "autonomy": "ai-assisted",
+    "detail": "The extended Riemann hypothesis for a number field says its Dedekind zeta function has all nontrivial zeros on the line \\(\\Re s = 1/2\\). This registry already carries Alpöge's Lean proof of the generalized Riemann hypothesis for Dirichlet L-functions (2026-11-20-riemann-hypothesis-lean) and Cureton and Thorner's zero-free half-plane \\(\\Re s > 31/32\\) for every Dedekind zeta function, formalized with Axiom (2026-10-12-dedekind-zeta-quasi-riemann). The 73-page report, authored 'Axiom Math', extends Alpöge's method to totally real fields: a determinant of iterated unitary theta lifts is bounded from above and below, the main terms agree, and what remains is a one-sided estimate for a sum over primes, with the comparison carried out on abelian varieties with complex multiplication. Besides \\(\\zeta_k\\) itself, it covers \\(L\\)-functions of \\(\\chi \\circ N_{k/\\mathbb{Q}}\\), finite-order Hecke characters with the same sign at all real places, and CM fields. Three published results are used without proof and enter the Lean development as its only non-standard axioms: Yuan and Zhang's averaged Colmez formula (Annals 2018), Dasgupta and Kakde's Brumer-Stark theorem (Annals 2023), and Dasgupta, Kakde, Silliman and Wang's Brumer-Stark over \\(\\mathbb{Z}\\) (arXiv:2310.16399). An added application uses the result to show that the Elkies-Klagsbrun-Li curve has Mordell-Weil rank exactly 32 without assuming BSD or finiteness of the Tate-Shafarevich group.",
+    "novelty_check": "Searched this registry for Dedekind, extended Riemann hypothesis and totally real: the related entries are the two named in the detail, which cover the Dirichlet case and a weaker zero-free region; neither covers this claim. The report presents the totally real case as new, and no earlier proof was found.",
+    "caveats": "Graded claimed. The result is conditional only on published, refereed or widely accepted theorems, which is ordinary in mathematics, and the Lean development checks the deduction from them; but no one outside Axiom has reported rebuilding it or reading its statements against the paper, it is not registered on Palomar, and the build was not rerun for this entry. Whether the three axioms faithfully encode the cited theorems is a separate question that the repository leaves to the reader; it places each axiom next to its source and theorem number in external.lean. The report and repository name no human author and say nothing about how the work was produced; Axiom's earlier releases credited its AxiomProver system, and this entry should be revised when Axiom states its process. Autonomy is ai-assisted only because, with no disclosure, the weaker grade wins; it is not evidence that the AI's role was small. Secondary coverage that framed this as a proof of the Riemann hypothesis is wrong: it concerns Dedekind zeta functions of totally real and CM fields, not the classical zeta function alone, which Alpöge's work already covered.",
+    "sources": [
+      {
+        "label": "Axiom Math: The extended Riemann hypothesis for Dedekind zeta functions of totally real fields (report PDF)",
+        "url": "https://github.com/AxiomMath/erh-preprint/blob/529cccf451fbbf53b29e4b93b6ef904cb2327567/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: AxiomMath/erh-totally-real, the Lean 4 deduction at the release commit",
+        "url": "https://github.com/AxiomMath/erh-totally-real/tree/c578e9b1b80b7d649bde82eb8f0ff02d176ae301",
+        "kind": "research"
+      },
+      {
+        "label": "erh-totally-real/external.lean: the three cited theorems stated as axioms",
+        "url": "https://github.com/AxiomMath/erh-totally-real/blob/c578e9b1b80b7d649bde82eb8f0ff02d176ae301/external.lean",
+        "kind": "research"
+      },
+      {
+        "label": "Axiom Math: rank 32 application (PDF)",
+        "url": "https://github.com/AxiomMath/erh-preprint/blob/529cccf451fbbf53b29e4b93b6ef904cb2327567/rank32/rank32_paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "NeoTeo: Axioms, Lean, ERH formalization and what its audit checked",
+        "url": "https://www.neoteo.com/en/axioms-lean-erh-formalization-and-what-its-audit-checked",
+        "kind": "coverage"
+      }
+    ],
+    "tags": [
+      "number-theory",
+      "riemann-hypothesis",
+      "l-functions",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-30-neurology-portal-replies-noninferiority",
+    "title": "Clinician-rated AI drafts of neurology patient-portal replies non-inferior to nurse replies",
+    "claim": "In a blinded, pre-registered rating study at Mass General Brigham, 70 clinicians gave replies from a multi-agent language-model workflow ratings non-inferior to nurse-written replies on clarity, safety, utility and overall quality, across 2,350 paired ratings of real, de-identified adult neurology portal messages from 2016 to 2020.",
+    "field": "medicine",
+    "date": "2026-11-30",
+    "lab": "Mass General Brigham / Harvard Medical School",
+    "model": "A modular multi-agent workflow on an institutional Azure OpenAI tenant; the underlying model is not named in the abstract",
+    "humans": [
+      "Valdery Moura Junior",
+      "Peter N Hadar",
+      "Susanna Gallani",
+      "Maria A Donahue",
+      "Mamoon Habib",
+      "Yousif Alsaadi",
+      "Hadi Kobaissi",
+      "Lipika Samal",
+      "Gaurdia Banister",
+      "Rebecca Mishuris",
+      "Elyse R Park",
+      "Louisa G Sylvia",
+      "Lidia M V R Moura"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "Portal message volume contributes to delays and clinician burnout, and AI-drafted replies are being deployed to absorb it. The study paired de-identified adult neurology portal messages from 2016 to 2020 with the nurse's actual reply and one generated by the workflow. Of 120 invited clinicians, 70 rated, each randomly assigned 10 of 25 paired scenarios without knowing which reply was which. The pre-registered primary endpoint was non-inferiority on the proportion of ratings of 4 or 5 out of 5, with a 10-point margin, and supplementary equivalence tests used tighter margins. Mean scores were nearly identical (clarity 4.18 against 4.22, safety 3.85 against 3.82, utility 3.83 against 3.82, quality 3.76 against 3.73), and non-inferiority held on all four dimensions. It was funded by internal Mass General initiatives.",
+    "novelty_check": "Europe PMC searched on 2026-12-03 for large language model patient portal message replies evaluation: earlier evaluations of AI-drafted portal replies exist in other specialties; this is a neurology-specific, pre-registered non-inferiority design. No earlier entry in this registry covers AI-drafted patient messages.",
+    "caveats": "This is a rating study, not a trial of care: the randomization is of which scenarios each clinician rated, the messages are historical, and no patient received an AI-written reply, so nothing is measured about patient outcomes or about how replies perform once sent. The comparator is the nurse reply actually sent at the time. Single center, 25 scenarios, and ratings from 58% of invited clinicians. The authors ran the workflow and the evaluation, so it is not an independent validation. Autonomy is ai-assisted: the abstract calls it a clinician-supervised workflow whose drafts clinicians would review, the role the registry grades as drafting.",
+    "sources": [
+      {
+        "label": "JAMIA: A blinded randomized non-inferiority evaluation of AI-generated replies to patient-portal messages in adult neurology",
+        "url": "https://doi.org/10.1093/jamia/ocag196",
+        "kind": "research"
+      },
+      {
+        "label": "Europe PMC record PMID 43109142",
+        "url": "https://europepmc.org/article/MED/43109142",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "neurology",
+      "patient-messaging",
+      "large-language-model",
+      "documentation",
+      "retrospective"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-11-30-quasi-polynomial-quantum-module-lattices",
+    "title": "Quasi-polynomial quantum algorithms for integral and module lattices claimed by an internal Anthropic model",
+    "claim": "Four papers credited to an internal Claude research model, with no human author, claim quasi-polynomial-time quantum algorithms for problems on integral and module lattices, including search Module-LWE at every fixed rank, and new reductions among SVP, SIS, SIVP, LWE and GapSVP; the repository says the algorithms are asymptotic and not practical at the parameters of ML-KEM and ML-DSA.",
+    "field": "computer-science",
+    "date": "2026-11-30",
+    "lab": "Anthropic",
+    "model": "Internal research Claude model, not named or versioned in the release",
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Lattice problems with algebraic structure underlie ML-KEM and ML-DSA, the post-quantum standards NIST published in 2024, and no quantum algorithm faster than exponential was known for the structured problems they rely on. The release in the lattices folder of anthropics/formal-math, merged on 30 November 2026, consists of four papers: the 283-page 'Galactic quasi-polynomial quantum algorithms for integral and module lattices', and three on reductions, showing that approximate search SVP reduces to SIS and SIVP and quantumly to LWE and GapSVP, a converse of the dual attack with a quantum equivalence of SIVP and LWE at small noise rates, and public-key encryption from GapSVP within \\(\\tilde O(n)\\) classically. The README says the results 'were discovered by an internal research Claude model' and that 'the formalization was written by AI models'. The Lean development states 132 main theorems and 190 further statements under the papers' numbering, defines algorithms as programs of a quantum word RAM, formalizes the cited results it relies on rather than assuming them, and is set up for Comparator with the nanoda kernel; docs/departures.md lists where the Lean statements differ from the text, including running times that differ by logarithmic factors.",
+    "novelty_check": "Searched this registry for lattice, LWE, SVP, ML-KEM and post-quantum: no earlier entry. Coverage on 30 November and 1 December (MIT Technology Review, The Quantum Insider, Quantum Computing Report) treats the quasi-polynomial algorithm for module lattices as new, and none names an earlier one.",
+    "caveats": "Graded claimed. The README says that whether the Lean statements say what the papers say 'is for the reader to judge; AI readers have compared them with the text', so no human is on record as having checked either the statements or the mathematics, and no outside rebuild or Comparator run was found. The full build takes over an hour on 12 cores and was not rerun for this entry. The practical reach is limited, as the README itself states: the advantage appears only for very large parameters, and coverage reports that the attack stays exponential in the module rank used by the standards. A newly formed Cryptography Incident Review Group, reported by the press, urged continued migration to post-quantum cryptography and asked AI companies to disclose more about how such research is done; its membership was not checked for this entry. The release sits only in the GitHub repository, with no post on Anthropic's own research pages found on 2026-12-03. Autonomy is ai-led on the strictest defensible reading, as for 2026-11-23-vp-vnp-separation from the same repository: the README says the model discovered the results but not whether the run was unsteered.",
+    "sources": [
+      {
+        "label": "Galactic quasi-polynomial quantum algorithms for integral and module lattices (PDF)",
+        "url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: anthropics/formal-math, the lattices folder at the release commit",
+        "url": "https://github.com/anthropics/formal-math/tree/44431b0b294e191241f480adc840c811fda1f44e/lattices",
+        "kind": "research"
+      },
+      {
+        "label": "lattices/docs/departures.md: where the Lean statements differ from the papers",
+        "url": "https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/docs/departures.md",
+        "kind": "research"
+      },
+      {
+        "label": "MIT Technology Review: Anthropic's bombshell cryptography breakthrough is kind of fine, actually",
+        "url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+        "kind": "coverage"
+      },
+      {
+        "label": "The Quantum Insider: Anthropic finds theoretical quantum attack on math behind U.S. security standards",
+        "url": "https://thequantuminsider.com/2026/11/30/anthropic-finds-theoretical-quantum-attack-on-math-behind-u-s-security-standards/",
+        "kind": "coverage"
+      }
+    ],
+    "tags": [
+      "quantum-algorithms",
+      "lattices",
+      "cryptography",
+      "post-quantum",
+      "complexity",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-12-01-leukemia-smear-foundation-model-mil",
+    "title": "Foundation-model cell features beat a whole-field network for leukemia subtyping from blood smears, in a preprint",
+    "claim": "A medRxiv preprint reports that frozen DinoBloom cell features with attention-based multiple-instance learning classified leukemia subtype from blood-smear images of 137 patients better than a whole-field DenseNet (5-class macro-F1 0.821 against 0.636), and that retraining only its pooling step adapted it to a public external dataset.",
+    "field": "medicine",
+    "date": "2026-12-01",
+    "lab": "Abu Dhabi health system collaborators with Mayo Clinic",
+    "model": "DinoBloom features with attention-based multiple-instance learning, against a DenseNet-121 whole-field model (LeukoAI rule)",
+    "humans": [
+      "Syed Naveed",
+      "Stephen Grobmyer",
+      "Ahmad Raza",
+      "Imran Mirza",
+      "Imrana Afrooz",
+      "Yaser Alkhatib",
+      "Mohamed O. Ali",
+      "Eiman Ahmed Al Zaabi",
+      "Shailendra Rathod",
+      "Shahrukh Hashmi",
+      "Shakir Hussain"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-assisted",
+    "detail": "About a quarter of blood samples need manual smear review, and leukemia is a key finding. The preprint compares two ways of classifying a patient: a whole-field DenseNet-121 that labels each microscope field, and frozen DinoBloom features for each white cell pooled with attention-based multiple-instance learning, which needs no cell labels. On 137 patients from the authors' centre (ALL 11, AML 41, CLL 14, CML 10, no leukemia 61) under identical 5-fold cross-validation, the cell-level model scored macro-F1 0.821 against 0.636 and 3-class accuracy 0.95 against 0.81, and called all 52 acute leukemias acute. Tested unchanged on the public LeukemiaAttri set (47 patients, four microscope-camera settings), both models were correct for only 19% to 49% of patients; retraining only the pooling step on local cases raised this to 81% to 87%.",
+    "novelty_check": "Europe PMC searched on 2026-12-03 for leukemia classification blood smear deep learning multiple instance learning: earlier smear classifiers exist, including the LeukoAI model used here as the baseline; the comparison of the two approaches on the same patients is what is new.",
+    "caveats": "Graded claimed: a preprint, not peer-reviewed. Retrospective, with small subtype groups (10 to 14 patients for three of them), a single centre for development, and an external test on a public dataset rather than a prospective site. Without retraining, external performance was poor, which is the main limitation the authors report. The baseline is a prior model on the same data, not an independently developed one. Endpoint is classification accuracy against diagnosis, a surrogate. Autonomy is ai-assisted: smear review remains a clinician's call.",
+    "sources": [
+      {
+        "label": "medRxiv preprint: Foundation-model cell features with multiple instance learning versus a whole-field neural network for leukemia subtyping",
+        "url": "https://doi.org/10.64898/2026.11.29.26369245",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "hematology",
+      "leukemia",
+      "pathology",
+      "foundation-model",
+      "retrospective",
+      "external-validation",
+      "preprint"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-12-01-skin-cancer-apps-accuracy",
+    "title": "Ten consumer skin-cancer apps fail to reach screening accuracy in a clinic-based study",
+    "claim": "In 193 patients with a histopathologically confirmed skin lesion at Northwestern and Memorial Sloan Kettering, none of ten AI skin-check apps available in April 2026 reached both 90% sensitivity and 80% specificity for premalignant or malignant lesions, and for melanoma the two apps with 100% sensitivity had specificity of about 14%.",
+    "field": "medicine",
+    "date": "2026-12-01",
+    "lab": "Northwestern University / Memorial Sloan Kettering Cancer Center",
+    "model": "Ten commercial AI skin-assessment apps from the Google Play Store and Apple App Store, not named in the abstract",
+    "humans": [
+      "Elizabeth Zhang",
+      "Areeba Ahmed",
+      "Sammer Marzouk",
+      "Dawson E. Mills",
+      "Mohammed U. Siddiqi",
+      "Sam Fathizadeh",
+      "Kiara Revels",
+      "Gabrielle K. Goff",
+      "Ashfaq Marghoob",
+      "Adin-Cristian Andrei",
+      "Alexander Krannich",
+      "Saira Alvi",
+      "Drake Carter",
+      "Hanin El-Khateeb",
+      "Asia Henderson",
+      "Murad Alam"
+    ],
+    "verification": "independent",
+    "autonomy": "autonomous",
+    "detail": "A cross-sectional diagnostic accuracy study in dermatology clinics at Northwestern University and Memorial Sloan Kettering. Apps were identified in the app stores in November 2024, and the ten still available in April 2026 were each given two clinical images per patient, entered independently by two operators, with a patient counted positive if any of the four assessments was positive. Against histopathology, sensitivity for premalignant and malignant lesions ranged from 42.2% to 96.4% and specificity from 0.0% to 80.0%; two apps reached 90% sensitivity, one reached 80% specificity, and none reached both. For melanoma, sensitivity ranged from 0% to 100%, and the two apps at 100% had specificity of 13.9% and 14.5%. The authors conclude that none was adequate for screening or triage and that a negative app result may not rule out a concerning lesion. It was funded by the National Cancer Institute.",
+    "novelty_check": "Europe PMC searched on 2026-12-03 for skin cancer smartphone application accuracy: earlier reviews of skin-check apps exist, and this study's contribution is a head-to-head test of the apps on sale in 2026 against histopathology in one cohort. No earlier entry in this registry covers consumer dermatology apps.",
+    "caveats": "Graded independent: the investigators are academic dermatologists with no stated tie to any app developer, and the study is funded by the NCI, which is the registry's test for an external validation in medicine. It is a negative result. Images were clinically acquired rather than taken by patients at home, some apps were fed photographs of printed images, darker skin types were underrepresented, and apps change between versions, as the authors note. The endpoint is diagnostic accuracy, a surrogate, not cancers found or deaths. The abstract does not name the apps, and this entry does not either. Autonomy is autonomous because each app returns its assessment to the user with no clinician involved, which is the call the study measured.",
+    "sources": [
+      {
+        "label": "Annals of Internal Medicine: Clinical Performance of Mobile Applications for Detecting Skin Cancer",
+        "url": "https://doi.org/10.7326/annals-25-05128",
+        "kind": "research"
+      },
+      {
+        "label": "Europe PMC record PMID 43112597",
+        "url": "https://europepmc.org/article/MED/43112597",
+        "kind": "research"
+      },
+      {
+        "label": "Euronews: AI-powered apps often fail to detect skin cancer, study finds",
+        "url": "https://www.euronews.com/2026/12/01/ai-powered-apps-often-fail-to-detect-skin-cancer-study-finds",
+        "kind": "coverage"
+      }
+    ],
+    "tags": [
+      "dermatology",
+      "skin-cancer",
+      "smartphone",
+      "consumer-apps",
+      "external-validation",
+      "negative-result"
+    ],
+    "added": "2026-12-03"
+  },
+  {
+    "id": "2026-12-02-claude-logic-bugs-caliptra-ebpf",
+    "title": "Logic bugs in Caliptra, the Linux eBPF verifier and the Rust compiler found by Claude through agentic code review",
+    "claim": "Anthropic's Frontier Red Team reports that Claude, run as an agentic code reviewer or asked for informal correctness proofs, found a secure-boot bypass in the Caliptra root-of-trust ROM (CVE-2026-11835), over a hundred soundness bugs in the Linux eBPF verifier including one filed as CVE-2026-98041, and several dozen type-safety bugs in the Rust compiler, and independently rediscovered a macOS privilege escalation (CVE-2026-43783).",
+    "field": "computer-science",
+    "date": "2026-12-02",
+    "lab": "Anthropic",
+    "model": "Claude, version not stated for the 0-day findings; the benchmark comparison used Claude Mythos 5",
+    "humans": [
+      "Marius Fleischer",
+      "Alex Matrosov",
+      "Nicholas Carlini",
+      "Milad Nasr"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Logic bugs violate a program's implicit invariants without crashing it, so the sanitizers and fuzzers that find memory-safety bugs cannot detect them. The post first benchmarks four LLM-based techniques on 21 historical logic bugs in SQLite, zstd, brotli and image-png: running Claude in Claude Code as a code reviewer rediscovered 11 of 21 with no hints, while LLM-written fuzzing oracles and LLM-driven symbolic execution rediscovered none, and it reports how many of the bugs each model remembers from training. It then describes new findings. In Caliptra, an open-source silicon root of trust written in Rust, the ROM's update-reset flow reads the firmware image from a caller-supplied staging address twice, once to verify and once to load, so a compromised component on the chip can swap the image in between; the maintainers' advisory GHSA-49mm-5gq5-v97f rates it medium and credits the CVE to 'Alex Matrosov with Claude, Anthropic'. In the eBPF verifier, a branch-prediction rule for pointer-versus-zero comparisons ignored 32-bit comparisons, letting unverified memory accesses through; the Linux fix, commit e51179a4e098 of 4 September 2026, credits Nicholas Carlini as reporter. In the Rust compiler, an ownership move inside an index expression lets safe code read freed memory. In macOS, Claude found that DesktopServicesHelper lets any sandboxed caller take ownership of system files, which the post says it found independently of an existing report.",
+    "novelty_check": "Searched this registry for vulnerability, CVE and security: the related entry is 2026-10-21-php2shell-rce, a different codebase and team. CVE-2026-11835 and CVE-2026-98041 were checked on cve.org: both are published, by the Caliptra project on 4 August 2026 and by the Linux kernel CNA on 25 September 2026, and the Caliptra record names Claude in its credit. CVE-2026-43783, published by Apple on 14 September 2026, credits no one, and the post itself says Anthropic discovered it independently, so it is not a first discovery.",
+    "caveats": "Graded claimed. The bugs are real, which is not in question: two carry CVEs from the affected projects and were patched. What rests on Anthropic's own account is the method, how much the model did unaided, and the counts of over a hundred eBPF soundness bugs and several dozen Rust bugs, which the post does not list. Apple's CVE description reads 'a race condition was addressed with improved locking', which does not match the ownership flaw the post describes, so whether the post's bug is the one Apple fixed under that number cannot be confirmed from Apple's record. The benchmark's memorization check shows recent Claude models remember 8 to 10 of the 10 older benchmark bugs, which the post discloses. The authors are Anthropic employees, so this is a lab self-report with no technical report beyond the post. Autonomy is ai-led: the post describes Claude finding the bugs through agentic review and informal proofs, while humans chose the targets, confirmed the findings and handled disclosure.",
+    "sources": [
+      {
+        "label": "Caliptra security advisory GHSA-49mm-5gq5-v97f (CVE-2026-11835)",
+        "url": "https://github.com/chipsalliance/caliptra-sw/security/advisories/GHSA-49mm-5gq5-v97f",
+        "kind": "research"
+      },
+      {
+        "label": "Linux commit e51179a4e098: bpf: Don't predict JMP32 pointer vs zero comparisons (CVE-2026-98041)",
+        "url": "https://github.com/torvalds/linux/commit/e51179a4e09846f8fd0f26a05068520de2b301bf",
+        "kind": "research"
+      },
+      {
+        "label": "Anthropic: Finding logic bugs without general-purpose bug oracles",
+        "url": "https://www.anthropic.com/research/finding-logic-bugs",
+        "kind": "announcement"
+      },
+      {
+        "label": "CVE-2026-43783 (Apple, macOS)",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-43783",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "security",
+      "vulnerability-discovery",
+      "logic-bugs",
+      "coordinated-disclosure",
+      "ebpf",
+      "rust"
+    ],
+    "added": "2026-12-03"
   }
 ]
