@@ -286,3 +286,39 @@ Every external dependency degrades rather than breaking the site:
 | `db/003` | `/account` shows zeroes and no contributions. Submitting reports the queue is unavailable. |
 | `db/004` | Not optional once the code expecting it is deployed: signed-in requests answer 503. |
 | GitHub App | `/admin` works, and says approving cannot open a pull request. |
+
+## Firewall
+
+The Vercel firewall configuration lives in Vercel, not in git, so this section is its record.
+Check it against the live state with `vercel firewall overview` and `vercel firewall rules list
+--expand`. If they disagree, one of them is wrong, and this file is the one that gets reviewed.
+
+The site invites AI crawlers by name in `robots.txt`, and the firewall does not undo that. The
+**AI Bots** managed ruleset stays on **Allow**. The policy is the same for every crawler and every
+country: nothing is blocked for who runs it or where it comes from. A Chinese search or AI
+crawler is how the registry reaches readers of Chinese search engines and AI chats, just as
+Googlebot and GPTBot are for readers in the West. Even traffic that hides what it is may be an
+agent fetching a page for a person, so it is watched rather than refused. The firewall only acts
+on load, and then by the same limit for everyone.
+
+| Rule | Condition | Action | Why |
+|---|---|---|---|
+| Monitor: headless traffic from CN hyperscaler clouds | `geo_as_number` in 132203, 45090 (Tencent), 45102, 37963 (Alibaba), 136907, 55990 (Huawei Cloud), 150436 (BytePlus) | log, permanently | Headless browsers on these networks spoof desktop and iPhone user agents and forge an `aocr.org` referrer. In December 2026 they were about 6.5% of requests, spread over hundreds of IPs at a handful of requests each, which is below any per-IP limit that would spare readers. The rule exists to show whether that share grows, not to block it. |
+| Rate-limit /api per IP | `path` starts with `/api/`; 120 requests per 60s, keyed on IP | rate_limit (429) | `GET /api/signals` reads Postgres without authentication, so every rendered page reaches the database. Applies to every client alike. |
+| Bot Protection (managed) | non-browser clients | log, permanently | Challenge would block every honest crawler that is not on Vercel's verified list, and many crawlers outside the US are not on it. |
+
+The `aocr.org` referrer inflates Web Analytics. That is a reporting problem, so the fix is
+filtering it out of the analytics view, not refusing the traffic.
+
+Every rule starts as `log`. A rule moves to an enforcing action only after its traffic has been
+reviewed in the dashboard (`/firewall/traffic?filter=<ruleId>`). A user-agent, ASN or JA4 match
+collides with real readers more often than it looks.
+
+Why these rules are not in `vercel.json`: the declarative form is a `routes` entry with
+`mitigate`, and `routes` cannot coexist with the `rewrites`, `headers` and `cleanUrls` that file
+already uses. It also only supports deny and challenge, not log or rate_limit.
+
+The firewall is **not** the answer to a traffic spike. Vercel's automatic DDoS mitigation already
+challenges single-IP bursts. The large jumps in December 2026 came from Google Cloud and NL hosting
+IPs, and they were challenged before anything here existed. Check `vercel firewall overview` before
+adding a rule for one.
