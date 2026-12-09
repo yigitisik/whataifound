@@ -625,7 +625,7 @@ export const ENTRY_GRADES = {
   "2026-11-09-theta-conjecture-lean": ["formal", "ai-assisted"],
   "2026-11-10-alphaproof-code-libsignal": ["claimed", "ai-led"],
   "2026-11-10-castro-silva-triangles-plane": ["formal", "ai-led"],
-  "2026-11-10-explicit-rip-two-thirds": ["claimed", "ai-led"],
+  "2026-11-10-explicit-rip-two-thirds": ["formal", "ai-led"],
   "2026-11-10-ideal-generation-reduced-points": ["claimed", "collaborative"],
   "2026-11-10-lrx-diameter-symmetric-group": ["claimed", "ai-led"],
   "2026-11-10-smale-mean-value-constant-four": ["formal", "collaborative"],
