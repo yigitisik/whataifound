@@ -10223,7 +10223,7 @@
         "id": "K210404",
         "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K210404",
         "title": "Transpara 1.7.0",
-        "note": "The version used in the trial. Later versions hold their own clearances, the most recent in the FDA list being K241831 for Transpara 2.1.0."
+        "note": "The version used in the trial. Later versions hold their own clearances; the most recent in the FDA list when checked on 2026-12-10 is K260898, a Special 510(k) for Transpara 2.1.0 cleared on 2026-08-14, after K241831 for the same version."
       }
     ],
     "sources": [
@@ -11318,12 +11318,17 @@
     "autonomy": "search-scaffold",
     "detail": "Anthropic's initial prompt named five neurotoxins from four regions, Cn2 from Centruroides noxius in Mexico, Ts1 from Brazil, AaH I and AaH II from North Africa and LqhIII from the Middle East, along with the protein design and folding tools to use and the rules for novelty, scoring and filtering. The model chose the target structures from the PDB and the AlphaFold database, picked five hotspots per toxin, set its own quality thresholds, drove 12 design tools to 318,484 designs and co-folded 553,052 design-toxin pairs, using on the order of 10,000 GPU hours. It selected 180 designs for synthesis 64 hours after the first prompt, and 31 more were added with its help, for 211 tested in total. Of those, 17 met the hit criterion: binding in every replicate at both laboratories with every dissociation constant at 1 micromolar or tighter, and no signal against an off-target stickiness control. All 17 bound a single toxin, seven against Cn2, four against AaH II, four against AaH I and two against LqhIII, with Cn2-B1 and Cn2-B2 in the single-digit nanomolar range, while every design intended to bind more than one toxin failed.",
     "novelty_check": "Searched Europe PMC on 2026-10-22 for de novo binders against scorpion toxins (\"de novo\" AND scorpion AND (binder OR \"protein design\"), 87 hits) and for the prior art the post itself cites (\"de novo designed proteins\" AND neurotoxin, 23 hits). The closest published work is Vazquez Torres et al., \"De novo designed proteins neutralize lethal snake venom toxins\", Nature, January 2025 (doi 10.1038/s41586-024-08393-x), which reached neutralisation and protected mice against snake three-finger toxins; no published de novo binder campaign against scorpion alpha or beta neurotoxins turned up. Anthropic's post cites that paper as the earlier effort, and its first author, Susana Vazquez Torres, is one of the two outside experts Anthropic quotes reviewing this work, so the nearest prior art and part of the review are not independent of each other. No prior registry entry covers scorpion toxins; 2026-09-23-array-associated-reverse-transcriptases is the registry's other Anthropic agent-run biology result and concerns phage genomics.",
-    "caveats": "Entered at claimed under the rule that lab announcements start there. The evidence is binding and nothing else: surface plasmon resonance against recombinant toxins, run at two contract research organisations commissioned by Anthropic, Adaptyv Bio by cell-free expression and Twist Bioscience in mammalian cells as Fc fusions, so the two-laboratory requirement is a paid second vendor rather than an independent check, and LqhIII was assessed at Adaptyv Bio only. The post states that no design was tested for neutralisation in vitro or for efficacy in vivo and that it does not claim to have produced an antivenom. A competition experiment places the Cn2 binders on or near the epitope of antibody LR, which has been reported to neutralise Cn2 in mice; that is suggestive and is not a neutralisation result. Binding was shown against recombinant toxins rather than venom-purified ones. All multi-toxin designs failed, and the post offers its own prompting, the limits of the available tools and the biological feasibility of multi-toxin design as candidate explanations. Autonomy is graded search-scaffold on the strictest defensible reading: the humans' prompt fixed the targets, the tool set and the rules for novelty, scoring and filtering, which is the human-designed loop that grade describes, even though the model chose hotspots, thresholds and which designs to synthesise. A reading that weighted those choices would reach ai-assisted, and the post's own framing, that the model worked from a prompt and four follow-ups under supervision and then analysed the data and drafted the report, is why the weaker grade was taken. No model name or version is given and no Anthropic authors are named on the post, so the only named people are the two outside reviewers, who are not collaborators and are therefore not listed here. The technical report PDF exceeded the fetch size limit and was not read for this entry, so every count and criterion above comes from the post and the released dataset. Discussion of the announcement pressed the same point this grade records. One commenter quotes the technical report saying the prompt specified the targets, the design sets and their sizes, the rules for each design, the tools, the scores and ranking formulas and the novelty and diversity rules, and argues that crediting the designs to the model rather than to the people who specified the workflow is misleading; another reports running a similar pipeline over the same class of open tools on a single consumer graphics card. Neither disputes the binding results, and both support search-scaffold over a stronger grade.",
+    "caveats": "Entered at claimed under the rule that lab announcements start there. The evidence is binding and nothing else: surface plasmon resonance against recombinant toxins, run at two contract research organisations commissioned by Anthropic, Adaptyv Bio by cell-free expression and Twist Bioscience in mammalian cells as Fc fusions, so the two-laboratory requirement is a paid second vendor rather than an independent check, and LqhIII was assessed at Adaptyv Bio only. The post states that no design was tested for neutralisation in vitro or for efficacy in vivo and that it does not claim to have produced an antivenom. A competition experiment places the Cn2 binders on or near the epitope of antibody LR, which has been reported to neutralise Cn2 in mice; that is suggestive and is not a neutralisation result. Binding was shown against recombinant toxins rather than venom-purified ones. All multi-toxin designs failed, and the post offers its own prompting, the limits of the available tools and the biological feasibility of multi-toxin design as candidate explanations. Autonomy is graded search-scaffold on the strictest defensible reading: the humans' prompt fixed the targets, the tool set and the rules for novelty, scoring and filtering, which is the human-designed loop that grade describes, even though the model chose hotspots, thresholds and which designs to synthesise. A reading that weighted those choices would reach ai-assisted, and the post's own framing, that the model worked from a prompt and four follow-ups under supervision and then analysed the data and drafted the report, is why the weaker grade was taken. No model name or version is given and no Anthropic authors are named on the post, so the only named people are the two outside reviewers, who are not collaborators and are therefore not listed here. The technical report PDF exceeded the fetch size limit and was not read for this entry, so every count and criterion above comes from the post and the released dataset. Discussion of the announcement pressed the same point this grade records. One commenter quotes the technical report saying the prompt specified the targets, the design sets and their sizes, the rules for each design, the tools, the scores and ranking formulas and the novelty and diversity rules, and argues that crediting the designs to the model rather than to the people who specified the workflow is misleading; another reports running a similar pipeline over the same class of open tools on a single consumer graphics card. Neither disputes the binding results, and both support search-scaffold over a stronger grade. On 2026-12-08 the campaign was written up as a bioRxiv preprint, which this entry now cites and which names four authors, correcting the statement above that no Anthropic authors were named: Amir Shanehsazzadeh is the corresponding author at Anthropic. Its abstract matches this entry's figures exactly and adds detail that supports the autonomy grade rather than changing it: the five sodium-channel toxins were selected by the humans, Claude chose the epitope residues on them and generated 318,484 designs, Claude selected 180 for characterisation and the authors added 31 more with its help, and of the 151 designs made against two or more toxins none met the criteria against more than one. The preprint is not peer reviewed, so it does not move verification past claimed.",
     "sources": [
       {
         "label": "Anthropic: How Claude designed protein binders against scorpion neurotoxins",
         "url": "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design",
         "kind": "announcement"
+      },
+      {
+        "label": "bioRxiv: Shanehsazzadeh and others, De novo design of protein binders against scorpion toxins with Claude",
+        "url": "https://doi.org/10.64898/2026.11.29.770019",
+        "kind": "research"
       },
       {
         "label": "Anthropic technical report (PDF)",
@@ -11347,6 +11352,20 @@
       {
         "label": "Hacker News: Claude designed protein binders against scorpion neurotoxins",
         "url": "https://news.ycombinator.com/item?id=50170021"
+      }
+    ],
+    "humans": [
+      "Amir Shanehsazzadeh",
+      "Nathaniel Horwitz",
+      "James van Geelen",
+      "Kat Kajderowicz"
+    ],
+    "revisions": [
+      {
+        "date": "2026-12-10",
+        "kind": "correction",
+        "note": "Added the bioRxiv preprint of this campaign, posted 2026-12-08, as a research source and named its four authors; its figures match the entry and the grades do not move.",
+        "url": "https://doi.org/10.64898/2026.11.29.770019"
       }
     ]
   },
@@ -18714,7 +18733,7 @@
     "autonomy": "ai-led",
     "detail": "Lattice problems with algebraic structure underlie ML-KEM and ML-DSA, the post-quantum standards NIST published in 2024, and no quantum algorithm faster than exponential was known for the structured problems they rely on. The release in the lattices folder of anthropics/formal-math, merged on 30 November 2026, consists of four papers: the 283-page 'Galactic quasi-polynomial quantum algorithms for integral and module lattices', and three on reductions, showing that approximate search SVP reduces to SIS and SIVP and quantumly to LWE and GapSVP, a converse of the dual attack with a quantum equivalence of SIVP and LWE at small noise rates, and public-key encryption from GapSVP within \\(\\tilde O(n)\\) classically. The README says the results 'were discovered by an internal research Claude model' and that 'the formalization was written by AI models'. The Lean development states 132 main theorems and 190 further statements under the papers' numbering, defines algorithms as programs of a quantum word RAM, formalizes the cited results it relies on rather than assuming them, and is set up for Comparator with the nanoda kernel; docs/departures.md lists where the Lean statements differ from the text, including running times that differ by logarithmic factors.",
     "novelty_check": "Searched this registry for lattice, LWE, SVP, ML-KEM and post-quantum: no earlier entry. Coverage on 30 November and 1 December (MIT Technology Review, The Quantum Insider, Quantum Computing Report) treats the quasi-polynomial algorithm for module lattices as new, and none names an earlier one.",
-    "caveats": "Graded claimed. The README says that whether the Lean statements say what the papers say 'is for the reader to judge; AI readers have compared them with the text', so no human is on record as having checked either the statements or the mathematics, and no outside rebuild or Comparator run was found. The full build takes over an hour on 12 cores and was not rerun for this entry. The practical reach is limited, as the README itself states: the advantage appears only for very large parameters, and coverage reports that the attack stays exponential in the module rank used by the standards. A newly formed Cryptography Incident Review Group, reported by the press, urged continued migration to post-quantum cryptography and asked AI companies to disclose more about how such research is done; its membership was not checked for this entry. The release sits only in the GitHub repository, with no post on Anthropic's own research pages found on 2026-12-03. Autonomy is ai-led on the strictest defensible reading, as for 2026-11-23-vp-vnp-separation from the same repository: the README says the model discovered the results but not whether the run was unsteered.",
+    "caveats": "Graded claimed. The README says that whether the Lean statements say what the papers say 'is for the reader to judge; AI readers have compared them with the text', so no human is on record as having checked either the statements or the mathematics, and no outside rebuild or Comparator run was found. The full build takes over an hour on 12 cores and was not rerun for this entry. The practical reach is limited, as the README itself states: the advantage appears only for very large parameters, and coverage reports that the attack stays exponential in the module rank used by the standards. A newly formed Cryptography Incident Review Group, reported by the press, urged continued migration to post-quantum cryptography and asked AI companies to disclose more about how such research is done; its membership was not checked for this entry. The release sits only in the GitHub repository, with no post on Anthropic's own research pages found on 2026-12-03. Autonomy is ai-led on the strictest defensible reading, as for 2026-11-23-vp-vnp-separation from the same repository: the README says the model discovered the results but not whether the run was unsteered. The discussion thread now linked here presses one point the caveats above do not: that nothing in the release shows how hard anyone tried to rule out a non-galactic algorithm, with the comparison drawn to results whose constants fell sharply once a first proof existed. That is an argument about what the work leaves open rather than a technical objection to it, and nobody in the thread is identified as a cryptographer.",
     "sources": [
       {
         "label": "Galactic quasi-polynomial quantum algorithms for integral and module lattices (PDF)",
@@ -18751,7 +18770,13 @@
       "lean",
       "argument"
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "discussion": [
+      {
+        "label": "Hacker News: Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+        "url": "https://news.ycombinator.com/item?id=50707904"
+      }
+    ]
   },
   {
     "id": "2026-12-01-leukemia-smear-foundation-model-mil",
@@ -18905,5 +18930,824 @@
       "rust"
     ],
     "added": "2026-12-03"
+  },
+  {
+    "id": "2026-12-04-smooth-poincare-four-dimensional",
+    "title": "Smooth four-dimensional Poincare conjecture claimed false, with a Lean proof of the negation",
+    "claim": "Six manuscripts released by OpenAI and credited to an unreleased internal model construct smooth four-manifolds homeomorphic but not diffeomorphic to the standard four-sphere, which would refute the smooth four-dimensional Poincare conjecture, and the release carries a Lean proof of the negated statement that an outside replay has checked at a pinned commit.",
+    "field": "mathematics",
+    "date": "2026-12-04",
+    "lab": "OpenAI",
+    "model": "Unreleased internal OpenAI model, not named in the release",
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "The smooth Poincare conjecture in dimension \\(n\\) says every closed smooth manifold homotopy equivalent to \\(S^n\\) is diffeomorphic to it. It is known for \\(n = 1, 2, 3, 5, 6, 12, 56\\) and \\(61\\), and dimension four is the one open case; it is not Perelman's theorem, which settled the topological three-dimensional statement in 2003. The release groups six manuscripts as family 381 and takes two routes. The Khovanov homology route builds homotopy four-spheres in which \\(j\\) oppositely oriented pairs of parallel copies of a fixed torus give linearly independent classes in the rational skein lasagna module, where on the standard sphere the empty surface spans that module; a companion gluing theory then forces every handle decomposition of these examples to use both one-handles and three-handles, and removing an open coordinate ball leaves an exotic compact four-ball with no smooth embedding in the standard \\(S^4\\). The monopole route extends a signed count of nonabelian monopoles to a rational invariant that is polynomial in the multiplicities of homotopy spheres in a connected sum, giving infinitely many pairwise nondiffeomorphic smoothings of \\(S^4\\) with Yamabe invariant at most \\(-8\\sqrt{2}\\pi\\). The accompanying Lean development proves the negation directly and, as the release's own scope note says, by an argument that differs from the one in the manuscripts.",
+    "novelty_check": "erdosproblems.com does not cover this problem; MathDB searches on 2026-12-10 for the smooth four-dimensional Poincare conjecture and for exotic four-spheres returned no record of this statement, the nearest being solved items on exotic smooth structures on rational surfaces. The conjecture's standing is recorded in Mathlib itself: Mathlib.Geometry.Manifold.PoincareConjecture, read on 2026-12-10, documents the smooth statement as true for \\(n = 1, 2, 3, 5, 6, 12, 56, 61\\) and open for \\(n = 4\\). This registry held no entry on the smooth four-dimensional Poincare conjecture or on exotic four-spheres; 2026-10-06-borel-conjecture-four-manifolds is a different statement about aspherical manifolds.",
+    "caveats": "Graded claimed, as every family split from this release has been, even though the formal statement has been checked outside OpenAI. Carlos Toledo's cert-machine replayed the release's own challenge on 2026-12-08 under rules recorded before the run: Comparator accepted it with nanoda forced on, Lean's kernel and nanoda both accepted the exported proof, the axiom census printed exactly propext, Classical.choice and Quot.sound, and two planted controls were refused as required. Its one reading by hand, written before the run, compared the statement with Mathlib's own NonemptyDiffeomorphSphere and concluded that it is the smooth four-dimensional Poincare conjecture as usually stated, in a form slightly stronger than Mathlib's, and that it found no loophole. That reading was by one person who is not a specialist in four-manifold topology, and its own words are that whether the proof holds is the replay's question, not the reading's. So what has been checked is that a Lean proof of the negation typechecks, not that the manuscripts are correct; the Lean argument differs from the papers, so the papers themselves remain unread by anyone outside OpenAI as far as any record shows. The mathematics is long and new: the Khovanov manuscript alone is 177 pages and rests on a gluing theory released the same day. This release's record is part of the context: three manuscripts were withdrawn on 7 October 2026 over a sign error and fourteen others revised, and OpenAI's README calls the collection raw research data rather than polished papers. A claim that the smooth four-dimensional Poincare conjecture is false is one of the largest in the subject, and no specialist assessment of it was found on 2026-12-10. Autonomy is ai-led on the strictest defensible reading, as for the other families split from this release: the README attributes the manuscripts to an unreleased internal model, no human author is named, and humans chose the problems and ran the release.",
+    "independent_checks": [
+      {
+        "who": "Carlos Toledo, cert-machine",
+        "url": "https://github.com/carlostoledo1891/cert-machine/blob/04936249b9a7c32a8af9611429f0965ae7deaa16/certs/smooth-poincare.json",
+        "outcome": "Certified on 2026-12-08: Comparator accepted the release's own challenge for OAI.Geometry.SmoothPoincare.smooth_dimension_four_false at openai/math commit 231fff3d with nanoda forced on, Lean 4.34.1's kernel and nanoda both accepting the exported proof, an axiom census of exactly propext, Classical.choice and Quot.sound, and two planted controls refused. A separate reading by hand, written before the run, found the statement to be the conjecture as usually stated and found no loophole, while stating that no human has checked the mathematics."
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI: Exotic four-spheres detected by Khovanov homology (PDF, 4 December 2026)",
+        "url": "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "OpenAI: Polynomial monopole degrees and infinitely many exotic four-spheres (PDF)",
+        "url": "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: Comparator challenge statement (SmoothPoincare.lean)",
+        "url": "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/ComparatorChallenges/SmoothPoincare.lean",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: scope of the Lean formalization for family 381",
+        "url": "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/docs/381.md",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math release history, 4 December 2026 entry",
+        "url": "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/history.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "cert-machine: smooth Poincare replay, verdict and scope",
+        "url": "https://github.com/carlostoledo1891/cert-machine/blob/04936249b9a7c32a8af9611429f0965ae7deaa16/certs/smooth-poincare.json",
+        "kind": "commentary"
+      },
+      {
+        "label": "Nature: OpenAI claims another maths breakthrough as Poincare conjecture falls to AI",
+        "url": "https://www.nature.com/articles/d41586-026-03994-0",
+        "kind": "coverage"
+      }
+    ],
+    "discussion": [
+      {
+        "label": "Hacker News: Exotic four-spheres detected by Khovanov homology",
+        "url": "https://news.ycombinator.com/item?id=50803412"
+      }
+    ],
+    "tags": [
+      "topology",
+      "four-manifolds",
+      "khovanov-homology",
+      "gauge-theory",
+      "lean",
+      "argument",
+      "openai-math-release"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-11-26-kochen-specker-lower-bound-25",
+    "title": "Certified lower bound of 25 vectors for Kochen-Specker sets in three dimensions, found by a Claude Code agent",
+    "claim": "A Claude Code agent working inside a human-designed protocol resolved the next open case of the minimum Kochen-Specker problem, showing that every Kochen-Specker set in \\(\\mathbb{R}^3\\) has at least 25 vectors where the previous bound was 24, on one eight-core laptop rather than the roughly 12{,}000 CPU-hours each of the two earlier searches took.",
+    "field": "mathematics",
+    "date": "2026-11-26",
+    "lab": "Georgia Institute of Technology",
+    "model": "Claude Code (claude-opus-5-5) as the coding agent, directed by a second Claude Code agent, also claude-opus-5-5, as meta-prompter",
+    "humans": [
+      "Zhengyu Li",
+      "Vijay Ganesh"
+    ],
+    "verification": "claimed",
+    "autonomy": "search-scaffold",
+    "detail": "The Kochen-Specker theorem rules out noncontextual hidden-variable models, and the minimum size of a Kochen-Specker set of vectors in \\(\\mathbb{R}^3\\) has been narrowed for decades: the smallest known set has 31 vectors, due to Conway and Kochen, and two independent searches reached a lower bound of 24, one by SAT with computer algebra and one by SAT modulo symmetries, each spending about 12{,}000 CPU-hours. The paper introduces SkyLadder, a protocol in which an agent climbs the problem one size at a time under six fixed rules: at least one new technique per rung, validate on sizes whose answers are known, keep a log of dead ends, beat the published record substantially, report honest wall-clock and CPU cost on one fixed machine, and count a checker only when its soundness is a Lean theorem. The pipeline reproduces every published order from 17 to 23 and matches the published candidate counts, and at order 23 runs \\(2.5 \\times 10^4\\) times faster than the previous state of the art. Most of that gain comes from one reformulation the agent made, searching over basis structures rather than vector graphs. The certificate checks cover 2.2 million final basis structures across orders 1 to 24 and validate 1{,}027 real-algebraic non-embeddability certificates.",
+    "novelty_check": "arXiv, 2026-12-10, abs:\"Kochen-Specker\" AND (abs:minimum OR abs:smallest) returned 31 records. The two the paper names as the prior bound of 24 are there, arXiv:2306.13319 (SAT solver and computer algebra) and the SAT-modulo-symmetries work of Kirchweger and others, and so is arXiv:2607.26413, which certifies the geometric half of that 24 bound without improving it. Nothing claims 25. The nearest-looking record, arXiv:2501.11640 by Trandafir and Cabello, concerns rigid Kochen-Specker sets and the minimal set problem in \\(\\mathbb{C}^3\\) under an assumption, not a lower bound in \\(\\mathbb{R}^3\\). MathDB on 2026-12-10 carries the Kochen-Specker theorem (407398) but no record of the minimum-set problem. Nothing in this registry covered quantum contextuality or this problem.",
+    "caveats": "Graded claimed rather than formal, and the distinction is the paper's own. What Lean proves is that the certificate checkers are sound, not the numerical bound: the paper states plainly that the result is not packaged as one fully instantiated kernel-checked proof term, and that the trusted base also includes compiled checker execution, certificate-file handling, the assembly of per-process logs, the mathematical specification, Lean and Mathlib. Complete log accounting establishes coverage, not an independent replay of every historical proof check. The paper is a single submission of 26 November 2026 at version one, with no peer review and no outside rebuild found on 2026-12-10; the repository is named in the paper as BrianLi009/KS24. The separate two-basis theorem in its appendix is explicitly not Lean-certified, so this entry's claim stays with the numeric bound. The prior-art audit that establishes 25 as new is, in the authors' own words, theirs and not the agent's, and used no independent raters. Autonomy is search-scaffold: a human chose the problem and set the six rules, and the agent worked inside them. The authors attribute the techniques to the coding agent because the meta-prompter named none, but they also record that of the meta-prompter's 57 messages eleven were directive, that the two-basis theorem followed a suggestion to look for patterns and prove a conjecture, and that they did not measure how much the result depends on the meta-prompter's wording or on the choice of coding agent. SkyLadder itself was one exploratory climb on one problem and was not preregistered.",
+    "sources": [
+      {
+        "label": "arXiv: Climbing the SkyLadder, a Certified Lower Bound of 25 for Kochen-Specker Sets in R^3",
+        "url": "https://arxiv.org/abs/2611.35799",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: BrianLi009/KS24, Lean proofs, certificates and verification logs",
+        "url": "https://github.com/BrianLi009/KS24",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "quantum-contextuality",
+      "kochen-specker",
+      "sat-solving",
+      "lean",
+      "computation",
+      "agentic-research"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-05-erdos-1173-free-set",
+    "title": "Erdos Problem 1173 answered in the negative under GCH, with the Lean proof produced by an autoresearch system",
+    "claim": "Assuming the generalised continuum hypothesis, Gomez and Motwani construct a set mapping on \\(\\omega_{\\omega+1}\\) with no free set of size \\(\\aleph_{\\omega+1}\\), answering a 1974 question of Erdos and Hajnal in the negative, and the Lean proof registered with it was produced inside what its metadata calls a custom autoresearch system.",
+    "field": "mathematics",
+    "date": "2026-12-05",
+    "lab": "Independent",
+    "model": "Not named; disclosed only as a custom autoresearch system, and only for the Lean formalization",
+    "humans": [
+      "Alex Gomez",
+      "Divij Motwani"
+    ],
+    "year_posed": 1974,
+    "verification": "formal",
+    "autonomy": "ai-assisted",
+    "detail": "A set mapping on a set \\(E\\) is a function sending each \\(x\\) to a subset not containing \\(x\\), and a subset \\(Y\\) is free when no element of \\(Y\\) lies in the image of another. Hajnal's free set theorem gives a free set of full size when every image has size below some \\(\\kappa < |E|\\), and at the boundary case \\(|E| = \\mu^{+}\\) with images of size at most \\(\\mu\\) it fails, as the mapping sending each ordinal to itself shows. Erdos and Hajnal asked whether the almost-disjointness condition \\(|f(\\alpha) \\cap f(\\beta)| < \\aleph_\\omega\\) rescues it at \\(\\omega_{\\omega+1}\\) under GCH. The answer is no: assuming only \\(2^{\\aleph_\\omega} = \\aleph_{\\omega+1}\\), the paper builds a set mapping in which every subset of size \\(\\aleph_{\\omega+1}\\) contains ordinals \\(x < \\alpha\\) with \\(x \\in f(\\alpha)\\). The proof uses Jensen's diamond principle at \\(\\aleph_{\\omega+1}\\), which follows from that hypothesis by a theorem of Shelah, together with the branches through the tree of finite sequences from \\(\\aleph_\\omega\\) given by Konig's theorem. The case of Shelah's theorem it needs is formalized alongside it. Because the answer is negative, the statement as Formal Conjectures had recorded it is equivalent to the failure of GCH, which is why the authors' pull request negates the proposition rather than the implication.",
+    "novelty_check": "erdosproblems.com/1173, read on 2026-12-10, states the question, cites it to Erdos and Hajnal via Komjath's problem list and Vaananen's collection, records a formalised statement and lists no proof claims and no proof expositions, with the page last edited 25 January 2026. Google DeepMind's Formal Conjectures carried erdos_1173 as research open, and the pull request changing that to solved was open and unmerged when checked on 2026-12-10. arXiv, 2026-12-10, abs:\"set mapping\" AND abs:\"free set\" returned 4 records, the newest from 2022 and none on this question. Nothing in this registry covered set theory at this cardinal.",
+    "caveats": "Graded formal on the Palomar registration and on the statement, which was read for this entry: Challenge.lean's definitions of GCH, IsSetMapping and IsFreeSet are character for character those of Formal Conjectures' own files, and the theorem Erdos1173.under_GCH negates the existence of a free set of size \\(\\aleph_{\\omega+1}\\) for some such mapping, with GCH as an explicit hypothesis rather than a smuggled axiom. Palomar's record reports zero sorry outside the challenge, permitted axioms of exactly propext, Quot.sound and Classical.choice, and acceptance by Lean's kernel and the independent kernels nanoda and con-ron. Palomar's own review was run by a model and its warning is worth repeating: it could not check the first-presentation claim or the stated match to the accompanying paper from the reference supplied, and asked the authors either to give the paper a stable location or to disclose that novelty is unknown. The paper is three pages, self-published in the proof repository, unrefereed, and no mathematician is on record as having read it. The AI disclosure is the narrowest in this registry's recent mathematics: the repository's formalization.yaml says only that the Lean formalization was produced within a custom autoresearch system from the argument of the accompanying paper and Shelah's Claim 2.5, names no vendor or model, and records the review status as reviewed by the authors themselves. Nothing in the paper, the Palomar record, the GitHub issue or the pull request claims any AI role in finding the proof, and the mathematics is credited to the two named authors. Autonomy is therefore ai-assisted, and that grade covers the formalization step only; it should be revisited if the authors disclose more.",
+    "registrations": [
+      {
+        "registry": "palomar",
+        "id": "PALOMAR-2026-12-05-000026",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000026&version=1",
+        "title": "Erdos Problem 1173",
+        "repository": "divij-mot/erdos1173",
+        "commit": "cb696ea58bb3a850dffa578944b9546c9e820972",
+        "theorems": [
+          "Erdos1173.under_GCH"
+        ],
+        "checked": "2026-12-05",
+        "note": "Permitted axioms are exactly propext, Quot.sound and Classical.choice; kernels nanoda and con-ron. Palomar's automated review warns that it could not verify the first-presentation claim or the match to the accompanying paper from the reference given."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Lean proof repository and paper, divij-mot/erdos1173",
+        "url": "https://github.com/divij-mot/erdos1173",
+        "kind": "research"
+      },
+      {
+        "label": "Gomez and Motwani: A set mapping on omega_(omega+1) with no large free set (PDF)",
+        "url": "https://github.com/divij-mot/erdos1173/blob/cb696ea58bb3a850dffa578944b9546c9e820972/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "Formal Conjectures issue 9292: Erdos Problem 1173 is solved, negative answer under GCH",
+        "url": "https://github.com/google-deepmind/formal-conjectures/issues/9292",
+        "kind": "announcement"
+      },
+      {
+        "label": "Formal Conjectures pull request 9295, open when checked on 2026-12-10",
+        "url": "https://github.com/google-deepmind/formal-conjectures/pull/9295",
+        "kind": "announcement"
+      },
+      {
+        "label": "erdosproblems.com: Problem 1173",
+        "url": "https://www.erdosproblems.com/1173",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "set-theory",
+      "erdos-problems",
+      "cardinal-arithmetic",
+      "lean",
+      "formalization",
+      "argument"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-06-froberg-four-variables",
+    "title": "Froberg's conjecture in four variables for arbitrary degrees, with a Lean proof registered at Palomar",
+    "claim": "Vojdanovski proves Froberg's predicted Hilbert series for any finite list of degrees of general homogeneous forms in four variables over a field of characteristic zero, generalising this registry's existing entry on the quintic and septic cases, in a manuscript Hexagon labels as primarily AI-generated text that Lean checks at a pinned commit.",
+    "field": "mathematics",
+    "date": "2026-12-06",
+    "lab": "Independent",
+    "model": "Not named for the mathematics; the manuscript is labelled primarily AI-generated on Hexagon, and OpenAI Codex agents produced and checked the Lean formalization",
+    "humans": [
+      "Vlado Vojdanovski"
+    ],
+    "year_posed": 1985,
+    "verification": "formal",
+    "autonomy": "collaborative",
+    "detail": "For \\(r\\) general forms of degrees \\(d_1, \\ldots, d_r\\) in \\(n\\) variables the Koszul resolution gives a candidate Hilbert series, the alternating product of \\((1 - z^{d_i})\\) over \\((1 - z)^n\\), whose coefficients can turn negative. Froberg conjectured in 1985 that the true Hilbert function follows those coefficients up to the first nonpositive one, where the quotient vanishes. The conjecture is known in up to three variables and for at most four forms in four variables, where the Koszul resolution settles it. This manuscript proves the four-variable case for every finite degree list: for each list it produces one nonzero polynomial with rational coefficients cutting out a principal open on which the formula holds in every degree, and that open has points over every field of characteristic zero. Using Anick's three-variable theorem it reduces the problem to the two degrees immediately before and at the predicted first zero, then computes the needed ranks by deforming special systems, in one construction using equations that vanish on the zero scheme of a section of a rank-three bundle on \\(\\mathbb{P}^3\\) and in the other several equations sharing a linear factor. Corollaries give the formula for general four-dimensional linear sections of general complete intersections and the vanishing of the first Koszul homology where the quotient is nonzero.",
+    "novelty_check": "arXiv, 2026-12-10, a search on Froberg returned 66 records; the closest recent work is Nenashev's new proof for three variables, Boij, Dannetun and Lundqvist on independence of generic forms (arXiv:2605.03872), and Wang's arXiv:2608.24797 on products of linear forms, none of which claims four variables for arbitrary degrees. MathDB on 2026-12-10 returned no record of Froberg's conjecture. This registry's 2026-08-25-froberg-quintics-septics covers only degrees five and seven in four variables, by different authors, so this claim strictly contains it; that entry stays at author-verified and is not regraded here, since nothing in this manuscript checks its argument.",
+    "caveats": "Graded formal on the Palomar registration and on the Challenge statement, which was read for this entry: FrobergFourChallenge.main_result quantifies over every finite list of positive degrees and asserts a nonzero rational polynomial whose nonvanishing locus carries the predicted Hilbert function in all degrees over any field of characteristic zero, which is the headline result as this entry claims it. Palomar records zero sorry, permitted axioms of exactly propext, Quot.sound and Classical.choice, and acceptance by the con-ron and nanoda kernels, but only one theorem is compared, so the two corollaries are not covered by the registration. Palomar's automated review, run by a model, warns that the metadata labels the review self-assessed and describes Codex agents checking the proofs, leaving a reader unable to tell what the author assessed before submitting. The manuscript is nineteen pages, unrefereed, posted on Hexagon rather than the arXiv, and no mathematician outside the author is on record as having read it; the registration pins version two while Hexagon showed version three dated 5 December 2026 when checked on 2026-12-10, and the repository's own LEAN_ERRATA records where the Lean development departs from the manuscript's geometry, including its treatment of the rank-three section and its use of Nenashev's three-variable result. Autonomy is collaborative rather than ai-led on the strictest defensible reading. Hexagon labels the text primarily AI-generated with human understanding of all parts, which is a statement about the writing and the author's grasp of it, and no model is named for the mathematics; the only specific disclosure, in formalization.yaml, is that OpenAI Codex agents formalized the manuscript and ran the pinned Lean build, axiom audit and kernel replay. The same grade is on this registry's quintics and septics entry, for the same reason: a broad disclosure that does not separate human from model contribution.",
+    "registrations": [
+      {
+        "registry": "palomar",
+        "id": "PALOMAR-2026-12-06-000004",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000004&version=2",
+        "title": "Froberg's conjecture in four variables",
+        "repository": "Vlado-V/froberg-four-variables",
+        "commit": "ba7600c8d3e9b1a368b499b3bbaa40fd3383d454",
+        "theorems": [
+          "FrobergFourChallenge.main_result"
+        ],
+        "checked": "2026-12-06",
+        "note": "Permitted axioms are exactly propext, Quot.sound and Classical.choice; kernels con-ron and nanoda. Only the main theorem is compared, not the corollaries, and the registration pins manuscript version two."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Hexagon: Froberg's conjecture in four variables (hexagon:2612.00504)",
+        "url": "https://hexagonmath.org/2612.00504",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Vlado-V/froberg-four-variables, the Lean development",
+        "url": "https://github.com/Vlado-V/froberg-four-variables",
+        "kind": "research"
+      },
+      {
+        "label": "Manuscript PDF at the registered commit",
+        "url": "https://github.com/Vlado-V/froberg-four-variables/blob/ba7600c8d3e9b1a368b499b3bbaa40fd3383d454/paper/Froberg_conjecture_in_four_variables.pdf",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "commutative-algebra",
+      "hilbert-series",
+      "generic-forms",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-11-23-carmichael-totient-lower-bound",
+    "title": "Lean-checked lower bound of 10^10,119 on any counterexample to Carmichael's totient conjecture",
+    "claim": "A Lean 4 development proves unconditionally that every counterexample \\(x\\) to Carmichael's 1907 totient conjecture satisfies \\(x > 10^{10{,}119}\\) and \\(\\varphi(x) > 10^{10{,}118}\\), above the \\(10^{10{,}000}\\) of Masai and Valette and far below Ford's published bound, in work its author discloses as AI-assisted research and formalization.",
+    "field": "mathematics",
+    "date": "2026-11-23",
+    "lab": "Independent",
+    "model": "Not disclosed; the repository says only AI-assisted mathematical research and formalization",
+    "humans": [
+      "Tyler B. Hughes"
+    ],
+    "year_posed": 1907,
+    "verification": "formal",
+    "autonomy": "ai-assisted",
+    "detail": "Carmichael conjectured that no value of Euler's totient function is taken exactly once, and the standard attack bounds the size of a hypothetical counterexample. Carmichael himself reached \\(10^{37}\\), Klee \\(10^{400}\\), Masai and Valette \\(10^{10{,}000}\\), and Ford's 1998 distribution-of-totients paper gives the published record \\(10^{10^{10}}\\). This development proves the \\(10^{10{,}119}\\) bound inside the Lean kernel through two certified Lucas ladders of 161 entries, with a sharper \\(10^{10{,}240}\\) when 27 does not divide \\(x\\). Alongside it, the repository formalizes a limiting singleton density bound, that the lower limit of \\(V_1(X)/V(X)\\) is below \\(10^{-5{,}059}\\), a descent showing that any totient whose preimages are all divisible by 10 is at least \\(10^{60}\\), proved across an 8{,}243-root descent forest, and classical structural results of Klee, Pomerance and Erdos along with several of Ford's lemmas. The conjecture itself remains open.",
+    "novelty_check": "MathDB, 2026-12-10, records Carmichael's totient function conjecture as problem 316046, status open, first stated 1907. The repository names the bound it passes, Masai and Valette's \\(10^{10{,}000}\\) (zbMATH 0484.10004), and the stronger published bound it stays below, Ford 1998 (DOI 10.1023/A:1009761909132), and both citations check out. This registry's two totient entries, 2026-10-19-erdos-408-iterated-totient and 2026-01-29-erdos-654-distinct-distances, concern different questions.",
+    "caveats": "Graded formal on the Palomar registration, which compares 121 theorems at a pinned commit with permitted axioms of exactly propext, Quot.sound and Classical.choice, zero sorry and no native_decide, checked by the con-ron and nanoda kernels. Two limits on that grade come from the repository's own numbers. First, it covers 8 of the 10 claims of the companion preprint, not all of them. Second, and the thing most likely to be misread, the development also carries a far larger bound, \\(x, \\varphi(x) > 10^{100{,}000{,}160{,}994}\\), which is conditional on external Lucas certificate hypotheses covering 1.965 billion primes and is not proved here; the unconditional figures are the ones in this entry. Palomar's trust level is high but its one recorded reason notes that the challenge exceeds the preferred audit surface, and its review was run by a model and returned neutral. The preprint is self-published at mathdiscoveries.org, unrefereed, and the repository states plainly that no human mathematician has refereed the proof. mathdiscoveries is one individual's research brand rather than a laboratory. Autonomy is ai-assisted because that is the only disclosure made: the README credits the author with AI-assisted mathematical research and formalization and names no model, no version and no division of labour, so nothing supports crediting the AI with the central idea. The grade should be revisited if that is disclosed.",
+    "registrations": [
+      {
+        "registry": "palomar",
+        "id": "PALOMAR-2026-11-23-000023",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000023&version=3",
+        "title": "Carmichael's Totient Conjecture, kernel-verified lower bounds and structural theory",
+        "repository": "mathdiscoveries/carmichael-totient",
+        "commit": "c2cbc2f94a37b35d8218bce49df24afabd421829",
+        "theorems": [
+          "carmichael_counterexample_gt_10_pow_10119",
+          "carmichael_totient_gt_10_pow_10118",
+          "carmichael_case1_gt_10_pow_10240",
+          "carmichael_liminf_density_lt_10_pow_neg_5059",
+          "k10_divisible_totient_ge_10_pow_60"
+        ],
+        "checked": "2026-12-09",
+        "note": "Permitted axioms are exactly propext, Quot.sound and Classical.choice; kernels con-ron and nanoda; 121 theorems compared. Trust level high with the recorded reason that the challenge exceeds the preferred audit surface. The repository's much larger selected bound is conditional on external Lucas certificate hypotheses and is not among these."
+      },
+      {
+        "registry": "mathdb",
+        "id": "316046",
+        "title": "Carmichael's totient function conjecture",
+        "url": "https://mathdb.com/p/316046/carmichaels-totient-function-conjecture",
+        "note": "Recorded as open when checked on 2026-12-10, first stated 1907."
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub: mathdiscoveries/carmichael-totient, the Lean development",
+        "url": "https://github.com/mathdiscoveries/carmichael-totient",
+        "kind": "research"
+      },
+      {
+        "label": "Companion preprint and verification archive (Zenodo)",
+        "url": "https://doi.org/10.5281/zenodo.24673258",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "number-theory",
+      "totient",
+      "lean",
+      "computation",
+      "formalization"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-07-gcd-omega-chromatic-number",
+    "title": "Exact chromatic number for graphs joining integers whose gcd has a fixed number of prime factors",
+    "claim": "A Lean 4 development proves that the graph joining distinct integers \\(x, y\\) in \\(\\{1, \\ldots, n\\}\\) when \\(\\Omega(\\gcd(x, y)) = k\\) has chromatic number exactly \\(\\pi(\\lfloor n/2^k \\rfloor) + 1\\) for every \\(n \\ge 1\\) and \\(k \\ge 0\\), extending to all \\(k\\) a formula previously known only for coprime graphs, in work the repository says was generated and checked by AI systems.",
+    "field": "mathematics",
+    "date": "2026-12-07",
+    "lab": "Independent",
+    "model": "Not disclosed; the repository says only that the work was generated and checked by AI systems",
+    "humans": [
+      "Tyler B. Hughes"
+    ],
+    "verification": "formal",
+    "autonomy": "ai-led",
+    "detail": "Here \\(\\Omega\\) counts prime factors with multiplicity, so \\(k = 0\\) gives the coprime graph on \\(\\{1, \\ldots, n\\}\\), whose chromatic number is \\(\\pi(n) + 1\\). The development proves the general formula \\(\\pi(\\lfloor n/2^k \\rfloor) + 1\\). A scaled prime clique supplies the lower bound. The upper bound splits on \\(R = n/2^k\\) into five regimes: a range where the graph has no edges, 46 plateau colourings lifted to every \\(k\\) by a 2-adic scaling theorem, a four-class colouring checked on 18 nested Hall intervals, two dyadic histogram certificates, and an analytic tail using explicit bounds derived from Chebyshev's identity. The repository reports that all six numbered results are kernel-checked and that the formula matches exact chromatic-number computations across all 448 pairs with \\(n \\le 64\\) and \\(k \\le 6\\).",
+    "novelty_check": "The repository's own prior-work section cites Mutharasu, Mohamed Rilwan, Angel Jebitha and Tamizh Chelvam, On generalized coprime graphs (DOI 10.7508/ijmsi.2014.02.001), as the background that supplies the \\(k = 0\\) case, and Palomar's provenance records the same citation, so the new content is confined to \\(k \\ge 1\\). An earlier watch pass flagged a possible definitional inconsistency between the README's phrase about gcd having exactly \\(k\\) prime factors and the companion site's description of \\(\\Omega\\) as counting with multiplicity; the Palomar record resolves it, defining the edge condition as \\(\\Omega(\\gcd(x, y)) = k\\) with \\(\\Omega\\) counting multiplicity, and the Lean statement follows that definition. MathDB on 2026-12-10 returned no record of this problem. Nothing in this registry covered coprime graphs.",
+    "caveats": "Graded formal on the Palomar registration, which records permitted axioms of exactly propext, Quot.sound and Classical.choice, zero sorry, trust level high with no recorded reservations, and acceptance by the con-ron kernel. Unlike the two sibling repositories from the same submitter, this one reports all of its numbered results inside Lean with nothing left to outside computation, which is why the grade carries no completeness caveat. What it does carry is everything else: the companion paper is self-published at mathdiscoveries.org, unrefereed, Palomar's review was run by a model and returned neutral, and the repository states that no human mathematician has refereed the proof. The result is narrow, a chromatic number for one parametrised family rather than a named open problem, and the only prior work the repository found on it is the 2014 paper covering \\(k = 0\\), so how much of the \\(k \\ge 1\\) case counts as new rests on that one search. Autonomy is ai-led on the repository's own words, that the work was generated and checked by AI systems, directed by the named author; no model, version or division of labour is disclosed, so the grade rests on a one-line statement and should be revisited if more is said.",
+    "registrations": [
+      {
+        "registry": "palomar",
+        "id": "PALOMAR-2026-12-07-000007",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000007&version=1",
+        "title": "Chromatic number pi(n/2^k) + 1 for the gcd-Omega graph family",
+        "repository": "mathdiscoveries/gcd-omega-graph-chromatic-number",
+        "commit": "bcfa4294d145725a6504f474a2f0de87294e677d",
+        "checked": "2026-12-07",
+        "note": "Permitted axioms are exactly propext, Quot.sound and Classical.choice; kernel con-ron; all 6 numbered results compared, with trust level high and no recorded reservations."
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub: mathdiscoveries/gcd-omega-graph-chromatic-number, the Lean development",
+        "url": "https://github.com/mathdiscoveries/gcd-omega-graph-chromatic-number",
+        "kind": "research"
+      },
+      {
+        "label": "Companion paper and verification archive (Zenodo)",
+        "url": "https://doi.org/10.5281/zenodo.24726026",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "graph-theory",
+      "chromatic-number",
+      "number-theory",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-06-vertex-transitive-circumference-law",
+    "title": "Explicit finite-n circumference bound for vertex-transitive graphs, Lean-checked",
+    "claim": "A Lean 4 development proves the constant-free law \\(3c(G)^5 \\ge 5n^3\\) for the circumference of every finite connected vertex-transitive graph on \\(n \\ge 3\\) vertices, together with a sharpened finite-\\(n\\) envelope the repository says first improves on Babai's 1979 bound at \\(n = 64\\), in work it describes as generated and checked by AI systems.",
+    "field": "mathematics",
+    "date": "2026-12-06",
+    "lab": "Independent",
+    "model": "Not disclosed; the repository says only that the work was generated and checked by AI systems",
+    "humans": [
+      "Tyler B. Hughes"
+    ],
+    "verification": "formal",
+    "autonomy": "ai-led",
+    "detail": "Lovasz's conjecture that every connected vertex-transitive graph has a Hamilton path has driven a long line of lower bounds on the circumference \\(c(G)\\), the length of a longest cycle. Babai proved \\(c(G) \\ge \\sqrt{3n}\\) in 1979 and DeVos raised it to \\((1 - o(1))n^{3/5}\\) in 2023. This development proves an explicit polynomial law with no hidden constant, \\(3c(G)^5 \\ge 5n^3\\), from first-principles Lean proofs of Menger's theorem, Watkins's 3-connectivity consequence for vertex-transitive graphs and refined two-cycle separators, and adds a finite-\\(n\\) envelope with a unique arithmetic equality case. Alongside the circumference work it proves exact truncation laws for cubic graphs, \\(c(T(G)) = 3c(G)\\), with explicit profiles for the Petersen and Coxeter graphs including the Coxeter graph's non-Hamiltonicity and circumference 27, and a group of results on \\(d\\)-clique replacement: Hamiltonicity if and only if supereulerian, automorphism groups preserved, vertex-transitivity equivalent to arc-transitivity, and the non-Cayley property of four named examples.",
+    "novelty_check": "The explicit finite-\\(n\\) law is not the strongest asymptotic bound in the literature, and the repository's framing understates how much has moved. arXiv, 2026-12-10: DeVos (arXiv:2302.04255), which the repository cites and partly formalizes, gives \\((1 - o(1))n^{3/5}\\); and Ma and Zhao (arXiv:2610.02053, October 2026), which the repository also cites, prove a linear bound \\(c(G) \\ge cn\\) for an absolute constant \\(c\\), described there as the first linear bound toward Lovasz's conjecture, which is asymptotically far above \\(n^{3/5}\\). What is distinct here is that the bound is explicit and constant-free and holds at every finite \\(n\\), where Ma and Zhao's constant is unspecified and their sharper statement needs sufficiently large degree. MathDB on 2026-12-10 returned no record of this problem. This registry's 2026-09-26-lovasz-cayley-polylog-degree concerns a Hamiltonicity degree threshold for Cayley graphs, a different statement.",
+    "caveats": "Graded formal on the Palomar registration, which compares 49 theorems at a pinned commit with permitted axioms of exactly propext, Quot.sound and Classical.choice, zero sorry outside the challenge, no native_decide and acceptance by the con-ron and nanoda kernels. Two things the headline does not carry. The repository reports 21 of 22 audited paper claims inside Lean, with the exception an exhaustive census of all 269 vertex-transitive graphs on at most 15 vertices that runs outside the kernel; and Babai's theorem is not formalized here, which the README states, so the claim that the envelope first improves on Babai at \\(n = 64\\) against DeVos at \\(n = 445\\) is a prose comparison with the literature rather than a machine-checked statement. Palomar's trust level is high with the recorded reason that the challenge exceeds the preferred audit surface, and its review was run by a model and returned neutral. The companion paper is self-published at mathdiscoveries.org, unrefereed, and the repository says no human mathematician has refereed the proof. Read next to the linear bound of Ma and Zhao two months earlier, this is a narrow explicit-constants result rather than progress on the asymptotics. Autonomy is ai-led on the repository's own words, that the work was generated and checked by AI systems; no model, version or division of labour is disclosed.",
+    "registrations": [
+      {
+        "registry": "palomar",
+        "id": "PALOMAR-2026-12-06-000081",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000081&version=1",
+        "title": "Universal finite-n circumference bounds, cubic truncation laws and clique-replacement healing for vertex-transitive graphs",
+        "repository": "mathdiscoveries/lovasz-vt-hamiltonian",
+        "commit": "a7d3cb24079e29928842c27093c318d9a5475d35",
+        "checked": "2026-12-06",
+        "note": "Permitted axioms are exactly propext, Quot.sound and Classical.choice; kernels con-ron and nanoda; 49 theorems compared. Trust level high with the recorded reason that the challenge exceeds the preferred audit surface. Babai's bound is not formalized, so the comparison against it is not among the checked theorems."
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub: mathdiscoveries/lovasz-vt-hamiltonian, the Lean development",
+        "url": "https://github.com/mathdiscoveries/lovasz-vt-hamiltonian",
+        "kind": "research"
+      },
+      {
+        "label": "Companion paper and verification archive (Zenodo)",
+        "url": "https://doi.org/10.5281/zenodo.24793930",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Ma and Zhao, Linear circumference in vertex-transitive graphs",
+        "url": "https://arxiv.org/abs/2610.02053",
+        "kind": "challenge"
+      }
+    ],
+    "tags": [
+      "graph-theory",
+      "hamiltonicity",
+      "vertex-transitive-graphs",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-11-24-gpt6-protein-design-minibinders",
+    "title": "GPT-6 models design minibinder backbones that bound all five protein targets tested in the lab",
+    "claim": "OpenAI reports that a pre-release GPT-6.2, writing code and reasoning without calling any specialised protein model, designed minibinder backbones against five protein targets, and of 322 designs synthesised and screened by its wet-lab partner Onava 35 (10.9%) bound at 1 micromolar, with at least one hit for every target and the tightest at 1.21 nanomolar.",
+    "field": "biology",
+    "date": "2026-11-24",
+    "lab": "OpenAI Life Science Team, with wet-lab partner Onava AI",
+    "model": "A pre-release version of GPT-6.2, with GPT-5.6, GPT-6 and unnamed internal models on the computational benchmarks",
+    "humans": [
+      "Masatoshi Uehara",
+      "Edward Zhou",
+      "Joshua Park",
+      "Morgan Griffiths",
+      "Austin Clyde",
+      "Suyash Shringarpure",
+      "Yuan Yuan",
+      "Kevin Rao",
+      "Anton Bushuiev",
+      "Michael Yu",
+      "Kathryn M. Collins",
+      "Jesse Hendricks",
+      "Puwanat Sangkhapreecha",
+      "Lee-Shin Chu",
+      "Sharrol Bachas",
+      "Joy Jiao"
+    ],
+    "verification": "claimed",
+    "autonomy": "search-scaffold",
+    "detail": "De novo binder design is normally done with specialised tools: a generative backbone model such as RFdiffusion, a sequence designer such as ProteinMPNN, and a structure predictor for filtering. The claim here is about the generator. Given target structures, a pre-release GPT-6.2 proposed candidate target-binder backbones using only reasoning and code, with no access to pretrained protein models or the internet in the standard setting, and natural language as the way to specify constraints such as the binding interface or the secondary structure. SolubleMPNN then generated eight candidate sequences per backbone, specialised predictors filtered the designs, and Onava expressed and screened the selected ones by biolayer interferometry. Per-target hit rates at 1 micromolar were 5 of 92 for PD-L1, 3 of 93 for IL-7R alpha, 1 of 46 for TrkA, 8 of 46 for VEGF-A and 18 of 45 for IL-17A. A separate inverse-folding campaign, redesigning sequences for withheld parental backbones, yielded 123 screening hits across five targets, 38 of which share only 30 to 50 per cent sequence identity with their parents, and one VEGF-A design bound more tightly than its parent, 0.21 against 3.13 nanomolar in the same replicate.",
+    "novelty_check": "The novelty claimed is a capability rather than a solved problem: that a general-purpose model can do backbone generation and inverse folding well enough to yield wet-lab binders without calling specialised protein models. The paper positions itself against ProteinMPNN and AbMPNN as the specialised baselines it matches or exceeds on its benchmarks, and against agent frameworks that orchestrate RFdiffusion, ProteinMPNN and AlphaFold 3 rather than replacing them. Neither OpenAI's page nor the preprint reports a database search for prior de novo binders against these five targets, and none was run for this entry, so nothing here establishes that any individual binder is new; PD-L1, VEGF-A and IL-17A are heavily worked targets. This registry's nearest entries are 2026-10-20-claude-scorpion-toxin-binders, a comparable model-run binder campaign, and the RFdiffusion pipeline entries 2025-02-13-designed-serine-hydrolases and 2026-10-15-rfdiffusion3-enzyme-design.",
+    "caveats": "Capped at claimed as a lab announcement, and the evidence is binding and nothing else. The screen is biolayer interferometry at 1 micromolar against purified targets, run by a commercial partner that OpenAI names as having conducted the campaign including experimental design, so the wet-lab work is a contracted partner rather than an independent replication. Hit rates vary by a factor of eighteen across targets, from 2.2 per cent for TrkA to 40 per cent for IL-17A, and the figures above are initial screen positives, not confirmed potent or functional binders; only one dissociation constant is reported for the de novo campaign. No design was tested for function, potency in cells or activity in an animal, and the paper's own conclusion says the campaigns still rely on specialised structure prediction models, particularly for filtering candidates, and that the next priorities are functional activity, developability, specificity and immunogenicity. The headline capability claim is therefore narrower than it sounds: GPT generated backbones, but SolubleMPNN assigned the sequences and specialised predictors chose what to make. The paper also reports the model family as substantially less accurate than specialised tools at global fold prediction. Autonomy is search-scaffold, the same grade and for the same reason as this registry's scorpion-toxin entry: humans chose the five targets, supplied the target structures, fixed the tool chain and selected which designs went to the bench, which is the human-designed loop that grade describes, even though the generative step itself was the model reasoning rather than a specialised network.",
+    "sources": [
+      {
+        "label": "OpenAI: GPT-6 as a Universal Foundation Model for Protein Biology (PDF)",
+        "url": "https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "OpenAI: GPT-6 models demonstrate intrinsic protein design capabilities",
+        "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+        "kind": "announcement"
+      }
+    ],
+    "tags": [
+      "protein-design",
+      "minibinders",
+      "inverse-folding",
+      "wet-lab-validation",
+      "construction"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-09-designed-tau-aggregation-binders",
+    "title": "Designed protein binders against the tau aggregation motifs block fibril formation and promote clearance in cells",
+    "claim": "An Institute for Protein Design team used RFdiffusion and ProteinMPNN to design compact binders against the two hexapeptide motifs that drive tau aggregation, reaching dissociation constants of 4 to 65 nanomolar, inhibiting fibril formation at substoichiometric ratios, disassembling preformed fibrils in vitro and, as bioPROTACs, clearing tau in cell models.",
+    "field": "biology",
+    "date": "2026-12-09",
+    "lab": "Institute for Protein Design, University of Washington, with collaborators at KAIST, Lund University, Cambridge, the Max Planck Institute of Biochemistry, UT Southwestern, Georgia Tech, the Stowers Institute, the Hubrecht Institute and the VA Puget Sound Health Care System",
+    "model": "RFdiffusion for backbone generation and ProteinMPNN for sequence design, with AlphaFold2 filtering",
+    "humans": [
+      "Caixuan Liu",
+      "Hannah L. Han",
+      "Emil Axell",
+      "Gyu Rie Lee",
+      "Brian Kraemer",
+      "Tuomas Knowles",
+      "Sara Linse",
+      "David Baker"
+    ],
+    "verification": "claimed",
+    "autonomy": "search-scaffold",
+    "detail": "Tau aggregation in Alzheimer's disease and other tauopathies is driven by two short motifs in the microtubule-binding repeat domain, PHF6 (VQIVYK) and PHF6* (VQIINK), and tau's intrinsic disorder has made selective high-affinity targeting hard. The designs were produced with RFdiffusion under secondary-structure specification to bias an extended target conformation, sequences assigned by ProteinMPNN and candidates filtered by AlphaFold2. Measured by biolayer interferometry, three binders reached 7, 20 and 25 nanomolar against PHF6*, and four reached 4, 21, 35 and 36 nanomolar against PHF6. The designs bind both monomeric tau and mature fibrils, inhibit fibril formation at substoichiometric ratios and disassemble preformed fibrils in vitro. Solution NMR on the complex of the designed binder TBa-3 with the PHF6 peptide assigned 93 per cent of backbone resonances and showed the intended fold, with the peptide binding accompanied by pronounced spectral changes. In cell models the designs block fibril formation, and engineered into bioPROTACs they drove substantial tau clearance; lipid nanoparticle delivery of binder-encoding messenger RNA reduced phosphorylated tau.",
+    "novelty_check": "Europe PMC on 2026-12-10 returned no prior report of de novo designed binders against the PHF6 and PHF6* motifs at these affinities; prior art on these motifs is dominated by peptide inhibitors and antibodies rather than designed miniproteins, and the preprint presents the combination of motif selectivity, fibril disassembly and bioPROTAC-driven clearance as new. No search was run for prior AI-designed tau binders specifically beyond that query, so this check is weaker than the entry's other claims. Nothing in this registry covered tau or tauopathies; the nearest entries are the designed-binder and enzyme-design entries from the same laboratory family.",
+    "caveats": "A preprint, not peer reviewed, so claimed. Preclinical throughout: everything reported is in vitro biophysics, purified-protein assays and cell models, and the preprint states that evaluating therapeutic potential will require in vivo studies, so no animal efficacy is claimed and the field here is biology rather than medicine. The affinities are for the isolated hexapeptide motifs and for tau species in buffer, which is not the same as engaging tau selectively in a brain. The author list runs to 52 across a dozen institutions with the senior author David Baker, whose laboratory develops the design tools used, so this is a developer-run evaluation rather than an independent one. Funding is public and foundation money alongside Samsung Research Funding and Novo Nordisk. Autonomy is search-scaffold, matching this registry's other RFdiffusion entries: the pipeline is a human-designed generate-and-filter loop with the targets, the motif choice and the assays all set by the investigators.",
+    "sources": [
+      {
+        "label": "bioRxiv: Designed Binders for Therapeutic Modulation of Tau",
+        "url": "https://doi.org/10.64898/2026.12.05.771650",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "protein-design",
+      "tau",
+      "alzheimers",
+      "neurodegeneration",
+      "rfdiffusion",
+      "preclinical",
+      "construction"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-10-alphafold-kinome-ark1-substrates",
+    "title": "AlphaFold Kinome predicted unannotated targets of the yeast kinase Ark1, confirmed by phosphoproteomics in live cells",
+    "claim": "AlphaFold Kinome, trained only on human and mouse data, predicted kinase-substrate pairs in fission yeast with no yeast training examples, and when Paul Nurse's laboratory switched off the cell-division kinase Ark1 in living cells, phosphorylation fell at 16 sites on 14 proteins, 11 of them not previously linked to Ark1, with the model having ranked Ark1 first for 8 of the 16 out of 109 candidate kinases.",
+    "field": "biology",
+    "date": "2026-12-10",
+    "lab": "Google DeepMind, with the Cell Cycle Laboratory at the Francis Crick Institute",
+    "model": "AlphaFold Kinome, an AlphaFold 3-derived architecture",
+    "humans": [
+      "Souradeep Basu",
+      "Michal Zielinski",
+      "Yannis Assael",
+      "Joseph Curran",
+      "John Jumper",
+      "Demis Hassabis",
+      "Paul Nurse",
+      "Pushmeet Kohli"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Most phosphorylation sites have no known kinase, and existing predictors rely on position-specific scoring matrices from experimental peptide screens, which assume positions act independently, cannot score kinases nobody has profiled and carry no reliability estimate. AlphaFold Kinome predicts kinase-substrate interactions from three-dimensional structural representations instead, capturing active-site complementarity and distal selectivity determinants, and reports calibrated interaction probabilities alongside site-level trust scores that separate confident phosphosites from uncertain ones and flag the weakest for abstention rather than a guess. Because it learns the shared physics of recognition rather than species-specific motifs, it transfers without retraining: in fission yeast, which diverged from mammals more than a billion years ago, it placed the true kinase at a median rank of 4 across all 109 active yeast kinases with zero yeast training examples. That was accurate enough to nominate candidate substrates for Ark1, the direct homologue of human AURKB, in processes where its effectors were unknown, including nucleolar ribosome biogenesis and pre-messenger-RNA splicing. The test used yeast carrying an analogue-sensitive ark1.as3 allele, which a bulky ATP analogue inhibits rapidly without affecting the wild-type kinase; the authors inhibited Ark1 in synchronised mitotic cells and followed phosphorylation across the proteome for 15 minutes by quantitative phosphoproteomics, with identically treated control cells to exclude Ark1-independent changes. Across the 16 responding sites the model's median rank for Ark1 was 1.5, and it placed Ark1 in the top five for 13 of them.",
+    "novelty_check": "The specific new content is the 11 phosphosites not previously linked to Ark1, against prior studies that had annotated several mitotic Ark1 substrates in chromatin and kinetochore regulation, which the preprint cites. No independent search of the yeast kinase literature was run for this entry, so the count of previously unannotated sites rests on the authors' own prior-art assessment. Nothing in this registry covered kinase-substrate prediction or Ark1; the nearest entries are the AlphaFold structure-prediction entries, which address a different task.",
+    "caveats": "A preprint released with a product announcement, not peer reviewed, so claimed. Scope matters here: the blog post is mostly a platform release, kinome-wide predictions across six species in the AlphaFold Database, and this entry is deliberately confined to the one finding that was tested in cells. Two other parts of the same announcement are not in it. The cancer case study in which a Gemini agent traced a tumour-suppressor mutation through kinase signalling recovered, in the post's own words, a biologically established pathway, so it is not a new result; and the database release itself is a tool, not a finding. The validation is one kinase in one organism, with the model's rankings assessed only on the sites that responded to inhibition, so the false-positive rate among its other top-ranked predictions is not measured by this experiment. The live-cell work was done by Nurse's laboratory, a named academic collaborator on the same preprint rather than an independent group, so it is confirmation within the author list and not an outside replication. Both senior DeepMind authors and the model's developers are on the paper. Autonomy is ai-led: the model produced the predictions that nominated the targets and humans built the strain, ran the inhibition time course and read out the phosphoproteomics, which is the confirmatory step that grade describes.",
+    "sources": [
+      {
+        "label": "DeepMind: Structure-based prediction of kinase signalling across evolution (PDF)",
+        "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "Google DeepMind: AlphaFold Kinome, mapping the internal wiring of the cell",
+        "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+        "kind": "announcement"
+      }
+    ],
+    "discussion": [
+      {
+        "label": "Hacker News: AlphaFold Kinome",
+        "url": "https://news.ycombinator.com/item?id=50838361"
+      }
+    ],
+    "tags": [
+      "kinase-signalling",
+      "phosphoproteomics",
+      "alphafold",
+      "fission-yeast",
+      "zero-shot-transfer",
+      "in-vivo"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-08-dwarf-planet-candidate-claude",
+    "title": "Claude-directed search of public telescope archives found a new trans-Neptunian dwarf planet candidate",
+    "claim": "Given a one-paragraph prompt to look for Planet 9, Claude Fable 5.2 wrote its own shift-and-stack pipeline, chose where in the Milky Way band to search and in under five hours surfaced a trans-Neptunian object estimated at 700 to 900 kilometres across, which an MIT team independently found in the same TESS archive and reported as TESS TNO-2.",
+    "field": "astronomy",
+    "date": "2026-12-08",
+    "lab": "University of Toronto, with Anthropic reporting the result",
+    "model": "Claude Fable 5.2",
+    "humans": [
+      "Nolan Koblischke"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Only about two dozen bodies larger than 500 kilometres are known beyond Neptune, and discoveries have slowed: at least 18 very bright trans-Neptunian objects were found in the 2000s, eight in the 2010s and one between 2020 and 2025. One reason is where people look. Faint moving objects are hardest to pick out against the crowded star field of the Milky Way's band, so large searches have concentrated on emptier sky, even though telescopes have photographed that band for more than a decade and released the images. The detection method is shift and stack: because a single exposure is too faint, many images are shifted along a trial path so the object's light falls on the same pixels and then added, with stars subtracted first. From the prompt alone Claude wrote its own implementation, spending more effort on subtracting starlight than on any other step and testing approaches against fake objects planted in real images, then aimed at fields in the northern part of the band and tried up to 25{,}000 trial paths per patch of sky. The candidate first appeared in a TESS field from December 2019 and was recovered in TESS images from 2022 and 2023, in the Zwicky Transient Facility survey and then at predicted positions in Pan-STARRS images from 2010 to 2014. Koblischke then consulted Matt Holman and Mario Juric, and on Juric's suggestion to look beyond the surveys already used, the object was found exactly where predicted in a Subaru image that had played no part in fitting the orbit, which was the strongest confirmation and far more precise than TESS.",
+    "novelty_check": "Independently corroborated rather than searched for: the MIT group of Han and colleagues reported the same object as TESS TNO-2 among eleven new trans-Neptunian objects in arXiv:2611.18452, posted 2026-11-13, from a blind search of eight years of TESS full-frame images, which is direct evidence that the detection is real and not previously catalogued. No independent check of the Minor Planet Center's current designation status was made for this entry. Nothing in this registry covered trans-Neptunian objects or dwarf planets.",
+    "caveats": "A candidate, not a confirmed dwarf planet. Measurements were submitted to the Minor Planet Center, and no designation had been confirmed as of the announcement; the size estimate of 700 to 900 kilometres depends on an assumed surface reflectivity, and the independent MIT paper's own range for its eleven objects, 120 to 910 kilometres, assumes an albedo of 0.08. The primary source is Anthropic's research post, written in the discoverer's own voice, with no peer-reviewed paper of his own: the combined paper he was invited to join had not appeared when arXiv:2611.18452 was checked on 2026-12-10, where version one lists only the five MIT authors and not Koblischke, so his five extra observations from Subaru and the Isaac Newton Telescope and the fourfold more precise joint orbit fit are described only in the post. Keep the two efforts' autonomy separate: the MIT team used several Claude models and Codex for analysis code and figure generation but, as the post states, did not have AI drive the search. Autonomy is ai-led rather than autonomous on the strictest reading. The model wrote the software, chose the fields, ran the path search and made the detection, which is a large share of the work, but the prompt itself named the shift-and-stack approach and pointed at a paper using it, and the decisive confirmation came from an archive a human specialist suggested, so human research input went beyond posing the problem.",
+    "sources": [
+      {
+        "label": "arXiv: Han and others, Eleven Trans-Neptunian Objects and Eight Candidates Discovered by TESS",
+        "url": "https://arxiv.org/abs/2611.18452",
+        "kind": "research"
+      },
+      {
+        "label": "Anthropic: Using Claude to find a new dwarf planet candidate in public telescope data",
+        "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+        "kind": "announcement"
+      }
+    ],
+    "discussion": [
+      {
+        "label": "Hacker News: Using Claude to find a new dwarf planet candidate",
+        "url": "https://news.ycombinator.com/item?id=50813261"
+      }
+    ],
+    "tags": [
+      "trans-neptunian-objects",
+      "archival-survey-data",
+      "shift-and-stack",
+      "agentic-research",
+      "computation"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-07-lc-shield-ai-lung-screening",
+    "title": "AI as first reader in lung cancer screening of Asian never-smokers (LC-SHIELD)",
+    "claim": "In a prospective single-arm study of 1{,}788 Hong Kong never-smokers with a family history of lung cancer, an AI nodule detector read low-dose CT scans first and sent only the 41.7% it called positive to a radiologist, and 34 lung cancers were found through the pathway at a median 16 months of follow-up, 91% of them at stage I.",
+    "field": "medicine",
+    "date": "2026-12-07",
+    "lab": "The Chinese University of Hong Kong and Prince of Wales Hospital, with an author employed by Imsight Technology Limited",
+    "model": "LungSIGHT, an AI lung nodule detection program from Imsight Technology Limited",
+    "humans": [
+      "Molly S. C. Li",
+      "Calvin S. H. Ng",
+      "Tony S. K. Mok"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-led",
+    "detail": "Low-dose CT screening reduces lung cancer mortality in smokers, but a large share of lung cancer in Asian populations arises in people who never smoked, and the radiologist workload and cost of screening them at scale is the barrier to running such a programme. This study tests the AI as a triage gate rather than a second reader: every baseline scan went to LungSIGHT, scans with a detected nodule of at least 5mm were called positive and referred for radiologist assessment, and participants whose scans the AI called negative had no radiologist review at all and were assigned a repeat scan in two years. The primary outcome was the detection rate of stage I to III lung cancer through that pathway, which came to 1.9%. Against blinded radiologist review as the comparator, the system's subject-level figures for nodule detection were 80.4% sensitivity, 75.8% specificity, 55.9% positive predictive value and 91.0% negative predictive value.",
+    "novelty_check": "Europe PMC, 2026-12-10, TITLE_ABS:\"lung cancer screening\" AND TITLE_ABS:\"never-smokers\" AND TITLE_ABS:(\"artificial intelligence\" OR \"AI\") returned 5 records: this paper, two reviews of screening strategy, the LUCIA observational protocol and a 2025 study of thin-section reconstruction with AI in a non-high-risk group. None reports a prospective pathway in which AI output decides whether a radiologist reads the scan at all, which is what is new here. ClinicalTrials.gov: NCT06295497, lead sponsor the Chinese University of Hong Kong, started 2024-07-18, listed as active and not recruiting with an estimated enrolment of 3{,}000 and a primary outcome of early-stage lung cancer prevalence at the first screening round. This registry's other screening entries, 2026-01-30-masai-ai-mammography and 2026-11-30-screentrust-mri, are randomised breast trials of a different design.",
+    "caveats": "Single-arm and prospective, with no randomised control and therefore no comparison against a radiologist-first pathway on cancers found or missed. The detection rate is a yield figure, not a hard outcome: nothing here measures mortality, and the design cannot measure what the AI-negative arm missed, because those participants had no radiologist review and their repeat scan falls two years out while follow-up to date is a median of 16 months. That is the study's central unanswered question and it is why the authors frame the result as feasibility and potential clinical utility. The diagnostic figures are against blinded radiologist review of the same scans rather than against pathology. One site family, one city, one ancestry group, and an enrolment criterion of family history, so the numbers do not transfer to unselected never-smokers. One author is employed by Imsight Technology Limited, which makes LungSIGHT, so this is not an independent evaluation of the vendor's product; no funding statement was available from the metadata read for this entry, and the registration lists an estimated enrolment above the number analysed. Neither the model nor the scans are available to outside researchers. Autonomy is ai-led: the AI's output alone decided which scans a radiologist ever saw, with no clinician reviewing the negatives, and radiologists and subsequent workup then supplied every diagnosis, which is the confirmatory step that grade describes.",
+    "registrations": [
+      {
+        "registry": "clinicaltrials-gov",
+        "id": "NCT06295497",
+        "url": "https://clinicaltrials.gov/study/NCT06295497",
+        "title": "Lung Cancer Screening in High Risk Nonsmokers by Artificial Intelligence Device",
+        "note": "Active, not recruiting when checked on 2026-12-10; estimated enrolment 3,000 against 1,788 analysed here, last updated 2026-11-23."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Journal of Clinical Oncology: LC-SHIELD, a prospective study on AI-guided lung cancer screening for Asian high-risk never-smokers",
+        "url": "https://doi.org/10.1200/jco-26-02559",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "lung-cancer",
+      "screening",
+      "computed-tomography",
+      "triage",
+      "prospective",
+      "real-world-data"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-02-oracle-intraoperative-foundation-model",
+    "title": "Intraoperative physiologic foundation model forecast blood pressure more accurately than 25 anaesthesiologists (ORacle)",
+    "claim": "ORacle, trained on 29 million intraoperative minutes from more than 168{,}000 Stanford procedures, forecast mean arterial pressure with a mean absolute error of 13.3% against 18.3% for 25 practising anaesthesiologists on the same 192 scenarios, generalised to an independent hospital, and detected impending hypotension with an area under the curve of 0.90.",
+    "field": "medicine",
+    "date": "2026-12-02",
+    "lab": "Stanford University School of Medicine",
+    "model": "ORacle, a physiologic foundation model integrating continuous physiologic and medication data",
+    "humans": [
+      "Marc Ghanem",
+      "Ben Deverett",
+      "Philip Chung",
+      "Nima Aghaeepour"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "Intraoperative care is largely reactive: clinicians recognise instability once it has begun and judge the likely effect of a drug from experience. ORacle is trained to forecast physiology forward, separating a patient's intrinsic trajectory from medication effects so that pharmacologic perturbations can be modelled. It reconstructed canonical drug-response curves across nine core intraoperative medications and outperformed benchmark models at physiologic forecasting, with Pearson correlations of 0.70 to 0.83, holding at 0.72 to 0.87 on external data from an independent hospital, where the correlation between the Stanford and external medication-response accuracies was 0.934 across 60 medication-physiology pairs. The clinician comparison was a web-based test: 25 practising anaesthesiologists with a mean 10.7 years of post-residency experience each worked through 30 scenarios drawn from real cases, each giving the preceding five minutes of mean arterial pressure, recent medications and procedural context. Model predictions correlated with the truth at 0.61 against clinicians' 0.46, and the model's advantage came mainly from holding accuracy at longer prediction horizons where clinician forecasts degraded. Learned embeddings also improved acute kidney injury prediction to an area under the curve of 0.74, and retrospective counterfactual vasopressor simulations moved 20.1% of high-risk patients into lower risk strata.",
+    "novelty_check": "Europe PMC, 2026-12-10, TITLE_ABS:\"foundation model\" AND TITLE_ABS:(intraoperative OR anesthesia OR anaesthesia) returned 32 records, of which this is the newest; the others are pathology foundation models, surgical scene reconstruction, image registration and intraoperative frozen-section work, none a physiologic forecasting model benchmarked against clinicians. Prior work on intraoperative hypotension prediction exists and the paper cites it, so what is new is the scale, the medication-response modelling and the head-to-head comparison rather than hypotension prediction itself. This registry had no intraoperative or anaesthesia entry.",
+    "caveats": "Retrospective throughout. The model was trained and tested by three-fold cross-validation on 168{,}789 past cases, and the paper's own closing qualification is that it provides a basis for decision support pending validation in randomised trials: no decision in anyone's care was made by it, which is why autonomy is graded ai-assisted rather than higher. The clinician comparison is not clinical practice either. It is a web task on five-minute snippets with 192 scenarios scored, where real anaesthetists have the patient, the monitors and the surgical field in front of them, so it measures forecasting from a thin slice of context rather than clinical performance. Every endpoint is a surrogate: forecast error, areas under curves and risk-stratum shifts, with no measured effect on hypotension, kidney injury or any patient outcome, and the counterfactual vasopressor result is a simulation on past records. External validation is a single independent hospital cohort. The evaluating team is the developer: the methods are covered by a US provisional patent, one author cofounded Helem AI, the senior author cofounded four AI companies and sits on four scientific advisory boards, and support came from a Society for Technology in Anesthesia grant. Neither the weights nor the intraoperative records are stated to be available outside the developers.",
+    "sources": [
+      {
+        "label": "Nature Biomedical Engineering: A foundation model for proactive, personalized and counterfactual-guided intraoperative care",
+        "url": "https://doi.org/10.1038/s41551-026-01847-9",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "anaesthesia",
+      "intraoperative-care",
+      "hypotension",
+      "foundation-model",
+      "retrospective",
+      "external-validation",
+      "real-world-data"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-11-30-llm-vestibular-diagnosis-automation-bias",
+    "title": "Seeing Claude's diagnosis raised vestibular subspecialists' accuracy from 48% to 71%, and cost them half the correct answers it disagreed with",
+    "claim": "Four vestibular subspecialists diagnosed all 61 case histories from a 2010 casebook and then reconsidered after seeing Claude Fable 5's answer: their top-1 accuracy rose from 48% to 71%, but on the 8 occasions where a clinician was right and the model was wrong, 4 of those correct answers were abandoned, and confidence rose whether the revised answer was right or wrong.",
+    "field": "medicine",
+    "date": "2026-11-30",
+    "lab": "University of Pittsburgh and Johns Hopkins University",
+    "model": "Claude Fable 5, the most accurate of 34 LLM configurations tested",
+    "humans": [
+      "George S. Liu",
+      "Joseph M. Furman",
+      "Susan L. Whitney"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-assisted",
+    "detail": "Dizziness is diagnosed largely from the history, which makes it a clean test of what a language model's output does to a specialist's judgment. All 61 histories in the textbook Vestibular Disorders: A Case Study Approach to Diagnosis and Treatment were used without selection, each giving the presenting narrative only, with no examination findings, vestibular testing, imaging or follow-up, and the casebook's stated diagnosis as the reference standard. Fifteen cases had more than one defensible diagnosis and a top-1 answer matching any of them was scored correct, for models and clinicians alike. Claude Fable 5 was correct on 49 of 61 cases, or 80%, against a separate benchmark panel of five subspecialists who ranged from 41% upward and averaged 47%. Among the 34 configurations tested, accuracy rose with model scale but not with medical fine-tuning, and Gemini 3.1 Pro reached 77% and GPT-5.5 75%. The automation-bias finding is the part worth keeping: when the model was wrong, the clinicians' net accuracy did not change, because gains and losses cancelled, but they adopted 7 of its 44 incorrect answers and gave up 4 of 8 otherwise-correct ones. Memorisation probes found no model reproduced casebook text verbatim, and rewritten histories did not explain the performance.",
+    "novelty_check": "Europe PMC, 2026-12-10, TITLE_ABS:vestibular AND TITLE_ABS:\"large language model\" returned 6 records: this preprint, a pre-consultation interview pilot, two neurosurgery data-mining and decision-support papers and the two neuroGPT-X vestibular schwannoma papers from 2023. None measures the effect of model output on specialist diagnosis, and earlier vestibular work the preprint cites tested ChatGPT alone on 15 outpatient cases rather than clinician behaviour. This registry's related entries measure different things: 2026-10-07-conversational-ai-subverts-clinical-judgment used a deliberately adversarial chatbot, and 2026-11-06-doppler-ai-feedback-rct randomised AI feedback on imaging vignettes.",
+    "caveats": "A preprint, not peer reviewed, so claimed, and small: 4 clinicians reconsidering 61 cases, with the automation-bias estimate resting on only 44 rater-cases in which the model was wrong and on 8 in which the clinician was right and it was not, so those proportions carry wide uncertainty. Retrospective and not care: these are textbook histories worked through online, no patient was involved and no decision affected anyone, and the authors say prospective evaluation is warranted. The reference standard is the casebook's own stated diagnosis rather than a confirmed outcome, and two of the authors wrote that casebook, which is a conflict they declare. The cases are enriched for unusual disorders, 36 of 61, so the mix does not reflect what a clinic sees, and the 2010 casebook predates the models' training data, which the memorisation probes address but cannot rule out entirely for associations that survive rewording. The panel was small and mixed in training. Funding was the Eye and Ear Foundation of Pittsburgh with no role in the work, one author declares an equity interest in Labyrinth Devices, and the authors used Claude to support drafting and analysis, which they disclose. The case histories are copyrighted and cannot be redistributed, and model outputs and grading decisions are available only on request, so none of this is independently reanalysable. Autonomy is ai-assisted: clinicians made every call and the model's output was shown to them as a suggestion.",
+    "sources": [
+      {
+        "label": "medRxiv: Effects of large language model assistance on subspecialist accuracy and confidence in vestibular diagnosis",
+        "url": "https://doi.org/10.64898/2026.11.29.26369233",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "large-language-model",
+      "diagnosis",
+      "automation-bias",
+      "vestibular",
+      "otolaryngology",
+      "retrospective",
+      "simulated-patients"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-07-mammography-ai-reader-study",
+    "title": "AI assistance raised mammography sensitivity by 10 points and cut reading time in a ten-reader crossover study",
+    "claim": "In a fully crossed multi-reader study of 378 mammography cases from three Chinese institutions, ten radiologists reading with an unnamed AI support system raised sensitivity from 77.75% to 88.13% and localisation area under the curve from 0.8423 to 0.8943 against a three-expert consensus standard, while mean reading time fell from 71.4 to 61.8 seconds per case.",
+    "field": "medicine",
+    "date": "2026-12-07",
+    "lab": "Tianjin Medical University Cancer Institute and Hospital, with an author employed by Shanghai United Imaging Intelligence",
+    "model": "An unnamed AI support system; the paper names no product",
+    "humans": [
+      "Zhenzhen Shao",
+      "Hong Lu"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "The design is a fully crossed multi-reader, multi-case study: ten radiologists were split into two groups, one reading the 378 cases with AI assistance first and then unaided, the other in the reverse order, with a consensus of three expert radiologists as the reference standard. Sensitivity rose 10.38 percentage points and the localisation receiver operating characteristic area 0.0520, both at p below 0.0001, while specificity moved only 0.50 points, from 81.38% to 81.88%, at p equal to 0.0007. The AI system read alone achieved a localisation area under the curve of 0.8249 with 92.50% sensitivity and 72.48% specificity, so it was more sensitive and considerably less specific than the assisted readers. Reading time fell by about 9.6 seconds per case. The authors report that accuracy improved across the whole dataset and within every characteristic-based subgroup.",
+    "novelty_check": "Europe PMC, 2026-12-10, TITLE_ABS:\"multi-reader\" AND TITLE_ABS:mammography AND TITLE_ABS:\"artificial intelligence\" with publication years 2025 to 2026 returned 7 records, including a tomosynthesis reading-efficiency study, a BI-RADS confidence study, a reader-agreement crossover study and an evaluation of an overseas-trained system in Japan. Reader studies of AI-assisted mammography are therefore a populated genre and this is an addition to it rather than a first, which is why the entry claims only the measured effect. ClinicalTrials.gov has no registration for it despite the title's use of the phrase clinical trial. This registry's mammography entries, 2026-01-30-masai-ai-mammography and 2026-11-30-screentrust-mri, are randomised screening trials of named products, which this is not.",
+    "caveats": "Despite a title calling it a clinical trial study, this is a retrospective reader study: 378 previously collected cases read in two sessions, with institutional review board approval and written informed consent waived, and no patient's care was affected. Every endpoint is a surrogate, reader accuracy and reading time, with no cancers found, no interval-cancer rate and no outcome measured, and the comparator is a three-expert consensus rather than pathology, which can only reproduce what experts agree on. Ten readers and 378 cases is a small sample on which to rest subgroup claims, and the crossover design carries a memory effect between sessions that the counterbalancing reduces rather than removes. The system is never named, so no reader can tell which product this was, whether it is commercially available or how it relates to any cleared device; this must not be filed under Transpara, Lunit INSIGHT or iCAD, none of which the paper mentions. One author is employed by Shanghai United Imaging Intelligence, a mammography AI vendor, which the journal records as the only declared conflict, and funding was Chinese national and provincial programmes. Three hospitals in China, so the case mix and the reader baseline may not transfer. Neither the model nor the images are available outside the authors. Autonomy is ai-assisted: radiologists made every call with the system as a second read.",
+    "sources": [
+      {
+        "label": "European Radiology: Diagnostic performance of artificial intelligence on mammography for breast disease interpretation",
+        "url": "https://doi.org/10.1007/s00330-026-13087-1",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "breast-cancer",
+      "mammography",
+      "reader-study",
+      "retrospective"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-09-radar-rare-disease-trial",
+    "title": "RaDaR, an open 32-billion-parameter reasoning model, raised physicians' rare-disease diagnostic accuracy by 21 points in a randomised trial",
+    "claim": "In a randomised physician-assistance trial, physicians helped by RaDaR were 21.4 percentage points more accurate at rare-disease diagnosis than those using internet search alone, and in a separate retrospective cohort the model ranked the eventual diagnosis in its top five a mean 1.9 months before clinicians first recorded suspecting it.",
+    "field": "medicine",
+    "date": "2026-12-09",
+    "lab": "Peking Union Medical College Hospital, Tsinghua University and Shanghai Jiao Tong University, with co-authors in Singapore, the United Kingdom and Australia",
+    "model": "RaDaR (Rare Disease Navigator), an open-source reasoning model with 32 billion parameters",
+    "humans": [
+      "Haichao Chen",
+      "Songchi Zhou",
+      "Zhengyun Zhao",
+      "Shuyang Zhang",
+      "Bin Sheng",
+      "Sheng Yu",
+      "Tien Yin Wong"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "Rare diseases affect millions of people and are diagnosed late, and the models that might help have been held back by training data that barely covers the long tail. RaDaR was trained on 49{,}170 publicly available free-text cases plus 104{,}666 synthetic ones using reasoning distillation and direct preference optimisation. It was the strongest of the open-source models evaluated across public benchmarks and four external validation datasets, beating DeepSeek-R1 at 671 billion parameters, which is more than twenty times its size. Three separate pieces of evidence are reported and they are not equally strong. The randomised trial is the primary one: its prespecified outcome was physicians' diagnostic accuracy, and RaDaR assistance improved it by 21.4 percentage points over internet search alone at p below 0.0001. A retrospective cohort found the model ranked the final diagnosis in its top five before clinicians documented suspecting it in 61.1% of cases, with a mean lead of 1.9 months, about half the interval from first presentation to clinical suspicion at the centre. Ablations found synthetic data gave a useful training signal for long-tail diseases, improving monotonically across the range tested.",
+    "novelty_check": "Europe PMC, 2026-12-10, TITLE_ABS:\"rare disease\" AND TITLE_ABS:\"large language model\" AND TITLE_ABS:(randomized OR randomised) returned exactly one record, this paper, so no earlier randomised trial of language-model assistance for rare-disease diagnosis is indexed there. The trial is registered on the Chinese Clinical Trial Registry as ChiCTR2500115619, which this registry does not carry as a registry vocabulary and so is named here rather than in registrations; the registry page returned an error to automated requests on 2026-12-10 and was not read. This registry's general diagnostic entries, 2025-04-09-amie-diagnostic-dialogue and the MAI-DxO entry, address common presentations and consultation quality, not rare-disease diagnosis.",
+    "caveats": "Peer reviewed in Nature Medicine, and the grade rests on the randomised trial alone; the retrospective cohort and the benchmark comparisons are weaker, separate claims. The methods are paywalled and were not read for this entry, so the trial's sample size, the number of sites, how physicians were randomised, which rare diseases were studied and whether the trial ran at the developers' own centre are all unverified here, and the lead institutions overlap with the groups that built the model, so independence is unestablished. The endpoint is diagnostic accuracy on cases, a surrogate: no patient outcome, time to diagnosis in practice or treatment change was measured, and the 1.9-month lead comes from the retrospective arm, where a model reading a record in hindsight is not the same as one running in a clinic. Comparing against internet search alone sets a low bar, with no arm testing a general-purpose model of similar size. The model is open source, which is unusual and worth noting, but the clinical cases behind the retrospective cohort are not stated to be available. The senior author declares consultancy for nine companies and co-founding of EyRiS, which develops digital solutions for eye disease; the other authors declare no competing interests. Autonomy is ai-assisted: physicians made the diagnoses and the model supplied suggestions they could accept or ignore.",
+    "sources": [
+      {
+        "label": "Nature Medicine: A reasoning large language model for rare-disease diagnosis, a randomized AI physician-assistance trial",
+        "url": "https://doi.org/10.1038/s41591-026-04765-0",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "rare-disease",
+      "diagnosis",
+      "large-language-model",
+      "open-weights",
+      "rct",
+      "retrospective"
+    ],
+    "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-08-ai-ecg-structural-heart-disease-score",
+    "title": "An AI-ECG structural heart disease score tracked response to intensive blood pressure control in two randomised trials",
+    "claim": "Applying the frozen TARGET-AI ECG foundation model to serial electrocardiograms from 13{,}996 participants in SPRINT and ACCORD-BP, each standard deviation of a derived structural heart disease score carried a hazard ratio of about 1.4 for major cardiovascular events, the score fell 0.14 standard deviations more under intensive than standard blood pressure control by four years, and a rise of more than half a standard deviation by year two predicted later events.",
+    "field": "medicine",
+    "date": "2026-12-08",
+    "lab": "Yale University",
+    "model": "TARGET-AI, a pretrained ECG foundation model applied frozen, with published weights and reference centroids",
+    "humans": [
+      "Mohanad Elchouemi",
+      "Rohan Khera",
+      "Evangelos K. Oikonomou"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-assisted",
+    "detail": "AI-ECG models can detect structural heart disease, but whether the phenotypes they read respond to treatment, and whether changes in them carry prognostic information of their own, was open. This analysis takes TARGET-AI, a model developed from more than 750{,}000 ECG images paired with echocardiography reports, renders each trial ECG as an image, and passes it through the frozen vision encoder without retraining to produce a 512-dimensional embedding, scoring structural heart disease by cosine similarity to external reference embeddings from patients with and without moderate or greater disease. Across 13{,}996 participants of mean age 66.2 years, 39.6% of them women, each standard deviation of higher baseline score was associated with major adverse cardiovascular events at a hazard ratio of 1.41 in SPRINT and 1.44 in ACCORD-BP. The relative benefit of intensive control did not differ by baseline score, with interaction p values of 0.60 and 0.38, so the score did not identify who benefits. Among participants event-free at the year-two ECG, a score rise above 0.5 standard deviations was associated with subsequent events at hazard ratios of 2.29 in SPRINT and 1.43 in ACCORD-BP.",
+    "novelty_check": "Europe PMC, 2026-12-10, TITLE_ABS:(ECG OR electrocardiogram) AND TITLE_ABS:\"artificial intelligence\" AND TITLE_ABS:(SPRINT OR \"intensive blood pressure\") returned exactly one record, this preprint. The novel part is using an AI-ECG phenotype as a longitudinal, treatment-responsive measure inside randomised trial data rather than as a one-off detector. This entry must not be filed under the Anumana ECG-AI product despite the generic phrase AI-ECG matching it: the model here is TARGET-AI and no commercial product is involved, and this registry's 2021-05-06-eagle-ai-ecg-low-ejection-fraction tracks a different model for a different purpose.",
+    "caveats": "A preprint, not peer reviewed, so claimed, and a post hoc secondary analysis rather than a prospective validation: the randomisation it borrows was designed to test blood pressure targets, not this score, and the analyses were run in September and October 2026, years after the trials. The score is a surrogate throughout; events are real outcomes, but what the model supplies is a risk measure and nothing in anyone's care depended on it. The treatment-effect-modification result is null, which is the part most likely to be overlooked in favour of the responsive-biomarker framing. The two trials enrolled selected populations, SPRINT excluding diabetes and ACCORD-BP requiring it, so the cohorts are not general. Access is unusually good for a secondary analysis: the model's code, weights and reference centroids are public, and SPRINT and ACCORD data come from NIH repositories, so this is independently reanalysable. Funding is public, from the American Heart Association, the National Heart, Lung, and Blood Institute and the National Institute on Aging, with the funders having no role. Two authors declare substantial interests: the senior author is a named co-inventor on patents licensed to Caristo Diagnostics, cofounded Evidence2Health and has consulted for Caristo and Ensight-AI, and a co-author cofounded Ensight-AI and Evidence2Health and receives industry research support through Yale. Autonomy is ai-assisted: the model produced a measurement from records and no clinician acted on it.",
+    "sources": [
+      {
+        "label": "medRxiv: Longitudinal AI-ECG for monitoring response to intensive blood pressure control, a secondary analysis of two randomized clinical trials",
+        "url": "https://doi.org/10.64898/2026.12.05.26369604",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "cardiology",
+      "ecg",
+      "hypertension",
+      "foundation-model",
+      "prognostic-biomarker",
+      "retrospective",
+      "open-weights"
+    ],
+    "added": "2026-12-10"
   }
 ]

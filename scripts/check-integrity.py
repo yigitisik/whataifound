@@ -47,7 +47,7 @@ RUNTIME_PAGES = [os.path.join("api", "u", "[handle].js")]
 # Directories the em dash sweep never descends into: version control, build caches, and
 # anything a local tool dropped in. All are either untracked or not prose.
 STYLE_SKIP_DIRS = {".git", "__pycache__", "node_modules", ".vercel", ".vscode", ".idea",
-                   ".cache", "tmp"}
+                   ".cache", "tmp", ".runtime"}
 # Written as an escape, not as the character: this file is swept like every other, and a
 # literal here would make the check fail on itself.
 EM_DASH = "\u2014"
