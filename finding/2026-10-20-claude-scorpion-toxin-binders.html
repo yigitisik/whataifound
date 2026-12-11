@@ -85,6 +85,22 @@
         {
           "@type": "Organization",
           "name": "Anthropic"
+        },
+        {
+          "@type": "Person",
+          "name": "Amir Shanehsazzadeh"
+        },
+        {
+          "@type": "Person",
+          "name": "Nathaniel Horwitz"
+        },
+        {
+          "@type": "Person",
+          "name": "James van Geelen"
+        },
+        {
+          "@type": "Person",
+          "name": "Kat Kajderowicz"
         }
       ],
       "citation": [
@@ -92,6 +108,11 @@
           "@type": "CreativeWork",
           "url": "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design",
           "name": "Anthropic: How Claude designed protein binders against scorpion neurotoxins"
+        },
+        {
+          "@type": "CreativeWork",
+          "url": "https://doi.org/10.64898/2026.11.29.770019",
+          "name": "bioRxiv: Shanehsazzadeh and others, De novo design of protein binders against scorpion toxins with Claude"
         },
         {
           "@type": "CreativeWork",
@@ -224,17 +245,18 @@ if(lt){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#f
 
   <section class="glance">
     <div class="glance-facts">
-      <dl class="finding-facts n4">
+      <dl class="finding-facts n5">
       <div><dt>Lab</dt><dd><a href="/lab/anthropic">Anthropic</a></dd></div>
       <div><dt>Model</dt><dd>Internal Anthropic research model operating within Claude Science, not named or versioned in the post</dd></div>
       <div><dt>Field</dt><dd>Biology</dd></div>
       <div><dt>Date</dt><dd>2026-10-20</dd></div>
+      <div><dt>Human collaborators</dt><dd>Amir Shanehsazzadeh, Nathaniel Horwitz, James van Geelen, Kat Kajderowicz</dd></div>
       </dl>
     </div>
     <div class="glance-src">
       <h2 class="lbl">Sources</h2>
       <h3 class="lbl kind k-research">Original work</h3>
-      <div class="refs"><a class="ref" href="https://www-cdn.anthropic.com/31ac578806cffd8b3d92d8affe6edc4c04d502e1.pdf" target="_blank" rel="noopener"><span class="ref-dom">Anthropic</span><span class="ref-t">Anthropic technical report (PDF)</span><span class="ref-a">↗</span></a><a class="ref" href="https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design" target="_blank" rel="noopener"><span class="ref-dom">huggingface.co</span><span class="ref-t">Hugging Face: scorpion-toxin-binder-design dataset, 211 designs with SPR results, CC-BY-4.0</span><span class="ref-a">↗</span></a></div>
+      <div class="refs"><a class="ref" href="https://doi.org/10.64898/2026.11.29.770019" target="_blank" rel="noopener"><span class="ref-dom">DOI</span><span class="ref-t">bioRxiv: Shanehsazzadeh and others, De novo design of protein binders against scorpion toxins with Claude</span><span class="ref-a">↗</span></a><a class="ref" href="https://www-cdn.anthropic.com/31ac578806cffd8b3d92d8affe6edc4c04d502e1.pdf" target="_blank" rel="noopener"><span class="ref-dom">Anthropic</span><span class="ref-t">Anthropic technical report (PDF)</span><span class="ref-a">↗</span></a><a class="ref" href="https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design" target="_blank" rel="noopener"><span class="ref-dom">huggingface.co</span><span class="ref-t">Hugging Face: scorpion-toxin-binder-design dataset, 211 designs with SPR results, CC-BY-4.0</span><span class="ref-a">↗</span></a></div>
       <h3 class="lbl kind k-announcement">Announcement</h3>
       <div class="refs"><a class="ref" href="https://www.anthropic.com/research/claude-scorpion-toxin-binder-design" target="_blank" rel="noopener"><span class="ref-dom">anthropic.com</span><span class="ref-t">Anthropic: How Claude designed protein binders against scorpion neurotoxins</span><span class="ref-a">↗</span></a></div>
     </div>
@@ -246,7 +268,7 @@ if(lt){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#f
   <p>Searched Europe PMC on 2026-10-22 for de novo binders against scorpion toxins (&quot;de novo&quot; AND scorpion AND (binder OR &quot;protein design&quot;), 87 hits) and for the prior art the post itself cites (&quot;de novo designed proteins&quot; AND neurotoxin, 23 hits). The closest published work is Vazquez Torres et al., &quot;De novo designed proteins neutralize lethal snake venom toxins&quot;, Nature, January 2025 (doi 10.1038/s41586-024-08393-x), which reached neutralisation and protected mice against snake three-finger toxins; no published de novo binder campaign against scorpion alpha or beta neurotoxins turned up. Anthropic's post cites that paper as the earlier effort, and its first author, Susana Vazquez Torres, is one of the two outside experts Anthropic quotes reviewing this work, so the nearest prior art and part of the review are not independent of each other. No prior registry entry covers scorpion toxins; 2026-09-23-array-associated-reverse-transcriptases is the registry's other Anthropic agent-run biology result and concerns phage genomics.</p>
   <details class="fold">
   <summary>Caveats and known objections</summary>
-  <p>Entered at claimed under the rule that lab announcements start there. The evidence is binding and nothing else: surface plasmon resonance against recombinant toxins, run at two contract research organisations commissioned by Anthropic, Adaptyv Bio by cell-free expression and Twist Bioscience in mammalian cells as Fc fusions, so the two-laboratory requirement is a paid second vendor rather than an independent check, and LqhIII was assessed at Adaptyv Bio only. The post states that no design was tested for neutralisation in vitro or for efficacy in vivo and that it does not claim to have produced an antivenom. A competition experiment places the Cn2 binders on or near the epitope of antibody LR, which has been reported to neutralise Cn2 in mice; that is suggestive and is not a neutralisation result. Binding was shown against recombinant toxins rather than venom-purified ones. All multi-toxin designs failed, and the post offers its own prompting, the limits of the available tools and the biological feasibility of multi-toxin design as candidate explanations. Autonomy is graded search-scaffold on the strictest defensible reading: the humans' prompt fixed the targets, the tool set and the rules for novelty, scoring and filtering, which is the human-designed loop that grade describes, even though the model chose hotspots, thresholds and which designs to synthesise. A reading that weighted those choices would reach ai-assisted, and the post's own framing, that the model worked from a prompt and four follow-ups under supervision and then analysed the data and drafted the report, is why the weaker grade was taken. No model name or version is given and no Anthropic authors are named on the post, so the only named people are the two outside reviewers, who are not collaborators and are therefore not listed here. The technical report PDF exceeded the fetch size limit and was not read for this entry, so every count and criterion above comes from the post and the released dataset. Discussion of the announcement pressed the same point this grade records. One commenter quotes the technical report saying the prompt specified the targets, the design sets and their sizes, the rules for each design, the tools, the scores and ranking formulas and the novelty and diversity rules, and argues that crediting the designs to the model rather than to the people who specified the workflow is misleading; another reports running a similar pipeline over the same class of open tools on a single consumer graphics card. Neither disputes the binding results, and both support search-scaffold over a stronger grade.</p>
+  <p>Entered at claimed under the rule that lab announcements start there. The evidence is binding and nothing else: surface plasmon resonance against recombinant toxins, run at two contract research organisations commissioned by Anthropic, Adaptyv Bio by cell-free expression and Twist Bioscience in mammalian cells as Fc fusions, so the two-laboratory requirement is a paid second vendor rather than an independent check, and LqhIII was assessed at Adaptyv Bio only. The post states that no design was tested for neutralisation in vitro or for efficacy in vivo and that it does not claim to have produced an antivenom. A competition experiment places the Cn2 binders on or near the epitope of antibody LR, which has been reported to neutralise Cn2 in mice; that is suggestive and is not a neutralisation result. Binding was shown against recombinant toxins rather than venom-purified ones. All multi-toxin designs failed, and the post offers its own prompting, the limits of the available tools and the biological feasibility of multi-toxin design as candidate explanations. Autonomy is graded search-scaffold on the strictest defensible reading: the humans' prompt fixed the targets, the tool set and the rules for novelty, scoring and filtering, which is the human-designed loop that grade describes, even though the model chose hotspots, thresholds and which designs to synthesise. A reading that weighted those choices would reach ai-assisted, and the post's own framing, that the model worked from a prompt and four follow-ups under supervision and then analysed the data and drafted the report, is why the weaker grade was taken. No model name or version is given and no Anthropic authors are named on the post, so the only named people are the two outside reviewers, who are not collaborators and are therefore not listed here. The technical report PDF exceeded the fetch size limit and was not read for this entry, so every count and criterion above comes from the post and the released dataset. Discussion of the announcement pressed the same point this grade records. One commenter quotes the technical report saying the prompt specified the targets, the design sets and their sizes, the rules for each design, the tools, the scores and ranking formulas and the novelty and diversity rules, and argues that crediting the designs to the model rather than to the people who specified the workflow is misleading; another reports running a similar pipeline over the same class of open tools on a single consumer graphics card. Neither disputes the binding results, and both support search-scaffold over a stronger grade. On 2026-12-08 the campaign was written up as a bioRxiv preprint, which this entry now cites and which names four authors, correcting the statement above that no Anthropic authors were named: Amir Shanehsazzadeh is the corresponding author at Anthropic. Its abstract matches this entry's figures exactly and adds detail that supports the autonomy grade rather than changing it: the five sodium-channel toxins were selected by the humans, Claude chose the epitope residues on them and generated 318,484 designs, Claude selected 180 for characterisation and the authors added 31 more with its help, and of the 151 designs made against two or more toxins none met the criteria against more than one. The preprint is not peer reviewed, so it does not move verification past claimed.</p>
   </details>
 
   <div class="challenge">
@@ -266,13 +288,12 @@ if(lt){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#f
   <div class="sig" data-signals="2026-10-20-claude-scorpion-toxin-binders" hidden><p class="sig-t">Flag this for triage</p><div class="sig-row"><button type="button" class="sig-b" data-kind="needs-check" aria-pressed="false" title="nobody outside the lab has confirmed this"><span class="sig-l">Needs a check</span><span class="sig-n" data-n aria-hidden="true"></span></button><button type="button" class="sig-b" data-kind="looks-wrong" aria-pressed="false" title="the claim or a grade looks mistaken"><span class="sig-l">Looks wrong</span><span class="sig-n" data-n aria-hidden="true"></span></button><button type="button" class="sig-b" data-kind="dead-link" aria-pressed="false" title="a source no longer resolves"><span class="sig-l">Dead link</span><span class="sig-n" data-n aria-hidden="true"></span></button></div><p class="sig-note">Signals order the <a href="/review">review queue</a> and nothing else. They are never published, and they never move a grade: that takes a citation.</p></div>
   </div>
 
-  <details class="fold">
-  <summary>Entry history (1 event)</summary>
+  <h2 class="lbl">History of this entry</h2>
   <ol class="hist">
+    <li class="hist-row"><time class="hist-date" datetime="2026-12-10">2026-12-10</time><span class="pill r r-correction">Corrected</span><span class="hist-note">Added the bioRxiv preprint of this campaign, posted 2026-12-08, as a research source and named its four authors; its figures match the entry and the grades do not move. <a class="hist-src" href="https://doi.org/10.64898/2026.11.29.770019" target="_blank" rel="noopener">source ↗</a></span></li>
     <li class="hist-row"><time class="hist-date" datetime="2026-10-22">2026-10-22</time><span class="pill r r-added">Added</span><span class="hist-note">Entered the registry graded Claimed and Search scaffold.</span></li>
   </ol>
   <p class="hist-foot">Entries are never deleted. A grade that does not hold up is downgraded on the record, with the reason beside it.</p>
-  </details>
   <h2 class="lbl">Community discussion</h2>
   <div class="refs"><a class="ref" href="https://news.ycombinator.com/item?id=50170021" target="_blank" rel="noopener"><span class="ref-dom">Hacker News</span><span class="ref-t">Claude designed protein binders against scorpion neurotoxins</span><span class="ref-a">↗</span></a></div>
 
@@ -304,7 +325,7 @@ if(lt){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#f
   </div>
 
   <h2 class="lbl">Related findings</h2>
-  <div class="relgrid"><a class="rel-card" href="/finding/2026-10-30-designed-activation-domains"><span class="rel-grade pill v v-author-verified">Author verified</span><span class="rel-title">Designed transcriptional activation domains, over 90 percent functional in yeast</span><span class="rel-meta">University of California, Berkeley · 2026-10-30</span></a><a class="rel-card" href="/finding/2026-10-27-car-intracellular-domain-refactor"><span class="rel-grade pill v v-claimed">Claimed</span><span class="rel-title">A shortened CAR intracellular domain designed with Claude Code</span><span class="rel-meta">Generate Biomedicines / Anthropic · 2026-10-27</span></a><a class="rel-card" href="/finding/2026-10-26-pythia-full-length-antibodies"><span class="rel-grade pill v v-claimed">Claimed</span><span class="rel-title">Designed full-length IgG antibodies against 22 targets, including GPCR agonists</span><span class="rel-meta">Pythia Labs · 2026-10-26</span></a></div>
+  <div class="relgrid"><a class="rel-card" href="/finding/2026-12-09-designed-tau-aggregation-binders"><span class="rel-grade pill v v-claimed">Claimed</span><span class="rel-title">Designed protein binders against the tau aggregation motifs block fibril formation and promote clearance in cells</span><span class="rel-meta">Institute for Protein Design, University of Washington, with collaborators at KAIST, Lund University, Cambridge, the Max Planck Institute of Biochemistry, UT Southwestern, Georgia Tech, the Stowers Institute, the Hubrecht Institute and the VA Puget Sound Health Care System · 2026-12-09</span></a><a class="rel-card" href="/finding/2026-11-24-gpt6-protein-design-minibinders"><span class="rel-grade pill v v-claimed">Claimed</span><span class="rel-title">GPT-6 models design minibinder backbones that bound all five protein targets tested in the lab</span><span class="rel-meta">OpenAI Life Science Team, with wet-lab partner Onava AI · 2026-11-24</span></a><a class="rel-card" href="/finding/2026-10-30-designed-activation-domains"><span class="rel-grade pill v v-author-verified">Author verified</span><span class="rel-title">Designed transcriptional activation domains, over 90 percent functional in yeast</span><span class="rel-meta">University of California, Berkeley · 2026-10-30</span></a></div>
   <nav class="pagenav-steps" aria-label="Nearby findings"><a class="pn-step" href="/finding/2026-10-20-trilinear-hilbert-transform-lean"><span class="pn-dir"><span class="pn-arrow" aria-hidden="true">←</span>Older</span><span class="pn-title">Lean formalization of the L³ bound for the trilinear Hilbert transform</span></a><a class="pn-step" href="/finding/2026-10-21-dllv-chest-radiograph-lv-dysfunction"><span class="pn-dir">Newer<span class="pn-arrow" aria-hidden="true">→</span></span><span class="pn-title">Chest radiograph model for prescreening reduced ejection fraction, tested in three Korean cohorts</span></a></nav>
 
   <div class="findtags"><a class="tag-chip" href="/?tag=protein-design">protein-design</a><a class="tag-chip" href="/?tag=de-novo-binders">de-novo-binders</a><a class="tag-chip" href="/?tag=scorpion-toxins">scorpion-toxins</a><a class="tag-chip" href="/?tag=construction">construction</a></div>
