@@ -17989,6 +17989,12 @@
         "kind": "commentary"
       }
     ],
+    "discussion": [
+      {
+        "label": "Hacker News: The matrix multiplication exponent is nine fourths",
+        "url": "https://news.ycombinator.com/item?id=50637220"
+      }
+    ],
     "registrations": [
       {
         "registry": "mathdb",
@@ -18052,6 +18058,12 @@
         "label": "vibemathed: The polynomial Hirsch conjecture",
         "url": "https://vibemathed.com/problem/polynomial-hirsch-conjecture-for-polytope-graph-diameter",
         "kind": "commentary"
+      }
+    ],
+    "discussion": [
+      {
+        "label": "Hacker News: The polynomial Hirsch conjecture is false",
+        "url": "https://news.ycombinator.com/item?id=50644980"
       }
     ],
     "registrations": [
@@ -18951,6 +18963,14 @@
         "outcome": "Certified on 2026-12-08: Comparator accepted the release's own challenge for OAI.Geometry.SmoothPoincare.smooth_dimension_four_false at openai/math commit 231fff3d with nanoda forced on, Lean 4.34.1's kernel and nanoda both accepting the exported proof, an axiom census of exactly propext, Classical.choice and Quot.sound, and two planted controls refused. A separate reading by hand, written before the run, found the statement to be the conjecture as usually stated and found no loophole, while stating that no human has checked the mathematics."
       }
     ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "the-smooth-four-dimensional-poincare-conjecture",
+        "url": "https://vibemathed.com/problem/the-smooth-four-dimensional-poincare-conjecture",
+        "note": "Recorded there as disproved, a candidate with review pending, verification Lean-checked with the statement unaudited, when checked on 2026-12-14. Its own verification text says the Lean files were read there but not compiled."
+      }
+    ],
     "sources": [
       {
         "label": "OpenAI: Exotic four-spheres detected by Khovanov homology (PDF, 4 December 2026)",
@@ -19003,7 +19023,15 @@
       "argument",
       "openai-math-release"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "revisions": [
+      {
+        "date": "2026-12-14",
+        "kind": "correction",
+        "note": "Recorded the vibemathed record for this result as a registration. It cites the same commit and manuscripts, and its Lean-checked label rests on reading the files rather than compiling them, so the cert-machine replay is still the outside check this entry relies on. No grade moved.",
+        "url": "https://vibemathed.com/problem/the-smooth-four-dimensional-poincare-conjecture"
+      }
+    ]
   },
   {
     "id": "2026-11-26-kochen-specker-lower-bound-25",
@@ -19380,6 +19408,12 @@
         "label": "OpenAI: GPT-6 models demonstrate intrinsic protein design capabilities",
         "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
         "kind": "announcement"
+      }
+    ],
+    "discussion": [
+      {
+        "label": "Hacker News: GPT-6 models demonstrate intrinsic protein-design capabilities",
+        "url": "https://news.ycombinator.com/item?id=50634658"
       }
     ],
     "tags": [
