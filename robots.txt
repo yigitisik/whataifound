@@ -21,36 +21,36 @@ Allow: /?q=
 # path than the Disallow, so it wins on the same tie-break as /?q=.
 Allow: /api/dataset
 
-# AI search / answer engines are explicitly welcome to index and cite this registry.
-# Deliberately unrestricted, including the parameter URLs excluded above: these crawlers
-# fetch on demand rather than on a budget, and a reader who follows a tag link from an
-# answer engine should reach a page it was allowed to read.
+# AI search / answer engines are explicitly welcome to index and cite this registry, and
+# none of them is turned away from a page. The indexing crawlers get the same parameter
+# rules as everyone else, though. They used to be exempt, on the theory that they fetch on
+# demand rather than on a budget, but in December 2026 OAI-SearchBot alone fetched / or
+# one of its parameter variants about a thousand times a day, and every variant is a full
+# copy of the home page. Every finding has its own URL in the sitemap, and that is what
+# an index should hold.
+# The -Extended names are usage tokens rather than crawlers; they sit here so the welcome
+# is stated for them too.
 User-agent: GPTBot
-Allow: /
 User-agent: OAI-SearchBot
-Allow: /
-User-agent: ChatGPT-User
-Allow: /
 User-agent: ClaudeBot
-Allow: /
 User-agent: Claude-SearchBot
-Allow: /
-# The -User agents fetch a page live because a person asked about it in a chat. A name
-# missing here falls back to the * group above, which would turn away a tag link the
-# answer it is reading just cited.
-User-agent: Claude-User
-Allow: /
 User-agent: PerplexityBot
-Allow: /
-User-agent: Perplexity-User
-Allow: /
 User-agent: Google-Extended
-Allow: /
 User-agent: Applebot
-Allow: /
 User-agent: Applebot-Extended
-Allow: /
 User-agent: CCBot
+Allow: /
+Disallow: /*?
+Allow: /?q=
+Allow: /api/dataset
+
+# The -User agents are different: they fetch one page live because a person asked about
+# it in a chat, so they stay unrestricted, parameter URLs included. A reader who follows
+# a tag link an answer just cited should reach it. A name missing here falls back to the
+# * group above, which would turn that link away.
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
 Allow: /
 
 Sitemap: https://whataifound.org/sitemap.xml

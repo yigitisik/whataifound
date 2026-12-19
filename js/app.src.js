@@ -1830,6 +1830,10 @@ function exportCsv(){
 // The counts are repeated in the #list.capped rule in styles.src.css; change both together.
 const LIST_CAP = { cards: 10, table: 20 };
 let listExpanded = false;
+// A permalink to a card that is not pre-rendered (only the first screen is) cannot be
+// revealed until the registry arrives. revealFromHash() in bootStatic() parks itself
+// here and bootData() calls it once render() has appended the rest.
+let revealPending = null;
 
 function capList(){
   const list = document.getElementById('list'), more = document.getElementById('listmore');
@@ -1867,7 +1871,15 @@ function render(){
   list.removeAttribute('data-prerendered');
   const table = STATE.view === 'table';
   list.classList.toggle('as-table', table);
-  if (!adopt){
+  if (adopt){
+    // Only the first screen of cards is pre-rendered (build_index() in build-site.py
+    // stops at LIST_CAP.cards, to keep the most-fetched page on the site small), so
+    // adopting means keeping those and appending the rest behind the cap. The table is
+    // pre-rendered whole and needs nothing.
+    const cards = list.querySelector('.v-cards');
+    const have = cards ? cards.querySelectorAll('article.entry').length : out.length;
+    if (have < out.length) cards.insertAdjacentHTML('beforeend', out.slice(have).map(card).join(''));
+  } else {
     if (!out.length) list.innerHTML = emptyState();
     else if (table) list.innerHTML = tableView(out);
     else { list.innerHTML = out.map(card).join(''); highlight(list, STATE.q); }
@@ -2002,6 +2014,7 @@ function bootData(data){
   syncControls();
   renderChips();
   render();
+  if (revealPending){ const reveal = revealPending; revealPending = null; reveal(); }
 }
 
 // Runs immediately, with no data. index.html already contains all 52 cards, the filter
@@ -2218,7 +2231,7 @@ function bootStatic(){
       render();
       target = document.getElementById(location.hash.slice(1));
     }
-    if (!target) return;
+    if (!target){ if (!ALL.length) revealPending = revealFromHash; return; }
     // A permalink to an entry past the first screen: show the whole list, or the link
     // lands on nothing.
     if (!target.offsetParent && !listExpanded){ listExpanded = true; capList(); }

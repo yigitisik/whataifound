@@ -16,6 +16,26 @@ now in the markup, and each finding also has its own URL for citation.
 That adoption is only correct for the pristine view: a URL carrying a filter or a sort asked
 for something the pre-render is not, and must render before it is seen.
 
+### What the home page pre-renders, and why not everything
+
+The home page pre-renders the first screen of cards (`LIST_CAP.cards` in `app.js`, read by
+`build-site.py` and `verify-parity.py` rather than repeated) and the whole table. Adoption
+keeps those cards and appends the rest once the registry has loaded.
+
+It used to pre-render every card. That made `index.html` 3.2 MB (620 KB compressed), and `/`
+is by far the most fetched URL on the site, mostly by crawlers. In December 2026 it was most
+of the site's Vercel bandwidth, spent on bytes no reader saw before `app.js` could have
+rendered them anyway. Discovery does not depend on those cards: the table links every
+finding, and every finding has its own pre-rendered page with the full text. With no
+JavaScript at all, both layouts show, so the newest cards are followed by the complete table.
+
+The rest of the bandwidth defence lives outside the repository, in the Vercel firewall:
+Bot Protection challenges unverified bots, while verified crawlers, AI ones included, pass.
+A bypass rule keeps the machine-readable endpoints (`/api/dataset`, `/data/*`, the feeds,
+`llms.txt`, `openapi.json`, `robots.txt`, `sitemap.xml`) open to plain HTTP clients, since a
+challenge is a block for anything that is not a browser. A new public machine-readable path
+needs adding to that rule.
+
 ## Why `card()` exists twice
 
 `card()` lives in both `js/app.src.js` and `scripts/build-site.py`. They must stay in step, or the

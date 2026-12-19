@@ -99,6 +99,14 @@ def cap(name):
 TOPIC_ROWS = cap("TOPIC_ROWS")
 STANDING_ROWS = cap("STANDING_ROWS")
 
+# The home page pre-renders only the first screen of cards: LIST_CAP.cards in app.js,
+# which build-site.py's home_cards() reads the same way. The table stays whole.
+_m = re.search(r"^const LIST_CAP = \{ cards: (\d+),",
+               open(os.path.join(ROOT, "js", "app.src.js")).read(), re.M)
+if not _m:
+    sys.exit("verify-parity: could not find LIST_CAP.cards in js/app.src.js")
+HOME_CARDS = int(_m.group(1))
+
 # The typeset formulas card() splices in through prose(). Read from the same committed
 # file build-site.py used, so a card with a formula is compared like any other.
 math_path = os.path.join(ROOT, "data", "math.json")
@@ -107,7 +115,7 @@ math = json.load(open(math_path)) if os.path.exists(math_path) else {}
 script = (head + "\nconst DATA = " + json.dumps(entries) + ";\n"
           + "ALL = DATA;\n"
           + "MATH = " + json.dumps(math) + ";\n"
-          + "process.stdout.write([DATA.map(card).join('\\n'), matrixCard(), tableView(DATA),"
+          + f"process.stdout.write([DATA.slice(0, {HOME_CARDS}).map(card).join('\\n'), matrixCard(), tableView(DATA),"
           + f" yearCard(), topicCard({TOPIC_ROWS}), evidenceCard(),"
           + f" standingCard({STANDING_ROWS})].join(" + json.dumps(SPLIT) + "));\n")
 
@@ -128,7 +136,7 @@ except subprocess.CalledProcessError as exc:
 
 checks = [
     ("cards", rendered("<!--ENTRIES:START-->", "<!--ENTRIES:END-->"), js_cards,
-     f"{len(entries)} pre-rendered cards match app.js card() exactly"),
+     f"{min(HOME_CARDS, len(entries))} pre-rendered cards match app.js card() exactly"),
     ("matrix", rendered("<!--MATRIX:START-->", "<!--MATRIX:END-->"), js_matrix,
      "pre-rendered hero matrix matches app.js matrixCard() exactly"),
     ("table", rendered("<!--TABLE:START-->", "<!--TABLE:END-->"), js_table,
