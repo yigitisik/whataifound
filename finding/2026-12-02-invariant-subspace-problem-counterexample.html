@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111310">
+<meta name="color-scheme" content="dark light">
+
+<title>Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs: graded Formally verified | whataifound.org</title>
+<meta name="description" content="Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs is graded formally verified on whataifound.org, with the AI&#x27;s role graded ai-led. Anthropic released a construction, credited to an internal Claude research model, of a bounded operator">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://whataifound.org/finding/2026-12-02-invariant-subspace-problem-counterexample">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="whataifound.org">
+<meta property="og:title" content="Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs">
+<meta property="og:description" content="Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs is graded formally verified on whataifound.org, with the AI&#x27;s role graded ai-led. Anthropic released a construction, credited to an internal Claude research model, of a bounded operator">
+<meta property="og:url" content="https://whataifound.org/finding/2026-12-02-invariant-subspace-problem-counterexample">
+<meta property="og:image" content="https://whataifound.org/assets/brand/og.png">
+<meta property="og:image:secure_url" content="https://whataifound.org/assets/brand/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="whataifound.org: a curated registry of what AI has actually contributed.">
+<meta property="article:published_time" content="2026-12-02">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs">
+<meta name="twitter:description" content="Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs is graded formally verified on whataifound.org, with the AI&#x27;s role graded ai-led. Anthropic released a construction, credited to an internal Claude research model, of a bounded operator">
+<meta name="twitter:image" content="https://whataifound.org/assets/brand/og.png">
+<meta name="twitter:image:alt" content="whataifound.org: a curated registry of what AI has actually contributed.">
+
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="mask-icon" href="/assets/brand/favicon.svg" color="#0b0d10">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/feed+json" href="/feed.json" title="whataifound.org (JSON Feed)">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="whataifound.org (RSS)">
+<link rel="prev" href="https://whataifound.org/finding/2026-12-01-leukemia-smear-foundation-model-mil">
+<link rel="next" href="https://whataifound.org/finding/2026-12-02-oracle-intraoperative-foundation-model">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://whataifound.org/finding/2026-12-02-invariant-subspace-problem-counterexample#article",
+      "url": "https://whataifound.org/finding/2026-12-02-invariant-subspace-problem-counterexample",
+      "headline": "Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs",
+      "name": "Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs",
+      "abstract": "Anthropic released a construction, credited to an internal Claude research model, of a bounded operator on the Hilbert space ℓ² whose only closed invariant subspaces are {0} and the whole space, answering the invariant subspace problem for separable Hilbert spaces in the negative; the result has been machine-checked in two separately written Lean developments and proved again in expositions by Catalin Badea and Terence Tao.",
+      "description": "Anthropic released a construction, credited to an internal Claude research model, of a bounded operator on the Hilbert space ℓ² whose only closed invariant subspaces are {0} and the whole space, answering the invariant subspace problem for separable Hilbert spaces in the negative; the result has been machine-checked in two separately written Lean developments and proved again in expositions by Catalin Badea and Terence Tao.",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-19",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://whataifound.org/#dataset"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Anthropic"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "whataifound.org",
+        "url": "https://whataifound.org/"
+      },
+      "image": "https://whataifound.org/assets/brand/og.png",
+      "about": "Mathematics",
+      "keywords": [
+        "functional-analysis",
+        "operator-theory",
+        "invariant-subspaces",
+        "lean",
+        "construction",
+        "Formally verified",
+        "AI-led"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creditText": "whataifound.org. Verification: Formally verified; autonomy: AI-led.",
+      "articleBody": "The invariant subspace problem asks whether every bounded linear operator on a separable infinite-dimensional complex Hilbert space has a closed invariant subspace other than {0} and the whole space. Enflo and Read built operators without one on Banach spaces, Read on ℓ¹ in 1985, but the Hilbert space case stayed open. The five-page paper, deposited on Hexagon on 2 December 2026, builds the operator as a norm limit of extensions to ℓ² of nilpotent operators Tₙ with cyclic vectors on finite-dimensional spaces K₀ ⊂ K₁ ⊂ ⋯, where each K_(n + 1) is an orthogonal sum of copies of Kₙ and T_(n + 1) is a small perturbation of Tₙ acting in every copy, and rules out a nontrivial closed invariant subspace by contradiction. Anthropic's Lean development states the result on ℓ²(ℕ, ℂ), as the problem is usually posed and for every separable infinite-dimensional complex Hilbert space, in a Statement.lean that imports only Mathlib, and its continuous integration runs Comparator with the nanoda kernel; a DEVIATIONS.md file lists where the Lean route differs from the paper. Tao reports, citing the paper's own account, that the construction was inspired by an operator in OpenAI's AI-generated manuscript on hyperinvariant subspaces, entered here as 2026-10-06-hyperinvariant-subspace-problem. Badea's 48-page note adds that one further smallness condition on the perturbations makes the operator quasinilpotent.",
+      "contributor": [
+        {
+          "@type": "Organization",
+          "name": "Anthropic"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "url": "https://hexagonmath.org/2612.00240",
+          "name": "Hexagon 2612.00240: A counterexample to the invariant subspace problem on ℓ², by Claude (Anthropic)"
+        },
+        {
+          "@type": "CreativeWork",
+          "url": "https://github.com/anthropics/formal-math/tree/9d13dac5bac6f5906b044da4b0d7fb114271117b/isp-hilbert-spaces",
+          "name": "GitHub: anthropics/formal-math, isp-hilbert-spaces (paper and Lean proof)"
+        },
+        {
+          "@type": "CreativeWork",
+          "url": "https://github.com/miraleung/formal-conjectures-proofs/tree/c1c94d8ad5cf4b2b9718d0fc8488249825257322/invariant-subspace-problem",
+          "name": "GitHub: miraleung/formal-conjectures-proofs, invariant-subspace-problem (separate Lean disproof)"
+        },
+        {
+          "@type": "CreativeWork",
+          "url": "https://hexagonmath.org/2612.00458",
+          "name": "Hexagon 2612.00458: Catalin Badea, The coupled-block construction explained"
+        },
+        {
+          "@type": "CreativeWork",
+          "url": "https://arxiv.org/abs/2612.21477",
+          "name": "arXiv:2612.21477: Terence Tao, A motivated explanation of the negative solution to the invariant subspace problem"
+        },
+        {
+          "@type": "CreativeWork",
+          "url": "https://hexagonmath.org/2612.02338v1",
+          "name": "Hexagon 2612.02338: Paul Pajo, Auditing AI-generated Lean 4 formalizations"
+        }
+      ]
+    },
+    {
+      "@type": "ClaimReview",
+      "@id": "https://whataifound.org/finding/2026-12-02-invariant-subspace-problem-counterexample#claimreview",
+      "url": "https://whataifound.org/finding/2026-12-02-invariant-subspace-problem-counterexample",
+      "claimReviewed": "Anthropic released a construction, credited to an internal Claude research model, of a bounded operator on the Hilbert space ℓ² whose only closed invariant subspaces are {0} and the whole space, answering the invariant subspace problem for separable Hilbert spaces in the negative; the result has been machine-checked in two separately written Lean developments and proved again in expositions by Catalin Badea and Terence Tao.",
+      "datePublished": "2026-12-19",
+      "author": {
+        "@type": "Organization",
+        "name": "whataifound.org",
+        "url": "https://whataifound.org/"
+      },
+      "itemReviewed": {
+        "@type": "Claim",
+        "name": "Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs",
+        "author": {
+          "@type": "Organization",
+          "name": "Anthropic (Internal Claude research model, not named)"
+        },
+        "datePublished": "2026-12-02",
+        "appearance": []
+      },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5,
+        "bestRating": 5,
+        "worstRating": 1,
+        "alternateName": "Formally verified: machine-checked proof"
+      },
+      "reviewBody": "Searched this registry for invariant subspace on 2026-12-19: the related entries are 2026-10-06-hyperinvariant-subspace-problem, which concerns the weaker hyperinvariant question, and the OpenAI collection entry; neither claims the invariant subspace problem itself. MathDB 315900 records the problem as claimed solved, citing this claim, and lists earlier affirmative claims by Enflo (arXiv:2305.15442, 2023) and Neville (arXiv:2307.08176, 2023) as unverified; a valid counterexample would mean both are wrong. Hacker News threads appeared on the day of release and found no earlier construction."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Registry",
+          "item": "https://whataifound.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mathematics",
+          "item": "https://whataifound.org/topic/mathematics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs",
+          "item": "https://whataifound.org/finding/2026-12-02-invariant-subspace-problem-counterexample"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>try{var tm=localStorage.getItem('theme'),el=document.documentElement;if(tm==='light'||tm==='dark')el.setAttribute('data-theme',tm);else if(tm!=='system')el.setAttribute('data-theme','dark');
+/* Match the chrome tint to the theme that rendered; the static tag is the dark default. */
+var lt=tm==='light'||(tm==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches);
+if(lt){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#faf9f6';}}catch(e){}</script>
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="finding-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="spectrum" aria-hidden="true"></div>
+<div class="wrap">
+
+<header><div class="eyebrow">
+<a class="brand" href="/" aria-label="whataifound.org home"><svg class="mark" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+<defs><linearGradient id="mk-i" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa9e6"/><stop offset="0.5" stop-color="#7c6cf0"/><stop offset="1" stop-color="#d98a4a"/></linearGradient></defs>
+<path class="m1a" d="M2.6 12 L12 2.6 L21.4 12" fill="none" stroke="url(#mk-i)" stroke-opacity="0.75" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="m1b" d="M2.6 12 L12 21.4 L21.4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="m2" d="M6.9 8.75 L17.1 8.75 L18.35 10.05 L5.65 10.05 Z" fill="url(#mk-i)" fill-opacity="0.75"/>
+<path class="m3" d="M9.9 11.4 h4.2 v1.1 h-1.35 v4.4 h1.35 v1.1 h-4.2 v-1.1 h1.35 v-4.4 h-1.35 z" fill="url(#mk-i)"/>
+</svg>
+<span class="wm">what<span class="ai">ai</span>found.org</span></a>
+<nav class="pagenav" aria-label="Site">
+<a href="/">Registry</a>
+<a href="/review">Review queue</a>
+<a href="/visuals">Visuals</a>
+<a href="/methodology">Methodology</a>
+<a href="/contributors">Contributors</a>
+<span class="pn-ink" aria-hidden="true"></span>
+</nav>
+<span class="eyebrow-right">
+<span class="doors" role="group" aria-label="Ways to contribute">
+<a class="door" href="https://github.com/yigitisik/whataifound" target="_blank" rel="noopener" aria-label="Source and pull requests on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+<span class="acct" data-acct><a class="door door-in" href="/signin" data-signin aria-label="Sign in" title="Sign in"><span>Sign in</span></a></span>
+</span>
+<span class="theme-seg" role="group" aria-label="Colour theme">
+<button type="button" class="th" data-mode="light" aria-label="Light theme" aria-pressed="false" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.4 19.6l1.6-1.6M18 6l1.6-1.6"/></svg></button>
+<button type="button" class="th" data-mode="system" aria-label="System theme" aria-pressed="false" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg></button>
+<button type="button" class="th" data-mode="dark" aria-label="Dark theme" aria-pressed="false" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.3A8 8 0 1 1 10.7 3.5 6.3 6.3 0 0 0 20.5 13.3z"/></svg></button>
+</span>
+</span></div></header>
+<nav class="crumb" aria-label="Breadcrumb">
+  <a href="/">whataifound.org</a> <span aria-hidden="true">/</span>
+  <a href="/topic/mathematics">Mathematics</a>
+  <span aria-hidden="true">/</span> <span>Finding</span>
+</nav>
+
+<main id="main">
+<article class="finding">
+  <div class="finding-pills">
+    <span class="pill v v-formal">Formally verified</span>
+    <span class="pill a a-ai-led">AI-led</span>
+  </div>
+  <h1>Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs</h1>
+  <p class="claim">Anthropic released a construction, credited to an internal Claude research model, of a bounded operator on the Hilbert space <math><semantics><msup><mi>ℓ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\ell^2</annotation></semantics></math> whose only closed invariant subspaces are <math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{0\}</annotation></semantics></math> and the whole space, answering the invariant subspace problem for separable Hilbert spaces in the negative; the result has been machine-checked in two separately written Lean developments and proved again in expositions by Catalin Badea and Terence Tao.</p>
+
+  <section class="glance">
+    <div class="glance-facts">
+      <dl class="finding-facts n4">
+      <div><dt>Lab</dt><dd><a href="/lab/anthropic">Anthropic</a></dd></div>
+      <div><dt>Model</dt><dd>Internal Claude research model, not named</dd></div>
+      <div><dt>Field</dt><dd>Mathematics</dd></div>
+      <div><dt>Date</dt><dd>2026-12-02</dd></div>
+      </dl>
+    </div>
+    <div class="glance-src">
+      <h2 class="lbl">Sources</h2>
+      <h3 class="lbl kind k-research">Original work</h3>
+      <div class="refs"><a class="ref" href="https://hexagonmath.org/2612.00240" target="_blank" rel="noopener"><span class="ref-dom">hexagonmath.org</span><span class="ref-t">Hexagon 2612.00240: A counterexample to the invariant subspace problem on ℓ², by Claude (Anthropic)</span><span class="ref-a">↗</span></a><a class="ref" href="https://github.com/anthropics/formal-math/tree/9d13dac5bac6f5906b044da4b0d7fb114271117b/isp-hilbert-spaces" target="_blank" rel="noopener"><span class="ref-dom">GitHub</span><span class="ref-t">anthropics/formal-math, isp-hilbert-spaces (paper and Lean proof)</span><span class="ref-a">↗</span></a><a class="ref" href="https://github.com/miraleung/formal-conjectures-proofs/tree/c1c94d8ad5cf4b2b9718d0fc8488249825257322/invariant-subspace-problem" target="_blank" rel="noopener"><span class="ref-dom">GitHub</span><span class="ref-t">miraleung/formal-conjectures-proofs, invariant-subspace-problem (separate Lean disproof)</span><span class="ref-a">↗</span></a></div>
+      <h3 class="lbl kind k-commentary">Independent commentary</h3>
+      <div class="refs"><a class="ref" href="https://hexagonmath.org/2612.00458" target="_blank" rel="noopener"><span class="ref-dom">hexagonmath.org</span><span class="ref-t">Hexagon 2612.00458: Catalin Badea, The coupled-block construction explained</span><span class="ref-a">↗</span></a><a class="ref" href="https://arxiv.org/abs/2612.21477" target="_blank" rel="noopener"><span class="ref-dom">arXiv</span><span class="ref-t">arXiv:2612.21477: Terence Tao, A motivated explanation of the negative solution to the invariant subspace problem</span><span class="ref-a">↗</span></a><a class="ref" href="https://hexagonmath.org/2612.02338v1" target="_blank" rel="noopener"><span class="ref-dom">hexagonmath.org</span><span class="ref-t">Hexagon 2612.02338: Paul Pajo, Auditing AI-generated Lean 4 formalizations</span><span class="ref-a">↗</span></a></div>
+    </div>
+  </section>
+
+  <h2 class="lbl">What was found</h2>
+  <p>The invariant subspace problem asks whether every bounded linear operator on a separable infinite-dimensional complex Hilbert space has a closed invariant subspace other than <math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{0\}</annotation></semantics></math> and the whole space. Enflo and Read built operators without one on Banach spaces, Read on <math><semantics><msup><mi>ℓ</mi><mn>1</mn></msup><annotation encoding="application/x-tex">\ell^1</annotation></semantics></math> in 1985, but the Hilbert space case stayed open. The five-page paper, deposited on Hexagon on 2 December 2026, builds the operator as a norm limit of extensions to <math><semantics><msup><mi>ℓ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\ell^2</annotation></semantics></math> of nilpotent operators <math><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_n</annotation></semantics></math> with cyclic vectors on finite-dimensional spaces <math><semantics><mrow><msub><mi>K</mi><mn>0</mn></msub><mo>⊂</mo><msub><mi>K</mi><mn>1</mn></msub><mo>⊂</mo><mo>⋯</mo></mrow><annotation encoding="application/x-tex">K_0 \subset K_1 \subset \cdots</annotation></semantics></math>, where each <math><semantics><msub><mi>K</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">K_{n+1}</annotation></semantics></math> is an orthogonal sum of copies of <math><semantics><msub><mi>K</mi><mi>n</mi></msub><annotation encoding="application/x-tex">K_n</annotation></semantics></math> and <math><semantics><msub><mi>T</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">T_{n+1}</annotation></semantics></math> is a small perturbation of <math><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_n</annotation></semantics></math> acting in every copy, and rules out a nontrivial closed invariant subspace by contradiction. Anthropic's Lean development states the result on <math><semantics><mrow><msup><mi>ℓ</mi><mn>2</mn></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ℕ</mi><mo separator="true">,</mo><mi>ℂ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell^2(\mathbb{N}, \mathbb{C})</annotation></semantics></math>, as the problem is usually posed and for every separable infinite-dimensional complex Hilbert space, in a Statement.lean that imports only Mathlib, and its continuous integration runs Comparator with the nanoda kernel; a DEVIATIONS.md file lists where the Lean route differs from the paper. Tao reports, citing the paper's own account, that the construction was inspired by an operator in OpenAI's AI-generated manuscript on hyperinvariant subspaces, entered here as 2026-10-06-hyperinvariant-subspace-problem. Badea's 48-page note adds that one further smallness condition on the perturbations makes the operator quasinilpotent.</p>
+  <h2 class="lbl">Video explainers</h2>
+  <div class="vid" data-yt="uMrZxpr8gWE">
+    <button class="vid-play" type="button" aria-label="Play video: Reading the negative answer to the invariant subspace problem">&#9654;</button>
+    <span class="vid-meta"><span class="vid-t">Reading the negative answer to the invariant subspace problem</span><span class="vid-ch">Terence Tao</span></span>
+    <a class="vid-ext" href="https://www.youtube.com/watch?v=uMrZxpr8gWE" target="_blank" rel="noopener">YouTube ↗</a>
+  </div>
+  <p class="vid-note">Nothing loads from YouTube until you press play.</p>
+  <h2 class="lbl">Novelty check</h2>
+  <p>Searched this registry for invariant subspace on 2026-12-19: the related entries are 2026-10-06-hyperinvariant-subspace-problem, which concerns the weaker hyperinvariant question, and the OpenAI collection entry; neither claims the invariant subspace problem itself. MathDB 315900 records the problem as claimed solved, citing this claim, and lists earlier affirmative claims by Enflo (arXiv:2305.15442, 2023) and Neville (arXiv:2307.08176, 2023) as unverified; a valid counterexample would mean both are wrong. Hacker News threads appeared on the day of release and found no earlier construction.</p>
+  <details class="fold">
+  <summary>Caveats and known objections</summary>
+  <p>Graded formal for the Lean statement, which is the standard problem. The decisive check is Mira Leung's separately written single-file Lean development, registered on Palomar on 2026-12-12 at trust level high, which proves the negation of Formal Conjectures' InvariantSubspaceProblem.Invariant_subspace_problem verbatim, rechecked by the con-ron and nanoda kernels with only propext, Quot.sound and Classical.choice permitted; it formalizes the paper rather than discovering anything, and its author records that the paper's authors were not contacted. Two human expositions now exist outside Anthropic: Badea's self-contained proof and Tao's motivated explanation, whose final argument follows the paper closely; neither is a refereed paper, and Tao says he cannot verify how the AI-generated proof was found. Paul Pajo's audit, itself primarily AI-generated, reports a wording gap between Anthropic's paper and its Lean that a derived <math><semantics><msup><mi>L</mi><mi class="tml-sml-pad">p</mi></msup><annotation encoding="application/x-tex">L^p</annotation></semantics></math> extension by Mathur and Gupta shares, and states that it claims nothing about the truth of either theorem; MathDB's model-written summary leans on that audit to call the claim unconfirmed. Autonomy is ai-led on the strictest defensible reading: the repository says the result was discovered and the Lean written by an internal Claude research model, and that Anthropic researchers read and confirmed the argument and worked with Claude on its presentation, and Hexagon labels the text primarily AI-generated with a depositor's statement of having worked through it by hand; who chose the problem and how much direction the model received is not stated, so autonomous is not supported. No human is named, and neither the model nor its compute is disclosed.</p>
+  </details>
+  <h2 class="lbl">Independent checks</h2>
+  <div class="checks"><p>Mira Leung, Palomar registration: <em>Registered PALOMAR-2026-12-12-000014 at trust level high: a separately written Lean 4 development at miraleung/formal-conjectures-proofs commit c1c94d8a proves the negation of Formal Conjectures' InvariantSubspaceProblem.Invariant_subspace_problem, witnessed by a contraction on <math><semantics><msup><mi>ℓ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\ell^2</annotation></semantics></math>, with the con-ron and nanoda kernels rechecking it and only the three standard axioms permitted.</em> · <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000014&amp;version=1" target="_blank" rel="noopener">link ↗</a></p><p>Catalin Badea: <em>Posted on 4 December 2026 a 48-page, primarily human-written, self-contained proof of the construction, with a refinement making the operator quasinilpotent.</em> · <a href="https://hexagonmath.org/2612.00458" target="_blank" rel="noopener">link ↗</a></p><p>Terence Tao: <em>Posted on 14 December 2026 a 35-page motivated explanation whose final argument follows the paper closely, with small technical simplifications such as using the Cayley-Hamilton theorem for the nilpotency step.</em> · <a href="https://arxiv.org/abs/2612.21477" target="_blank" rel="noopener">link ↗</a></p></div>
+  <h2 class="lbl">Machine-checked elsewhere</h2>
+  <div class="regs"><div class="reg"><p class="reg-h"><a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000014&amp;version=1" target="_blank" rel="noopener">Palomar<span class="reg-id">PALOMAR-2026-12-12-000014</span><span class="reg-a" aria-hidden="true">↗</span></a></p><p class="reg-m"><span class="reg-repo">miraleung/formal-conjectures-proofs</span> at <code>c1c94d8ad5cf</code> · checked 2026-12-12</p><p class="reg-t"><span class="reg-t-k">Proved</span><code>InvariantSubspaceProblem.Invariant_subspace_problem</code></p><p class="reg-w">A Lean proof that typechecks against the recorded statement at a pinned commit under a declared axiom set, checked mechanically rather than by human review. It does not certify that a result is new or of research interest: the only filter on that is a language-model screen, and Palomar states that it adds no human editorial step.</p><p class="reg-n">Proves the negation of the Formal Conjectures statement verbatim. The submitter maintains the repository and is not an author of the paper; the development is separate from Anthropic's own Lean.</p></div></div>
+  <h2 class="lbl">The open problem</h2>
+  <div class="regs"><div class="reg"><p class="reg-h"><a href="https://mathdb.com/p/cc18e56b7cd1/invariant-subspace-problem" target="_blank" rel="noopener">MathDB<span class="reg-id">Invariant subspace problem</span><span class="reg-a" aria-hidden="true">↗</span></a></p><p class="reg-m">315900</p><p class="reg-w">Nothing mechanically. It records what a problem says, what is known about it, and the standing of any claimed solution.</p><p class="reg-n">Recorded as claimed solved when checked on 2026-12-19; its model-written summary calls the claim unconfirmed.</p></div></div>
+
+  <div class="challenge">
+    <p class="challenge-t">Disagree with these grades?</p>
+    <p class="challenge-d">Bring a citation: a grade moves on evidence, not on argument.</p>
+    <div class="challenge-acts">
+      <a class="btn primary challenge-b" href="/contribute?kind=challenge&amp;entry=2026-12-02-invariant-subspace-problem-counterexample" rel="nofollow">Challenge this grade</a>
+      <a class="btn challenge-b" href="/contribute?kind=check&amp;entry=2026-12-02-invariant-subspace-problem-counterexample" rel="nofollow">Submit a check</a>
+      
+    </div>
+    <p class="challenge-gh"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="challenge-gh-t">Or on GitHub:</span>
+      <a href="https://github.com/yigitisik/whataifound/issues/new?template=independent-check.yml&amp;title=Independent%20check%3A%202026-12-02-invariant-subspace-problem-counterexample&amp;entry=2026-12-02-invariant-subspace-problem-counterexample" target="_blank" rel="noopener">submit a check<span aria-hidden="true"> ↗</span></a>
+      <a href="https://github.com/yigitisik/whataifound/issues/new?template=grade-challenge.yml&amp;title=Grade%20challenge%3A%202026-12-02-invariant-subspace-problem-counterexample&amp;entry=2026-12-02-invariant-subspace-problem-counterexample&amp;current=verification%3A%20formal%2C%20autonomy%3A%20ai-led" target="_blank" rel="noopener">challenge the grade<span aria-hidden="true"> ↗</span></a>
+      <a href="https://github.com/yigitisik/whataifound/issues/new?template=correction.yml&amp;title=Correction%3A%202026-12-02-invariant-subspace-problem-counterexample&amp;entry=2026-12-02-invariant-subspace-problem-counterexample" target="_blank" rel="noopener">send a correction<span aria-hidden="true"> ↗</span></a>
+      <a href="https://github.com/yigitisik/whataifound/blob/main/data/entries.json" target="_blank" rel="noopener">or send a pull request<span aria-hidden="true"> ↗</span></a>
+    </p>
+  <div class="sig" data-signals="2026-12-02-invariant-subspace-problem-counterexample" hidden><p class="sig-t">Flag this for triage</p><div class="sig-row"><button type="button" class="sig-b" data-kind="needs-check" aria-pressed="false" title="nobody outside the lab has confirmed this"><span class="sig-l">Needs a check</span><span class="sig-n" data-n aria-hidden="true"></span></button><button type="button" class="sig-b" data-kind="looks-wrong" aria-pressed="false" title="the claim or a grade looks mistaken"><span class="sig-l">Looks wrong</span><span class="sig-n" data-n aria-hidden="true"></span></button><button type="button" class="sig-b" data-kind="dead-link" aria-pressed="false" title="a source no longer resolves"><span class="sig-l">Dead link</span><span class="sig-n" data-n aria-hidden="true"></span></button></div><p class="sig-note">Signals order the <a href="/review">review queue</a> and nothing else. They are never published, and they never move a grade: that takes a citation.</p></div>
+  </div>
+
+  <details class="fold">
+  <summary>Entry history (1 event)</summary>
+  <ol class="hist">
+    <li class="hist-row"><time class="hist-date" datetime="2026-12-19">2026-12-19</time><span class="pill r r-added">Added</span><span class="hist-note">Entered the registry graded Formally verified and AI-led.</span></li>
+  </ol>
+  <p class="hist-foot">Entries are never deleted. A grade that does not hold up is downgraded on the record, with the reason beside it.</p>
+  </details>
+  <h2 class="lbl">Community discussion</h2>
+  <div class="refs"><a class="ref" href="https://news.ycombinator.com/item?id=50733470" target="_blank" rel="noopener"><span class="ref-dom">Hacker News</span><span class="ref-t">A Counterexample to the Invariant Subspace Problem on ℓ²</span><span class="ref-a">↗</span></a></div>
+
+  <p class="gradenote">Graded <strong>formally verified</strong> for verification and
+  <strong>ai-led</strong> for autonomy.
+  <a href="/methodology">What these mean</a>.</p>
+
+
+  <h2 class="lbl">Cite this entry</h2>
+  <div class="cites">
+    <div class="cite-block">
+      <div class="cite-head"><span class="cite-label">Plain text</span><button type="button" class="cite-copy" data-copy>Copy</button></div>
+      <pre class="cite-pre"><code>whataifound.org. (2026). Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs. whataifound.org: A Registry of AI Scientific and Mathematical Discoveries. https://whataifound.org/finding/2026-12-02-invariant-subspace-problem-counterexample</code></pre>
+    </div>
+    <details class="fold cite-fold">
+    <summary>BibTeX</summary>
+    <div class="cite-block">
+      <div class="cite-head"><button type="button" class="cite-copy" data-copy>Copy</button></div>
+      <pre class="cite-pre"><code>@misc{whataifound-anthropic-2026-counterexample,
+  title        = {Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs},
+  author       = {{whataifound.org}},
+  year         = {2026},
+  howpublished = {whataifound.org: A Registry of AI Scientific and Mathematical Discoveries},
+  note         = {Result by Anthropic. Verification: Formally verified. Autonomy: AI-led.},
+  url          = {https://whataifound.org/finding/2026-12-02-invariant-subspace-problem-counterexample}
+}</code></pre>
+    </div>
+    </details>
+  </div>
+
+  <h2 class="lbl">Related findings</h2>
+  <div class="relgrid"><a class="rel-card" href="/finding/2026-10-06-hyperinvariant-subspace-problem"><span class="rel-grade pill v v-claimed">Claimed</span><span class="rel-title">Negative answer to the hyperinvariant subspace problem on Hilbert space</span><span class="rel-meta">OpenAI · 2026-10-06</span></a><a class="rel-card" href="/finding/2026-11-25-graceful-leaf-extensions-threshold"><span class="rel-grade pill v v-claimed">Claimed</span><span class="rel-title">Polynomial threshold for graceful leaf extensions of trees, from an anonymous AI-assisted working preprint</span><span class="rel-meta">Independent (Aky-lab) · 2026-11-25</span></a><a class="rel-card" href="/finding/2026-11-24-polynomial-hirsch-conjecture-disproof"><span class="rel-grade pill v v-claimed">Claimed</span><span class="rel-title">Polynomial Hirsch conjecture claimed false by an unreleased OpenAI model</span><span class="rel-meta">OpenAI · 2026-11-24</span></a></div>
+  <nav class="pagenav-steps" aria-label="Nearby findings"><a class="pn-step" href="/finding/2026-12-01-leukemia-smear-foundation-model-mil"><span class="pn-dir"><span class="pn-arrow" aria-hidden="true">←</span>Older</span><span class="pn-title">Foundation-model cell features beat a whole-field network for leukemia subtyping from blood smears, in a preprint</span></a><a class="pn-step" href="/finding/2026-12-02-oracle-intraoperative-foundation-model"><span class="pn-dir">Newer<span class="pn-arrow" aria-hidden="true">→</span></span><span class="pn-title">Intraoperative physiologic foundation model forecast blood pressure more accurately than 25 anaesthesiologists (ORacle)</span></a></nav>
+
+  <div class="findtags"><a class="tag-chip" href="/?tag=functional-analysis">functional-analysis</a><a class="tag-chip" href="/?tag=operator-theory">operator-theory</a><a class="tag-chip" href="/?tag=invariant-subspaces">invariant-subspaces</a><a class="tag-chip" href="/?tag=lean">lean</a><a class="tag-chip" href="/?tag=construction">construction</a></div>
+
+  <p class="finding-back"><a href="/topic/mathematics">← All mathematics findings in the registry</a></p>
+</article>
+</main>
+
+<footer id="about">
+<div class="about-grid">
+<section class="about-col f-site">
+<h2 class="lbl">Registry</h2>
+<p class="about-links">
+<a href="/methodology">Methodology</a>
+<a href="/review">Review queue</a>
+<a href="/contributors">Contributors</a>
+<a href="/contact" title="Corrections, submissions, security and who maintains this">Contact</a>
+<a href="/privacy">Privacy</a>
+</p>
+</section>
+<section class="about-col f-data">
+<h2 class="lbl">Data</h2>
+<p class="about-links">
+<a href="/data/entries.json" download>Download JSON</a>
+<a href="/api/dataset">API</a>
+<a href="/developers">Developers</a>
+<a href="/feed.xml">RSS</a>
+<a href="/feed.json">JSON Feed</a>
+</p>
+</section>
+<section class="about-col f-help">
+<h2 class="lbl">Contribute</h2>
+<p class="about-links">
+<a href="/contribute">Submit a check</a>
+<a href="https://github.com/yigitisik/whataifound/blob/main/GOVERNANCE.md" target="_blank" rel="noopener">Roles</a>
+<a class="gh-link" href="https://github.com/yigitisik/whataifound" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Repository</a>
+</p>
+</section>
+<section class="about-col f-reg">
+<h2 class="lbl">Other registries</h2>
+<p class="about-links">
+<a href="https://palomar-registry.org/" target="_blank" rel="noopener">Palomar</a>
+<a href="https://www.proofatlas.ai/" target="_blank" rel="noopener">ProofAtlas</a>
+<a href="https://mathdb.com/" target="_blank" rel="noopener">MathDB</a>
+<a href="https://vibemathed.com/" target="_blank" rel="noopener">vibemathed</a>
+<a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a>
+<a href="https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices" target="_blank" rel="noopener">FDA AI-enabled devices</a>
+<a href="/registries">What each one checks</a>
+</p>
+</section>
+</div>
+<div class="about-fine">
+<p>An independent, volunteer editorial project. Grades are good-faith judgments from public information, provided "as is" without warranty, and may change as evidence emerges; nothing here is scientific, legal or investment advice. Not affiliated with or endorsed by any laboratory or company named; names and logos are their owners' trademarks, used for identification only. Data under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC&nbsp;BY&nbsp;4.0</a> (<a href="https://whataifound.org/LICENSE">license</a>).</p>
+<p class="cite">Cite as: whataifound.org (2026). <em>whataifound.org: A Registry of AI Scientific and Mathematical Discoveries.</em> Retrieved <span id="cite-date">2026</span> from https://whataifound.org/</p>
+<p class="colophon">© 2026 <a href="https://isik.co" target="_blank" rel="noopener">Isik &amp; Co.</a> · Technology, manufacturing, consulting and trade · <a href="https://confusionmatrixpro.com" target="_blank" rel="noopener">confusionmatrixpro.com<span aria-hidden="true"> ↗</span></a></p>
+</div>
+</footer>
+</div>
+<script src="/js/chrome.js" defer></script>
+<script src="/js/entry.js" defer></script>
+<script src="/js/signals.js" defer></script>
+<!-- Vercel Web Analytics + Speed Insights (see index.html for notes). -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>
