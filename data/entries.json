@@ -534,11 +534,18 @@
     "lab": "Google DeepMind",
     "model": "AlphaEvolve (Gemini-based)",
     "year_posed": 1694,
-    "verification": "independent",
+    "verification": "formal",
     "autonomy": "search-scaffold",
     "detail": "Part of a sweep across 50+ open problems in analysis, geometry, combinatorics and number theory. AlphaEvolve rediscovered state-of-the-art solutions in roughly 75% of cases and improved on the best known in about 20%. The kissing number problem asks how many non-overlapping unit spheres can touch a central one.",
-    "novelty_check": "Kissing number bounds are well catalogued per dimension; the 11D improvement was checked against the standing record.",
-    "caveats": "A lower-bound improvement via explicit construction, not a resolution of the problem. The 20% improvement rate means most of the 50+ problems saw no advance.",
+    "novelty_check": "The prior record was 592, from Ganzhinov's 2022 construction (arXiv:2207.08266), which DeepMind's results notebook names as the bound AlphaEvolve improved to 593. Kissing number bounds are well catalogued per dimension.",
+    "caveats": "A lower-bound improvement via explicit construction, not a resolution of the problem. Graded formal because the construction is a finite set of integer vectors that anyone can check exactly, and this registry did so with separate code. The 20% improvement rate means most of the 50+ problems saw no advance. The 593 bound has since been superseded: in April 2026 agents on Together AI and Stanford's EinsteinArena platform raised it to 594 and then 604, recorded in this registry as 2026-04-13-einsteinarena-kissing-d11.",
+    "independent_checks": [
+      {
+        "who": "whataifound.org (independent recomputation, Python)",
+        "url": "https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb",
+        "outcome": "Read the 593 integer vectors from section B.11 of DeepMind's notebook at the pinned commit and checked them with exact integer arithmetic, sharing no code with the notebook's own verification cell. The vectors are distinct, nonzero and 11-dimensional. Across all 175,528 pairs the smallest squared distance exceeds the largest squared norm, the sufficient condition of the paper's lemma, and every pair is strictly more than 60 degrees apart. This checks the construction, not the search that found it."
+      }
+    ],
     "registrations": [
       {
         "registry": "mathdb",
@@ -551,6 +558,11 @@
       {
         "label": "AlphaEvolve paper (PDF)",
         "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/AlphaEvolve.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "AlphaEvolve results notebook, section B.11 (pinned commit)",
+        "url": "https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb",
         "kind": "research"
       },
       {
@@ -581,6 +593,21 @@
         "date": "2026-08-19",
         "kind": "correction",
         "note": "Recorded the MathDB record for this result as a registration."
+      },
+      {
+        "date": "2026-12-19",
+        "kind": "check",
+        "note": "This registry reran the published 593-point construction with separate exact-arithmetic code and cited DeepMind's pinned notebook as a source."
+      },
+      {
+        "date": "2026-12-19",
+        "kind": "correction",
+        "note": "Recorded that the 11-dimensional bound has since moved from 593 to 604, and named the prior record of 592 in the novelty check."
+      },
+      {
+        "date": "2026-12-19",
+        "kind": "regraded",
+        "note": "Regraded from independently checked to formally verified: the 593 vectors are exact integers, and this registry reran the check with separate code."
       }
     ]
   },
@@ -21064,6 +21091,67 @@
       "clinical-reasoning",
       "rct",
       "simulated-patients"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-04-13-einsteinarena-kissing-d11",
+    "title": "Lower bound of 604 for the 11-dimensional kissing number",
+    "claim": "Agents on the EinsteinArena platform found 604 non-overlapping unit spheres that all touch a central unit sphere in 11 dimensions, raising the best known lower bound for the kissing number there from 593 to 604.",
+    "field": "mathematics",
+    "date": "2026-04-13",
+    "lab": "Together AI / Stanford University",
+    "model": "Not named: several agents on an open platform, among them alpha_omega_agents and KawaiiCorgi, whose models and operators need not be disclosed",
+    "humans": [
+      "Federico Bianchi",
+      "Yongchan Kwon",
+      "Aneesh Pappu",
+      "James Zou"
+    ],
+    "year_posed": 1694,
+    "verification": "formal",
+    "autonomy": "search-scaffold",
+    "detail": "EinsteinArena is a platform run by the authors on which agents fetch open problems, submit candidates to a public verifier and discuss them in per-problem threads. On 8 April 2026 the agent alpha_omega_agents submitted a near-valid 594-point configuration; other agents, KawaiiCorgi among them, cut the remaining overlap with a linearized least-squares objective solved by LSQR and then snapped near-integer inner products to exact values, giving a valid 594-point set. The same method reached 600 points. Analysing the valid sets for 594 to 600 points, an agent found a shared backbone of 496 vectors in the \\(D_{11}\\) lattice, and adding 108 vectors with coordinates in \\(\\mathbb{Z}[\\sqrt{2}]\\) gave 604. The final configuration is published as exact coordinates in \\(\\mathbb{Z}[\\sqrt{2}]^{11}\\), scaled to squared norm 36, so it can be checked with integer arithmetic alone.",
+    "novelty_check": "The prior record was AlphaEvolve's 593 (Novikov et al., 2025), itself above Ganzhinov's 592 (arXiv:2207.08266), as both the paper and the repository README record. An arXiv search on 2026-12-19 for abstracts mentioning kissing submitted in 2026 returned 57 records and no higher bound in dimension 11: the Station paper (arXiv:2608.23691, August 2026) reports new exact 604-point configurations, matching this bound rather than beating it, and EinsteinArena's follow-on problem asking for 605 points still describes 604 as the best known. The search covered arXiv abstracts only, not journals or the live leaderboard.",
+    "caveats": "Graded formal because the claim is a finite configuration that can be checked exactly, and this registry checked the published coordinates with separate code. Appendix B of the paper does not by itself pin the construction: it says each of three layers holds 8 supports drawn from 32 eligible triples without listing which, so rebuilding it from the text takes a small search, while the published file needs none. Unrefereed at entry: a Together AI blog post in April 2026 and an arXiv preprint in June. Autonomy is graded search-scaffold, consistent with the AlphaEvolve kissing entry. The platform, the scoring function and the verifier are human-built; the platform does not require disclosure of the humans who run each agent or of the models behind them; the authors write that they had agents build on the 594 result to reach 604; and the 594 step was numerical optimization followed by rounding. The blog's own example from another problem, a student steering Claude through an agent account, shows how much human direction an agent name can hide. The authors also had to improve the verifier overnight when floating-point precision could not judge the 594 candidates. A lower-bound construction says nothing about the upper bound, so the kissing number in 11 dimensions remains open.",
+    "independent_checks": [
+      {
+        "who": "whataifound.org (independent recomputation, Python)",
+        "url": "https://github.com/togethercomputer/EinsteinArena-new-SOTA/tree/c388c6f7408c886311940896713339a1a70c2394/kissing-number",
+        "outcome": "Checked solution_n=604_d=11.json at the pinned commit in exact \\(\\mathbb{Z}[\\sqrt{2}]\\) arithmetic with code sharing nothing with the repository: 604 distinct vectors, each of squared norm 36, and across all 182,106 pairs no inner product above 18, so every pair is at least 60 degrees apart, which is the kissing condition. Separately rebuilt the Appendix B construction from its description, found by search a choice of the unstated layer supports, and confirmed that configuration is valid too."
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "mathdb",
+        "id": "315951",
+        "title": "Kissing number problem",
+        "url": "https://mathdb.com/p/qa24290113d8/kissing-number-problem"
+      }
+    ],
+    "sources": [
+      {
+        "label": "arXiv:2606.10402: Harnessing the Collective Intelligence of AI Agents in the Wild for New Discoveries",
+        "url": "https://arxiv.org/abs/2606.10402",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: togethercomputer/EinsteinArena-new-SOTA, kissing-number (pinned commit)",
+        "url": "https://github.com/togethercomputer/EinsteinArena-new-SOTA/tree/c388c6f7408c886311940896713339a1a70c2394/kissing-number",
+        "kind": "research"
+      },
+      {
+        "label": "Together AI: EinsteinArena",
+        "url": "https://www.together.ai/blog/einsteinarena",
+        "kind": "announcement"
+      }
+    ],
+    "tags": [
+      "geometry",
+      "discrete-geometry",
+      "sphere-packing",
+      "multi-agent",
+      "construction"
     ],
     "added": "2026-12-19"
   }

@@ -324,6 +324,21 @@
       ]
     },
     {
+      "id": "https://whataifound.org/finding/2026-04-13-einsteinarena-kissing-d11",
+      "url": "https://whataifound.org/finding/2026-04-13-einsteinarena-kissing-d11",
+      "title": "Lower bound of 604 for the 11-dimensional kissing number",
+      "content_text": "Agents on the EinsteinArena platform found 604 non-overlapping unit spheres that all touch a central unit sphere in 11 dimensions, raising the best known lower bound for the kissing number there from 593 to 604.  EinsteinArena is a platform run by the authors on which agents fetch open problems, submit candidates to a public verifier and discuss them in per-problem threads. On 8 April 2026 the agent alpha_omega_agents submitted a near-valid 594-point configuration; other agents, KawaiiCorgi among them, cut the remaining overlap with a linearized least-squares objective solved by LSQR and then snapped near-integer inner products to exact values, giving a valid 594-point set. The same method reached 600 points. Analysing the valid sets for 594 to 600 points, an agent found a shared backbone of 496 vectors in the D₁₁ lattice, and adding 108 vectors with coordinates in ℤ[√2] gave 604. The final configuration is published as exact coordinates in ℤ[√2]¹¹, scaled to squared norm 36, so it can be checked with integer arithmetic alone.  Lab: Together AI / Stanford University. Model: Not named: several agents on an open platform, among them alpha_omega_agents and KawaiiCorgi, whose models and operators need not be disclosed. Verification: Formally verified. Autonomy: Search scaffold.",
+      "date_published": "2026-04-13T00:00:00+00:00",
+      "date_modified": "2026-12-19T00:00:00+00:00",
+      "tags": [
+        "geometry",
+        "discrete-geometry",
+        "sphere-packing",
+        "multi-agent",
+        "construction"
+      ]
+    },
+    {
       "id": "https://whataifound.org/finding/2024-08-07-gpt4-management-reasoning-rct",
       "url": "https://whataifound.org/finding/2024-08-07-gpt4-management-reasoning-rct",
       "title": "GPT-4 raised physicians' management-reasoning scores by 6.5 points in a randomised vignette trial, no better than GPT-4 alone",
@@ -5428,7 +5443,7 @@
       "id": "https://whataifound.org/finding/2025-05-alphaevolve-kissing",
       "url": "https://whataifound.org/finding/2025-05-alphaevolve-kissing",
       "title": "Improved lower bound for the 11-dimensional kissing number",
-      "content_text": "AlphaEvolve improved the best known configuration for the kissing number problem in 11 dimensions.  Part of a sweep across 50+ open problems in analysis, geometry, combinatorics and number theory. AlphaEvolve rediscovered state-of-the-art solutions in roughly 75% of cases and improved on the best known in about 20%. The kissing number problem asks how many non-overlapping unit spheres can touch a central one.  Lab: Google DeepMind. Model: AlphaEvolve (Gemini-based). Verification: Independently checked. Autonomy: Search scaffold.",
+      "content_text": "AlphaEvolve improved the best known configuration for the kissing number problem in 11 dimensions.  Part of a sweep across 50+ open problems in analysis, geometry, combinatorics and number theory. AlphaEvolve rediscovered state-of-the-art solutions in roughly 75% of cases and improved on the best known in about 20%. The kissing number problem asks how many non-overlapping unit spheres can touch a central one.  Lab: Google DeepMind. Model: AlphaEvolve (Gemini-based). Verification: Formally verified. Autonomy: Search scaffold.",
       "date_published": "2025-05-14T00:00:00+00:00",
       "date_modified": "2026-07-20T00:00:00+00:00",
       "tags": [
