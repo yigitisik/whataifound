@@ -9,6 +9,36 @@
   "favicon": "https://whataifound.org/assets/brand/favicon.svg",
   "items": [
     {
+      "id": "https://whataifound.org/finding/2026-12-14-ordinary-chowla-all-orders",
+      "url": "https://whataifound.org/finding/2026-12-14-ordinary-chowla-all-orders",
+      "title": "Chowla's conjecture for the Liouville function at every fixed order, machine-checked in Lean Pool on a formalized GRH",
+      "content_text": "For every fixed finite set of distinct shifts, the average over n ≤ N of the product of the Liouville signs λ(n + h) tends to zero, which is Chowla's 1965 conjecture with ordinary rather than logarithmic averages, proved by OpenAI agents directed by Vlado Vojdanovski and checked in Lean on top of a formalized proof of GRH for Dirichlet L-functions.  The Liouville sign λ(n) is +1 when n has an even number of prime factors counted with multiplicity and −1 otherwise. The theorem gives lim_(N → ∞) N⁻¹∑_(n = 1)^N∏_(i = 1)ᵏλ(n + hᵢ) = 0 for every k ≥ 1 and distinct shifts h₁, …, hₖ, with every starting integer weighted equally and the limit taken through all cutoffs. Earlier results reached this only for logarithmic averages, at almost all scales, or for two shifts, the last in OpenAI's ordinary two-point theorem of 24 September 2026. The 98-page manuscript shows unconditionally that the full family of correlation estimates is equivalent to local Gowers uniformity of every fixed order, then proves local uniformity at every length tending to infinity using prime-sum estimates from GRH for Dirichlet L-functions. Corollaries give every sign pattern at k shifts relative density 2⁻ᵏ in each fixed residue class, and extend the result to products over affine forms mixing Liouville and Möbius factors. The original Lean development took Dirichlet GRH as a hypothesis; the port merged into Lean Pool on 18 December 2026 (PR 1412) supplies Lean Pool's own theorem GRH.LFunction_ne_zero_of_half_lt_re at both places it is used, making the Lean result unconditional.  Lab: Independent. Model: OpenAI Astra 6.0 and Astra 6.3 agents for the mathematics, per Hexagon's provenance statement; OpenAI Codex agents for the manuscript and the Lean formalization. Verification: Formally verified. Autonomy: AI-led.",
+      "date_published": "2026-12-14T00:00:00+00:00",
+      "date_modified": "2026-12-19T00:00:00+00:00",
+      "tags": [
+        "analytic-number-theory",
+        "chowla-conjecture",
+        "liouville-function",
+        "lean",
+        "argument"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-14-signed-prime-twists-of-elliptic-curves",
+      "url": "https://whataifound.org/finding/2026-12-14-signed-prime-twists-of-elliptic-curves",
+      "title": "Proposed proof of Silverman's signed prime-twist conjecture for elliptic curves over Q, with a conditional Lean formalization",
+      "content_text": "Justin Sublette and ChatGPT Astra 6.3 propose a proof that for every elliptic curve over the rationals with root number ε, the quadratic twists by εp have rank zero for a positive proportion of primes p and those by −εp have rank one for a positive proportion, the signed form of a conjecture attributed to Silverman; the general Lean proof assumes modularity and a Gross–Zagier formula.  Kriz and Li state the signed formulation as Conjecture 1.1 of their 2019 paper and prove new cases of it for certain curves with a rational point of order two. The manuscript's Theorem 1.1 claims more: for every curve and every prescription of local unit square classes at finitely many primes including 2 and the bad primes, a positive-density Chebotarev class of primes in that prescription whose twists have analytic and algebraic rank equal to the least value the root number allows, and finite Tate–Shafarevich group. Corollary 1.2 applies it once for each sign to get both halves of the conjecture. The argument starts from a squarefree twist of minimal rank given by Bump, Friedberg and Hoffstein, pairs twists of opposite root numbers, encodes the reduction of a genus-character Heegner point in ternary theta series, and uses a minimum over admissible indices with a two-dimensional trace identity to pass from a composite index to a single prime (Proposition 6.1). In Lean, the theorems silverman_simultaneous and prescribed_equation take two hypotheses, PrimeModularity and GrossZagier; a separate algebraic route proves the rank and finiteness conclusions unconditionally for worked examples at conductors 11 and 32.  Lab: Vector Mosaic. Model: ChatGPT Astra 6.3, within the Apeiros framework built by Justin Sublette. Verification: Claimed. Autonomy: AI-led.",
+      "date_published": "2026-12-14T00:00:00+00:00",
+      "date_modified": "2026-12-19T00:00:00+00:00",
+      "tags": [
+        "number-theory",
+        "elliptic-curves",
+        "quadratic-twists",
+        "lean",
+        "argument"
+      ]
+    },
+    {
       "id": "https://whataifound.org/finding/2026-12-10-alphafold-kinome-ark1-substrates",
       "url": "https://whataifound.org/finding/2026-12-10-alphafold-kinome-ark1-substrates",
       "title": "AlphaFold Kinome predicted unannotated targets of the yeast kinase Ark1, confirmed by phosphoproteomics in live cells",

@@ -368,7 +368,9 @@ export const ENTRY_IDS = new Set([
   "2026-12-08-dwarf-planet-candidate-claude",
   "2026-12-09-designed-tau-aggregation-binders",
   "2026-12-09-radar-rare-disease-trial",
-  "2026-12-10-alphafold-kinome-ark1-substrates"
+  "2026-12-10-alphafold-kinome-ark1-substrates",
+  "2026-12-14-ordinary-chowla-all-orders",
+  "2026-12-14-signed-prime-twists-of-elliptic-curves"
 ]);
 export const ENTRY_GRADES = {
   "2017-12-14-kepler-90i": ["peer-reviewed", "search-scaffold"],
@@ -724,7 +726,9 @@ export const ENTRY_GRADES = {
   "2026-12-08-dwarf-planet-candidate-claude": ["claimed", "ai-led"],
   "2026-12-09-designed-tau-aggregation-binders": ["claimed", "search-scaffold"],
   "2026-12-09-radar-rare-disease-trial": ["peer-reviewed", "ai-assisted"],
-  "2026-12-10-alphafold-kinome-ark1-substrates": ["claimed", "ai-led"]
+  "2026-12-10-alphafold-kinome-ark1-substrates": ["claimed", "ai-led"],
+  "2026-12-14-ordinary-chowla-all-orders": ["formal", "ai-led"],
+  "2026-12-14-signed-prime-twists-of-elliptic-curves": ["claimed", "ai-led"]
 };
 export const ENTRY_TITLES = {
   "2017-12-14-kepler-90i": "An eighth planet around Kepler-90 found by a neural network",
@@ -1080,7 +1084,9 @@ export const ENTRY_TITLES = {
   "2026-12-08-dwarf-planet-candidate-claude": "Claude-directed search of public telescope archives found a new trans-Neptunian dwarf planet candidate",
   "2026-12-09-designed-tau-aggregation-binders": "Designed protein binders against the tau aggregation motifs block fibril formation and promote clearance in cells",
   "2026-12-09-radar-rare-disease-trial": "RaDaR, an open 32-billion-parameter reasoning model, raised physicians' rare-disease diagnostic accuracy by 21 points in a randomised trial",
-  "2026-12-10-alphafold-kinome-ark1-substrates": "AlphaFold Kinome predicted unannotated targets of the yeast kinase Ark1, confirmed by phosphoproteomics in live cells"
+  "2026-12-10-alphafold-kinome-ark1-substrates": "AlphaFold Kinome predicted unannotated targets of the yeast kinase Ark1, confirmed by phosphoproteomics in live cells",
+  "2026-12-14-ordinary-chowla-all-orders": "Chowla's conjecture for the Liouville function at every fixed order, machine-checked in Lean Pool on a formalized GRH",
+  "2026-12-14-signed-prime-twists-of-elliptic-curves": "Proposed proof of Silverman's signed prime-twist conjecture for elliptic curves over Q, with a conditional Lean formalization"
 };
 export const VERIFICATION = ["formal", "independent", "peer-reviewed", "author-verified", "claimed", "disputed", "known", "refuted"];
 export const AUTONOMY = ["autonomous", "ai-led", "collaborative", "ai-assisted", "search-scaffold", "retrieval"];

@@ -19783,5 +19783,105 @@
       "open-weights"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-14-ordinary-chowla-all-orders",
+    "title": "Chowla's conjecture for the Liouville function at every fixed order, machine-checked in Lean Pool on a formalized GRH",
+    "claim": "For every fixed finite set of distinct shifts, the average over \\(n \\le N\\) of the product of the Liouville signs \\(\\lambda(n+h)\\) tends to zero, which is Chowla's 1965 conjecture with ordinary rather than logarithmic averages, proved by OpenAI agents directed by Vlado Vojdanovski and checked in Lean on top of a formalized proof of GRH for Dirichlet L-functions.",
+    "field": "mathematics",
+    "date": "2026-12-14",
+    "lab": "Independent",
+    "model": "OpenAI Astra 6.0 and Astra 6.3 agents for the mathematics, per Hexagon's provenance statement; OpenAI Codex agents for the manuscript and the Lean formalization",
+    "humans": [
+      "Vlado Vojdanovski"
+    ],
+    "year_posed": 1965,
+    "verification": "formal",
+    "autonomy": "ai-led",
+    "detail": "The Liouville sign \\(\\lambda(n)\\) is \\(+1\\) when \\(n\\) has an even number of prime factors counted with multiplicity and \\(-1\\) otherwise. The theorem gives \\(\\lim_{N\\to\\infty} N^{-1}\\sum_{n=1}^{N}\\prod_{i=1}^{k}\\lambda(n+h_i)=0\\) for every \\(k \\ge 1\\) and distinct shifts \\(h_1,\\ldots,h_k\\), with every starting integer weighted equally and the limit taken through all cutoffs. Earlier results reached this only for logarithmic averages, at almost all scales, or for two shifts, the last in OpenAI's ordinary two-point theorem of 24 September 2026. The 98-page manuscript shows unconditionally that the full family of correlation estimates is equivalent to local Gowers uniformity of every fixed order, then proves local uniformity at every length tending to infinity using prime-sum estimates from GRH for Dirichlet L-functions. Corollaries give every sign pattern at \\(k\\) shifts relative density \\(2^{-k}\\) in each fixed residue class, and extend the result to products over affine forms mixing Liouville and Möbius factors. The original Lean development took Dirichlet GRH as a hypothesis; the port merged into Lean Pool on 18 December 2026 (PR 1412) supplies Lean Pool's own theorem GRH.LFunction_ne_zero_of_half_lt_re at both places it is used, making the Lean result unconditional.",
+    "novelty_check": "arXiv API, 2026-12-19: ti:Chowla returned 79 records; the most recent were Hughes, two-point Chowla and multiplicative functions at shifted primes (arXiv:2612.15815), improved bounds for the binary Chowla conjecture (arXiv:2611.28392) and a dynamical Chowla conjecture for polynomials (arXiv:2610.34912), none claiming ordinary correlations at every order, and abs:Chowla AND abs:ordinary AND abs:correlations returned no records. This registry held no entry on Chowla's conjecture or the Liouville function. The submitter compared the statement with Google DeepMind's Formal Conjectures entry for the conjecture and with OpenAI's ordinary two-point theorem, which handles pairs only, and Lean Pool's review found no duplicate of the headline results in Lean Pool, Mathlib or Tau Ceti. None of this establishes priority.",
+    "caveats": "Graded formal on the Lean Pool merge, whose statements were read for this entry: OrdinaryChowla.shifts at commit 9504d6a states the limit with Mathlib's liouville, unit weights and every natural cutoff for any nonempty finite set of natural shifts, and Chowla.shift_chowla passes Lean Pool's GRH theorem to both prime estimates that the original development took as hypotheses. The registry did not rerun the build; it relies on Lean Pool's required CI and axiom audit, which reported no findings, and on the submitter's report that only propext, Classical.choice and Quot.sound appear. The result is therefore exactly as sound as Lean Pool's port of the Alpöge and Sernau GRH formalization, graded in this registry's 2026-11-20-riemann-hypothesis-lean, which no human has read in full. Lean Pool's review comments were posted by automated jobs, including a model rubric (gpt-6.2-sol) that approved faithfulness and novelty but rated code quality 2 of 5; its partial-port audit notes that some progression modules were omitted while the five headline statements were kept. The manuscript is on Hexagon, not the arXiv, labelled primarily AI-generated text with human understanding of some parts, and no mathematician other than the author is on record as having read it. The model is reported inconsistently: Hexagon's provenance names Astra 6.0 and Astra 6.3 agents, while the original repository's README says OpenAI Codex agents developed the argument; the entry follows the submission, which assigns the mathematics to Astra and the manuscript and Lean to Codex. Autonomy is ai-led because both disclosures attribute the argument to the agents, with the author directing the investigation and choosing the sources and scope. No quantitative rate for all orders, no uniformity over growing sets of shifts and nothing for the higher-degree polynomials in Chowla's original problem is claimed. Submitted by the author through this registry's issue 53.",
+    "sources": [
+      {
+        "label": "Hexagon: Vojdanovski, Ordinary Chowla correlations of all orders (hexagon:2612.02033v2), with AI provenance statement",
+        "url": "https://hexagonmath.org/2612.02033v2",
+        "kind": "research"
+      },
+      {
+        "label": "Lean Pool: OrdinaryChowla/Main.lean at the merge commit, the headline statements",
+        "url": "https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Main.lean#L40-L66",
+        "kind": "research"
+      },
+      {
+        "label": "Lean Pool: OrdinaryChowla/Correlations.lean, where the formalized Dirichlet GRH is supplied",
+        "url": "https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Correlations.lean#L18-L31",
+        "kind": "research"
+      },
+      {
+        "label": "Lean Pool PR 1412: the merged port, its CI and automated review",
+        "url": "https://github.com/LeanPool/lean-pool/pull/1412",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Vlado-V/ordinary-chowla README, the original GRH-conditional development and its authorship statement",
+        "url": "https://github.com/Vlado-V/ordinary-chowla/blob/843dda52c32d74b2e6d7ad7901c478af935a7d9c/README.md#sources-authorship-and-review",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "analytic-number-theory",
+      "chowla-conjecture",
+      "liouville-function",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-14-signed-prime-twists-of-elliptic-curves",
+    "title": "Proposed proof of Silverman's signed prime-twist conjecture for elliptic curves over Q, with a conditional Lean formalization",
+    "claim": "Justin Sublette and ChatGPT Astra 6.3 propose a proof that for every elliptic curve over the rationals with root number \\(\\varepsilon\\), the quadratic twists by \\(\\varepsilon p\\) have rank zero for a positive proportion of primes \\(p\\) and those by \\(-\\varepsilon p\\) have rank one for a positive proportion, the signed form of a conjecture attributed to Silverman; the general Lean proof assumes modularity and a Gross–Zagier formula.",
+    "field": "mathematics",
+    "date": "2026-12-14",
+    "lab": "Vector Mosaic",
+    "model": "ChatGPT Astra 6.3, within the Apeiros framework built by Justin Sublette",
+    "humans": [
+      "Justin Sublette"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Kriz and Li state the signed formulation as Conjecture 1.1 of their 2019 paper and prove new cases of it for certain curves with a rational point of order two. The manuscript's Theorem 1.1 claims more: for every curve and every prescription of local unit square classes at finitely many primes including 2 and the bad primes, a positive-density Chebotarev class of primes in that prescription whose twists have analytic and algebraic rank equal to the least value the root number allows, and finite Tate–Shafarevich group. Corollary 1.2 applies it once for each sign to get both halves of the conjecture. The argument starts from a squarefree twist of minimal rank given by Bump, Friedberg and Hoffstein, pairs twists of opposite root numbers, encodes the reduction of a genus-character Heegner point in ternary theta series, and uses a minimum over admissible indices with a two-dimensional trace identity to pass from a composite index to a single prime (Proposition 6.1). In Lean, the theorems silverman_simultaneous and prescribed_equation take two hypotheses, PrimeModularity and GrossZagier; a separate algebraic route proves the rank and finiteness conclusions unconditionally for worked examples at conductors 11 and 32.",
+    "novelty_check": "arXiv API, 2026-12-19: abs:\"prime twists\" AND abs:elliptic returned 5 records, among them Kriz and Li (arXiv:1710.00294), non-vanishing for prime twists of some modular L-functions (arXiv:2310.19496) and a positive proportion of rank-zero twists (arXiv:1311.5105), none claiming the general signed statement; abs:Silverman AND abs:\"quadratic twists\" AND abs:prime returned one record, arXiv:1501.04179, on a single family. This registry held no entry on prime twists or Silverman's conjecture. The manuscript names Ono and Skinner, Bellaïche, Burungale and Tian, and two OpenAI preprints of 7 October 2026 on Goldfeld's conjecture and the 2-converse as close precedents for its methods, and claims no priority for them; the submitters searched the arXiv for the same terms on 14 December 2026 and found no earlier general proof.",
+    "caveats": "A proposed proof awaiting independent review, posted on the authors' own site and as a GitHub release rather than on the arXiv, with no outside mathematician on record as having read it. The Lean project does not establish the general theorem: silverman_simultaneous and prescribed_equation at the release commit take PrimeModularity and GrossZagier as explicit hypotheses, and Section 11 argues that they follow from Breuil, Conrad, Diamond and Taylor and from Cai, Shu and Tian with a compatible modular parametrization, a match that has not been checked by anyone outside the project. The unconditional arithmetic examples at conductors 11 and 32 do not establish the result for other curves. The release itself points reviewers to Proposition 6.1, where the trace argument must reach a single prime while keeping the prescribed square classes, including when the starting index has repeated prime factors. The result gives positive proportions only, with the two prime sets allowed to differ, not a density-one statement within a sign or a uniform lower bound, and says nothing about BSD in general. Autonomy is ai-led on the paper's own statement that Sublette directed the research and provided the computational environment while Astra 6.3 developed the arguments, ran internal adversarial checks and prepared the manuscript and formalization. Submitted by the authors through this registry's issue 52.",
+    "sources": [
+      {
+        "label": "Sublette with ChatGPT Astra 6.3, Prime quadratic twists of minimal rank in prescribed local square classes, version 3 (PDF)",
+        "url": "https://vmosaic.com/research/files/prime-twists-v3/prime-twists.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub release prime-quadratic-twists-v3: paper, companion and Lean project",
+        "url": "https://github.com/Vector-Mosaic/mathematical-proofs/releases/tag/prime-quadratic-twists-v3",
+        "kind": "research"
+      },
+      {
+        "label": "Lean: Proof/Verified.lean at the release commit, the general theorems and their hypotheses",
+        "url": "https://github.com/Vector-Mosaic/mathematical-proofs/blob/9972157a2a021050adacbc800baaa83048adafe6/prime-quadratic-twists/lean/Proof/Verified.lean#L570-L612",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Kriz and Li, Prime twists of elliptic curves, stating the conjecture as Conjecture 1.1",
+        "url": "https://arxiv.org/abs/1710.00294",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "number-theory",
+      "elliptic-curves",
+      "quadratic-twists",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-19"
   }
 ]
