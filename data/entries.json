@@ -534,11 +534,18 @@
     "lab": "Google DeepMind",
     "model": "AlphaEvolve (Gemini-based)",
     "year_posed": 1694,
-    "verification": "independent",
+    "verification": "formal",
     "autonomy": "search-scaffold",
     "detail": "Part of a sweep across 50+ open problems in analysis, geometry, combinatorics and number theory. AlphaEvolve rediscovered state-of-the-art solutions in roughly 75% of cases and improved on the best known in about 20%. The kissing number problem asks how many non-overlapping unit spheres can touch a central one.",
-    "novelty_check": "Kissing number bounds are well catalogued per dimension; the 11D improvement was checked against the standing record.",
-    "caveats": "A lower-bound improvement via explicit construction, not a resolution of the problem. The 20% improvement rate means most of the 50+ problems saw no advance.",
+    "novelty_check": "The prior record was 592, from Ganzhinov's 2022 construction (arXiv:2207.08266), which DeepMind's results notebook names as the bound AlphaEvolve improved to 593. Kissing number bounds are well catalogued per dimension.",
+    "caveats": "A lower-bound improvement via explicit construction, not a resolution of the problem. Graded formal because the construction is a finite set of integer vectors that anyone can check exactly, and this registry did so with separate code. The 20% improvement rate means most of the 50+ problems saw no advance. The 593 bound has since been superseded: in April 2026 agents on Together AI and Stanford's EinsteinArena platform raised it to 594 and then 604, recorded in this registry as 2026-04-13-einsteinarena-kissing-d11.",
+    "independent_checks": [
+      {
+        "who": "whataifound.org (independent recomputation, Python)",
+        "url": "https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb",
+        "outcome": "Read the 593 integer vectors from section B.11 of DeepMind's notebook at the pinned commit and checked them with exact integer arithmetic, sharing no code with the notebook's own verification cell. The vectors are distinct, nonzero and 11-dimensional. Across all 175,528 pairs the smallest squared distance exceeds the largest squared norm, the sufficient condition of the paper's lemma, and every pair is strictly more than 60 degrees apart. This checks the construction, not the search that found it."
+      }
+    ],
     "registrations": [
       {
         "registry": "mathdb",
@@ -551,6 +558,11 @@
       {
         "label": "AlphaEvolve paper (PDF)",
         "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/AlphaEvolve.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "AlphaEvolve results notebook, section B.11 (pinned commit)",
+        "url": "https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb",
         "kind": "research"
       },
       {
@@ -581,6 +593,21 @@
         "date": "2026-08-19",
         "kind": "correction",
         "note": "Recorded the MathDB record for this result as a registration."
+      },
+      {
+        "date": "2026-12-19",
+        "kind": "check",
+        "note": "This registry reran the published 593-point construction with separate exact-arithmetic code and cited DeepMind's pinned notebook as a source."
+      },
+      {
+        "date": "2026-12-19",
+        "kind": "correction",
+        "note": "Recorded that the 11-dimensional bound has since moved from 593 to 604, and named the prior record of 592 in the novelty check."
+      },
+      {
+        "date": "2026-12-19",
+        "kind": "regraded",
+        "note": "Regraded from independently checked to formally verified: the 593 vectors are exact integers, and this registry reran the check with separate code."
       }
     ]
   },
@@ -8646,7 +8673,7 @@
     "model": "Unreleased internal OpenAI model, not named in the release",
     "verification": "claimed",
     "autonomy": "ai-led",
-    "detail": "The repository's README says the model was posed about 4,000 open problems during an evaluation, that each result used on average three hours of ChatGPT Pro thinking compute, and that the output was aggregated into families and filtered for significance; a family groups a principal result with companions, consequences or alternative proofs. The families claimed include the full Birch-Swinnerton-Dyer formula in Selmer corank at most one, the quasi-Riemann hypothesis, a negative answer to Hilbert's tenth problem over the rationals, the Unique Games Conjecture, \\(\\mathsf{L}=\\mathsf{RL}=\\mathsf{BPL}\\), matrix multiplication with exponent at most \\(9/4\\), Kakeya in three and four dimensions, nonamenability of Thompson's group F, isomorphism of the free group factors and Kadison's similarity conjecture, alongside dozens of counterexamples to named conjectures. Lean 4 formalizations are linked from 235 families; the formalization catalogue lists 162 papers whose main result is formalized and Comparator challenge files for checking the statements against permitted axioms. Ten families also come with abridged summaries of the model's reasoning. The README names two exceptions to the fixed procedure, the work on a zero-free region for the Riemann zeta function and the Hodge conjecture for CM abelian varieties, and says the write-up of the \\(\\Re s > 11/12\\) zero-free region was edited by humans for readability. On 2026-10-07 OpenAI withdrew three manuscripts after a sign error in 'Algebraicity of Weil classes on split abelian eightfolds' invalidated a cancellation argument used by two dependent papers, 'Algebraicity of Kuga-Satake Correspondences for K3 Surfaces' and 'The rational Hodge conjecture for products of K3 surfaces'; revised 14 others with proof repairs and corrected statements; and added formalizations, bringing the share of top-line results formalized, by its own count, to 300 of 719. At commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb the manuscript map links Lean from 242 families. External reports now include MathVet's model-assisted, pre-referee statement readings and Comparator records, and Carlos Toledo's cert-machine kernel checks and family-level statement readings. For example, for family 049, MathVet reports Comparator acceptance of AbhyankarSathaye on 2026-10-08 at OpenAI commit adc7f1241b42e322a6451854ab7e4b4c146bf78a; cert-machine reports Lean and nanoda acceptance on 2026-10-10 at fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb. These are reports about that individual challenge, not kernel verdicts on the whole paper or collection. The release has grown since: history.md records two manuscripts added on 26 October (local smoothing for the wave equation, and the refutation of the Exponential Time Hypothesis), one on 23 November (VP and VNP are different) and nine on 24 November in two new families, 379 on Euclidean tensor geometry and 380 on strongly polynomial linear programming. Entries split from these are 2026-10-26-local-smoothing-all-dimensions, 2026-10-26-eth-refuted-openai, 2026-11-24-strongly-polynomial-linear-programming, 2026-11-24-polynomial-hirsch-conjecture-disproof, 2026-11-24-erdos-rado-sunflower-conjecture and 2026-11-24-matmul-exponent-lower-bound.",
+    "detail": "The repository's README says the model was posed about 4,000 open problems during an evaluation, that each result used on average three hours of ChatGPT Pro thinking compute, and that the output was aggregated into families and filtered for significance; a family groups a principal result with companions, consequences or alternative proofs. The families claimed include the full Birch-Swinnerton-Dyer formula in Selmer corank at most one, the quasi-Riemann hypothesis, a negative answer to Hilbert's tenth problem over the rationals, the Unique Games Conjecture, \\(\\mathsf{L}=\\mathsf{RL}=\\mathsf{BPL}\\), matrix multiplication with exponent at most \\(9/4\\), Kakeya in three and four dimensions, nonamenability of Thompson's group F, isomorphism of the free group factors and Kadison's similarity conjecture, alongside dozens of counterexamples to named conjectures. Lean 4 formalizations are linked from 235 families; the formalization catalogue lists 162 papers whose main result is formalized and Comparator challenge files for checking the statements against permitted axioms. Ten families also come with abridged summaries of the model's reasoning. The README names two exceptions to the fixed procedure, the work on a zero-free region for the Riemann zeta function and the Hodge conjecture for CM abelian varieties, and says the write-up of the \\(\\Re s > 11/12\\) zero-free region was edited by humans for readability. On 2026-10-07 OpenAI withdrew three manuscripts after a sign error in 'Algebraicity of Weil classes on split abelian eightfolds' invalidated a cancellation argument used by two dependent papers, 'Algebraicity of Kuga-Satake Correspondences for K3 Surfaces' and 'The rational Hodge conjecture for products of K3 surfaces'; revised 14 others with proof repairs and corrected statements; and added formalizations, bringing the share of top-line results formalized, by its own count, to 300 of 719. At commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb the manuscript map links Lean from 242 families. External reports now include MathVet's model-assisted, pre-referee statement readings and Comparator records, and Carlos Toledo's cert-machine kernel checks and family-level statement readings. For example, for family 049, MathVet reports Comparator acceptance of AbhyankarSathaye on 2026-10-08 at OpenAI commit adc7f1241b42e322a6451854ab7e4b4c146bf78a; cert-machine reports Lean and nanoda acceptance on 2026-10-10 at fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb. These are reports about that individual challenge, not kernel verdicts on the whole paper or collection. The release has grown since: history.md records two manuscripts added on 26 October (local smoothing for the wave equation, and the refutation of the Exponential Time Hypothesis), one on 23 November (VP and VNP are different) and nine on 24 November in two new families, 379 on Euclidean tensor geometry and 380 on strongly polynomial linear programming. Entries split from these are 2026-10-26-local-smoothing-all-dimensions, 2026-10-26-eth-refuted-openai, 2026-11-24-strongly-polynomial-linear-programming, 2026-11-24-polynomial-hirsch-conjecture-disproof, 2026-11-24-erdos-rado-sunflower-conjecture and 2026-11-24-matmul-exponent-lower-bound. Later additions: six manuscripts on 4 December in family 381 on exotic four-spheres, twelve on 12 December in families 382 on periods and transcendence, 383 on Diophantine problems and 384 on the extended Riemann hypothesis, and four on 14 December in family 385 on Beal's conjecture; entries split from these are 2026-12-04-smooth-poincare-four-dimensional, 2026-12-12-schanuel-conjecture-openai, 2026-12-12-abc-vojta-openai, 2026-12-12-erh-every-number-field-openai and 2026-12-14-beal-conjecture-openai, and Andrew Sutherland's independent checks of the Lean for families 382 to 385 are recorded there.",
     "novelty_check": "Read the README, the manuscript map CONTENTS.md and the Lean catalogue lean/formalization.yaml at commit adc7f1241b42e322a6451854ab7e4b4c146bf78a on 2026-10-07. Novelty was not checked family by family, which at this scale is beyond one entry; the families split out as their own entries carry their own checks, starting with the quasi-Riemann hypothesis and Kakeya, then Artin's primitive root conjecture, modularity over imaginary quadratic fields, the Borel conjecture in dimension four, the hyperinvariant subspace problem, the \\(O(3)\\) model, Barnette's conjecture, eventual categoricity and the \\(9/4\\) matrix multiplication bound. A Hacker News commenter cross-referenced the list against ProofAtlas's ranking of 500 open problems and counted about 90 claimed full resolutions, among them Hilbert's tenth problem over the rationals, Unique Games, Landau-Siegel zeros, Baum-Connes and Hadwiger's conjecture; that count was not reproduced here. OpenAI said on 2026-09-21, when the Advisory Group on Mathematics and AI was announced, that an internal model had resolved more than 100 open problems; the registry carries no entry for that statement, which came without manuscripts.",
     "caveats": "Graded claimed throughout. The external sources cited here report checker outcomes and attributed statement readings, not a completed human referee review of the collection. MathVet's readings remain pre-referee, and cert-machine separates its statement readings from its kernel certificates. The cited OpenAI catalogue recorded its own review status as unchecked. The README says plainly that some of the unformalized results could have issues. Where Lean exists it covers the main result of a paper rather than every claim in it, and the Comparator statements were written by OpenAI alongside the proofs, so whether each one says what the literature means by the named conjecture is a separate question for each family. A text search of the Lean library found no sorry and no axiom declarations, which is not a build and not a statement audit. The account of provenance is not checkable: the model is unreleased, a spokesperson told Scientific American that almost every result came from a single prompt to a single agent and then that some may have taken multiple attempts, and Andrew Sutherland told the magazine that one-shot claims should be treated as unverified until the model is released and the results replicated. The Advisory Group on Mathematics and AI, hosted at the Institute for Advanced Study, recommended on 2026-09-29 that labs publish the model name, prompts, a summarized chain of thought, the time taken and the estimated compute cost, and asked labs to stop testing advanced problems on proprietary models; the release gives average compute and ten reasoning summaries, not per-result prompts or costs, and Scientific American reports OpenAI saying it is not bound by the recommendations. Terence Tao has criticized the pace of releases of this kind, while Daniel Litt argued in the same article that withholding results would harm mathematics. Autonomy is graded ai-led rather than autonomous because humans chose the 4,000 problems, aggregated the output and applied the significance filter, and because the README names exceptions to the fixed procedure without describing them. This entry is a container for the release; individual families will diverge from its grades as checks land. The first withdrawals came within a day of release, on OpenAI's own initiative after a sign error, which shows both that the unformalized results can fail and that the company is correcting them. Of the 242 families cert-machine read at commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, it records 127 whose Lean statements match the headline OpenAI wrote for them, 100 narrower than that headline, 11 different from it and 4 stating only a supporting result, so a kernel acceptance and a faithful statement of the advertised claim are not the same thing, and that spread is the reason this entry stays a container. The unchecked self-assessment in the catalogue is the same one that keeps 2026-09-08-navier-stokes-forced-blowup at claimed. Two families have since been machine-checked outside the company, each carrying an independent Lean formalization registered at Palomar: the \\(L^3\\) bound for the trilinear Hilbert transform, family 086, recorded here as 2026-10-20-trilinear-hilbert-transform-lean, and the uniform interior gradient Hölder estimate for infinity-harmonic functions, recorded as 2026-10-29-infinity-harmonic-c1alpha-lean, to which the release itself attached no Lean proof.",
     "sources": [
@@ -8755,6 +8782,12 @@
         "kind": "correction",
         "note": "Recorded the manuscripts added on 26 October, 23 November and 24 November, including families 379 and 380, and pointed to the entries split from them. No grade moved.",
         "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/history.md"
+      },
+      {
+        "date": "2026-12-19",
+        "kind": "correction",
+        "note": "Recorded the manuscripts added on 4, 12 and 14 December, families 381 to 385, and pointed to the entries split from them. No grade moved.",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/history.md"
       }
     ],
     "contributors": [
@@ -19783,5 +19816,1343 @@
       "open-weights"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "2026-12-14-ordinary-chowla-all-orders",
+    "title": "Chowla's conjecture for the Liouville function at every fixed order, machine-checked in Lean Pool on a formalized GRH",
+    "claim": "For every fixed finite set of distinct shifts, the average over \\(n \\le N\\) of the product of the Liouville signs \\(\\lambda(n+h)\\) tends to zero, which is Chowla's 1965 conjecture with ordinary rather than logarithmic averages, proved by OpenAI agents directed by Vlado Vojdanovski and checked in Lean on top of a formalized proof of GRH for Dirichlet L-functions.",
+    "field": "mathematics",
+    "date": "2026-12-14",
+    "lab": "Independent",
+    "model": "OpenAI Astra 6.0 and Astra 6.3 agents for the mathematics, per Hexagon's provenance statement; OpenAI Codex agents for the manuscript and the Lean formalization",
+    "humans": [
+      "Vlado Vojdanovski"
+    ],
+    "year_posed": 1965,
+    "verification": "formal",
+    "autonomy": "ai-led",
+    "detail": "The Liouville sign \\(\\lambda(n)\\) is \\(+1\\) when \\(n\\) has an even number of prime factors counted with multiplicity and \\(-1\\) otherwise. The theorem gives \\(\\lim_{N\\to\\infty} N^{-1}\\sum_{n=1}^{N}\\prod_{i=1}^{k}\\lambda(n+h_i)=0\\) for every \\(k \\ge 1\\) and distinct shifts \\(h_1,\\ldots,h_k\\), with every starting integer weighted equally and the limit taken through all cutoffs. Earlier results reached this only for logarithmic averages, at almost all scales, or for two shifts, the last in OpenAI's ordinary two-point theorem of 24 September 2026. The 98-page manuscript shows unconditionally that the full family of correlation estimates is equivalent to local Gowers uniformity of every fixed order, then proves local uniformity at every length tending to infinity using prime-sum estimates from GRH for Dirichlet L-functions. Corollaries give every sign pattern at \\(k\\) shifts relative density \\(2^{-k}\\) in each fixed residue class, and extend the result to products over affine forms mixing Liouville and Möbius factors. The original Lean development took Dirichlet GRH as a hypothesis; the port merged into Lean Pool on 18 December 2026 (PR 1412) supplies Lean Pool's own theorem GRH.LFunction_ne_zero_of_half_lt_re at both places it is used, making the Lean result unconditional.",
+    "novelty_check": "arXiv API, 2026-12-19: ti:Chowla returned 79 records; the most recent were Hughes, two-point Chowla and multiplicative functions at shifted primes (arXiv:2612.15815), improved bounds for the binary Chowla conjecture (arXiv:2611.28392) and a dynamical Chowla conjecture for polynomials (arXiv:2610.34912), none claiming ordinary correlations at every order, and abs:Chowla AND abs:ordinary AND abs:correlations returned no records. This registry held no entry on Chowla's conjecture or the Liouville function. The submitter compared the statement with Google DeepMind's Formal Conjectures entry for the conjecture and with OpenAI's ordinary two-point theorem, which handles pairs only, and Lean Pool's review found no duplicate of the headline results in Lean Pool, Mathlib or Tau Ceti. None of this establishes priority.",
+    "caveats": "Graded formal on the Lean Pool merge, whose statements were read for this entry: OrdinaryChowla.shifts at commit 9504d6a states the limit with Mathlib's liouville, unit weights and every natural cutoff for any nonempty finite set of natural shifts, and Chowla.shift_chowla passes Lean Pool's GRH theorem to both prime estimates that the original development took as hypotheses. The registry did not rerun the build; it relies on Lean Pool's required CI and axiom audit, which reported no findings, and on the submitter's report that only propext, Classical.choice and Quot.sound appear. The result is therefore exactly as sound as Lean Pool's port of the Alpöge and Sernau GRH formalization, graded in this registry's 2026-11-20-riemann-hypothesis-lean, which no human has read in full. Lean Pool's review comments were posted by automated jobs, including a model rubric (gpt-6.2-sol) that approved faithfulness and novelty but rated code quality 2 of 5; its partial-port audit notes that some progression modules were omitted while the five headline statements were kept. The manuscript is on Hexagon, not the arXiv, labelled primarily AI-generated text with human understanding of some parts, and no mathematician other than the author is on record as having read it. The model is reported inconsistently: Hexagon's provenance names Astra 6.0 and Astra 6.3 agents, while the original repository's README says OpenAI Codex agents developed the argument; the entry follows the submission, which assigns the mathematics to Astra and the manuscript and Lean to Codex. Autonomy is ai-led because both disclosures attribute the argument to the agents, with the author directing the investigation and choosing the sources and scope. No quantitative rate for all orders, no uniformity over growing sets of shifts and nothing for the higher-degree polynomials in Chowla's original problem is claimed. Submitted by the author through this registry's issue 53.",
+    "sources": [
+      {
+        "label": "Hexagon: Vojdanovski, Ordinary Chowla correlations of all orders (hexagon:2612.02033v2), with AI provenance statement",
+        "url": "https://hexagonmath.org/2612.02033v2",
+        "kind": "research"
+      },
+      {
+        "label": "Lean Pool: OrdinaryChowla/Main.lean at the merge commit, the headline statements",
+        "url": "https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Main.lean#L40-L66",
+        "kind": "research"
+      },
+      {
+        "label": "Lean Pool: OrdinaryChowla/Correlations.lean, where the formalized Dirichlet GRH is supplied",
+        "url": "https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Correlations.lean#L18-L31",
+        "kind": "research"
+      },
+      {
+        "label": "Lean Pool PR 1412: the merged port, its CI and automated review",
+        "url": "https://github.com/LeanPool/lean-pool/pull/1412",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Vlado-V/ordinary-chowla README, the original GRH-conditional development and its authorship statement",
+        "url": "https://github.com/Vlado-V/ordinary-chowla/blob/843dda52c32d74b2e6d7ad7901c478af935a7d9c/README.md#sources-authorship-and-review",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "analytic-number-theory",
+      "chowla-conjecture",
+      "liouville-function",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-14-signed-prime-twists-of-elliptic-curves",
+    "title": "Proposed proof of Silverman's signed prime-twist conjecture for elliptic curves over Q, with a conditional Lean formalization",
+    "claim": "Justin Sublette and ChatGPT Astra 6.3 propose a proof that for every elliptic curve over the rationals with root number \\(\\varepsilon\\), the quadratic twists by \\(\\varepsilon p\\) have rank zero for a positive proportion of primes \\(p\\) and those by \\(-\\varepsilon p\\) have rank one for a positive proportion, the signed form of a conjecture attributed to Silverman; the general Lean proof assumes modularity and a Gross–Zagier formula.",
+    "field": "mathematics",
+    "date": "2026-12-14",
+    "lab": "Vector Mosaic",
+    "model": "ChatGPT Astra 6.3, within the Apeiros framework built by Justin Sublette",
+    "humans": [
+      "Justin Sublette"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Kriz and Li state the signed formulation as Conjecture 1.1 of their 2019 paper and prove new cases of it for certain curves with a rational point of order two. The manuscript's Theorem 1.1 claims more: for every curve and every prescription of local unit square classes at finitely many primes including 2 and the bad primes, a positive-density Chebotarev class of primes in that prescription whose twists have analytic and algebraic rank equal to the least value the root number allows, and finite Tate–Shafarevich group. Corollary 1.2 applies it once for each sign to get both halves of the conjecture. The argument starts from a squarefree twist of minimal rank given by Bump, Friedberg and Hoffstein, pairs twists of opposite root numbers, encodes the reduction of a genus-character Heegner point in ternary theta series, and uses a minimum over admissible indices with a two-dimensional trace identity to pass from a composite index to a single prime (Proposition 6.1). In Lean, the theorems silverman_simultaneous and prescribed_equation take two hypotheses, PrimeModularity and GrossZagier; a separate algebraic route proves the rank and finiteness conclusions unconditionally for worked examples at conductors 11 and 32.",
+    "novelty_check": "arXiv API, 2026-12-19: abs:\"prime twists\" AND abs:elliptic returned 5 records, among them Kriz and Li (arXiv:1710.00294), non-vanishing for prime twists of some modular L-functions (arXiv:2310.19496) and a positive proportion of rank-zero twists (arXiv:1311.5105), none claiming the general signed statement; abs:Silverman AND abs:\"quadratic twists\" AND abs:prime returned one record, arXiv:1501.04179, on a single family. This registry held no entry on prime twists or Silverman's conjecture. The manuscript names Ono and Skinner, Bellaïche, Burungale and Tian, and two OpenAI preprints of 7 October 2026 on Goldfeld's conjecture and the 2-converse as close precedents for its methods, and claims no priority for them; the submitters searched the arXiv for the same terms on 14 December 2026 and found no earlier general proof.",
+    "caveats": "A proposed proof awaiting independent review, posted on the authors' own site and as a GitHub release rather than on the arXiv, with no outside mathematician on record as having read it. The Lean project does not establish the general theorem: silverman_simultaneous and prescribed_equation at the release commit take PrimeModularity and GrossZagier as explicit hypotheses, and Section 11 argues that they follow from Breuil, Conrad, Diamond and Taylor and from Cai, Shu and Tian with a compatible modular parametrization, a match that has not been checked by anyone outside the project. The unconditional arithmetic examples at conductors 11 and 32 do not establish the result for other curves. The release itself points reviewers to Proposition 6.1, where the trace argument must reach a single prime while keeping the prescribed square classes, including when the starting index has repeated prime factors. The result gives positive proportions only, with the two prime sets allowed to differ, not a density-one statement within a sign or a uniform lower bound, and says nothing about BSD in general. Autonomy is ai-led on the paper's own statement that Sublette directed the research and provided the computational environment while Astra 6.3 developed the arguments, ran internal adversarial checks and prepared the manuscript and formalization. Submitted by the authors through this registry's issue 52.",
+    "sources": [
+      {
+        "label": "Sublette with ChatGPT Astra 6.3, Prime quadratic twists of minimal rank in prescribed local square classes, version 3 (PDF)",
+        "url": "https://vmosaic.com/research/files/prime-twists-v3/prime-twists.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub release prime-quadratic-twists-v3: paper, companion and Lean project",
+        "url": "https://github.com/Vector-Mosaic/mathematical-proofs/releases/tag/prime-quadratic-twists-v3",
+        "kind": "research"
+      },
+      {
+        "label": "Lean: Proof/Verified.lean at the release commit, the general theorems and their hypotheses",
+        "url": "https://github.com/Vector-Mosaic/mathematical-proofs/blob/9972157a2a021050adacbc800baaa83048adafe6/prime-quadratic-twists/lean/Proof/Verified.lean#L570-L612",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Kriz and Li, Prime twists of elliptic curves, stating the conjecture as Conjecture 1.1",
+        "url": "https://arxiv.org/abs/1710.00294",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "number-theory",
+      "elliptic-curves",
+      "quadratic-twists",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-02-invariant-subspace-problem-counterexample",
+    "title": "Counterexample to the invariant subspace problem on Hilbert space, from an internal Claude model, with Lean proofs",
+    "claim": "Anthropic released a construction, credited to an internal Claude research model, of a bounded operator on the Hilbert space \\(\\ell^2\\) whose only closed invariant subspaces are \\(\\{0\\}\\) and the whole space, answering the invariant subspace problem for separable Hilbert spaces in the negative; the result has been machine-checked in two separately written Lean developments and proved again in expositions by Catalin Badea and Terence Tao.",
+    "field": "mathematics",
+    "date": "2026-12-02",
+    "lab": "Anthropic",
+    "model": "Internal Claude research model, not named",
+    "verification": "formal",
+    "autonomy": "ai-led",
+    "detail": "The invariant subspace problem asks whether every bounded linear operator on a separable infinite-dimensional complex Hilbert space has a closed invariant subspace other than \\(\\{0\\}\\) and the whole space. Enflo and Read built operators without one on Banach spaces, Read on \\(\\ell^1\\) in 1985, but the Hilbert space case stayed open. The five-page paper, deposited on Hexagon on 2 December 2026, builds the operator as a norm limit of extensions to \\(\\ell^2\\) of nilpotent operators \\(T_n\\) with cyclic vectors on finite-dimensional spaces \\(K_0 \\subset K_1 \\subset \\cdots\\), where each \\(K_{n+1}\\) is an orthogonal sum of copies of \\(K_n\\) and \\(T_{n+1}\\) is a small perturbation of \\(T_n\\) acting in every copy, and rules out a nontrivial closed invariant subspace by contradiction. Anthropic's Lean development states the result on \\(\\ell^2(\\mathbb{N}, \\mathbb{C})\\), as the problem is usually posed and for every separable infinite-dimensional complex Hilbert space, in a Statement.lean that imports only Mathlib, and its continuous integration runs Comparator with the nanoda kernel; a DEVIATIONS.md file lists where the Lean route differs from the paper. Tao reports, citing the paper's own account, that the construction was inspired by an operator in OpenAI's AI-generated manuscript on hyperinvariant subspaces, entered here as 2026-10-06-hyperinvariant-subspace-problem. Badea's 48-page note adds that one further smallness condition on the perturbations makes the operator quasinilpotent.",
+    "novelty_check": "Searched this registry for invariant subspace on 2026-12-19: the related entries are 2026-10-06-hyperinvariant-subspace-problem, which concerns the weaker hyperinvariant question, and the OpenAI collection entry; neither claims the invariant subspace problem itself. MathDB 315900 records the problem as claimed solved, citing this claim, and lists earlier affirmative claims by Enflo (arXiv:2305.15442, 2023) and Neville (arXiv:2307.08176, 2023) as unverified; a valid counterexample would mean both are wrong. Hacker News threads appeared on the day of release and found no earlier construction.",
+    "caveats": "Graded formal for the Lean statement, which is the standard problem. The decisive check is Mira Leung's separately written single-file Lean development, registered on Palomar on 2026-12-12 at trust level high, which proves the negation of Formal Conjectures' InvariantSubspaceProblem.Invariant_subspace_problem verbatim, rechecked by the con-ron and nanoda kernels with only propext, Quot.sound and Classical.choice permitted; it formalizes the paper rather than discovering anything, and its author records that the paper's authors were not contacted. Two human expositions now exist outside Anthropic: Badea's self-contained proof and Tao's motivated explanation, whose final argument follows the paper closely; neither is a refereed paper, and Tao says he cannot verify how the AI-generated proof was found. Paul Pajo's audit, itself primarily AI-generated, reports a wording gap between Anthropic's paper and its Lean that a derived \\(L^p\\) extension by Mathur and Gupta shares, and states that it claims nothing about the truth of either theorem; MathDB's model-written summary leans on that audit to call the claim unconfirmed. Autonomy is ai-led on the strictest defensible reading: the repository says the result was discovered and the Lean written by an internal Claude research model, and that Anthropic researchers read and confirmed the argument and worked with Claude on its presentation, and Hexagon labels the text primarily AI-generated with a depositor's statement of having worked through it by hand; who chose the problem and how much direction the model received is not stated, so autonomous is not supported. No human is named, and neither the model nor its compute is disclosed.",
+    "independent_checks": [
+      {
+        "who": "Mira Leung, Palomar registration",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000014&version=1",
+        "outcome": "Registered PALOMAR-2026-12-12-000014 at trust level high: a separately written Lean 4 development at miraleung/formal-conjectures-proofs commit c1c94d8a proves the negation of Formal Conjectures' InvariantSubspaceProblem.Invariant_subspace_problem, witnessed by a contraction on \\(\\ell^2\\), with the con-ron and nanoda kernels rechecking it and only the three standard axioms permitted."
+      },
+      {
+        "who": "Catalin Badea",
+        "url": "https://hexagonmath.org/2612.00458",
+        "outcome": "Posted on 4 December 2026 a 48-page, primarily human-written, self-contained proof of the construction, with a refinement making the operator quasinilpotent."
+      },
+      {
+        "who": "Terence Tao",
+        "url": "https://arxiv.org/abs/2612.21477",
+        "outcome": "Posted on 14 December 2026 a 35-page motivated explanation whose final argument follows the paper closely, with small technical simplifications such as using the Cayley-Hamilton theorem for the nilpotency step."
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "palomar",
+        "id": "PALOMAR-2026-12-12-000014",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000014&version=1",
+        "repository": "miraleung/formal-conjectures-proofs",
+        "commit": "c1c94d8ad5cf4b2b9718d0fc8488249825257322",
+        "theorems": [
+          "InvariantSubspaceProblem.Invariant_subspace_problem"
+        ],
+        "checked": "2026-12-12",
+        "note": "Proves the negation of the Formal Conjectures statement verbatim. The submitter maintains the repository and is not an author of the paper; the development is separate from Anthropic's own Lean."
+      },
+      {
+        "registry": "mathdb",
+        "id": "315900",
+        "title": "Invariant subspace problem",
+        "url": "https://mathdb.com/p/cc18e56b7cd1/invariant-subspace-problem",
+        "note": "Recorded as claimed solved when checked on 2026-12-19; its model-written summary calls the claim unconfirmed."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Hexagon 2612.00240: A counterexample to the invariant subspace problem on ℓ², by Claude (Anthropic)",
+        "url": "https://hexagonmath.org/2612.00240",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: anthropics/formal-math, isp-hilbert-spaces (paper and Lean proof)",
+        "url": "https://github.com/anthropics/formal-math/tree/9d13dac5bac6f5906b044da4b0d7fb114271117b/isp-hilbert-spaces",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: miraleung/formal-conjectures-proofs, invariant-subspace-problem (separate Lean disproof)",
+        "url": "https://github.com/miraleung/formal-conjectures-proofs/tree/c1c94d8ad5cf4b2b9718d0fc8488249825257322/invariant-subspace-problem",
+        "kind": "research"
+      },
+      {
+        "label": "Hexagon 2612.00458: Catalin Badea, The coupled-block construction explained",
+        "url": "https://hexagonmath.org/2612.00458",
+        "kind": "commentary"
+      },
+      {
+        "label": "arXiv:2612.21477: Terence Tao, A motivated explanation of the negative solution to the invariant subspace problem",
+        "url": "https://arxiv.org/abs/2612.21477",
+        "kind": "commentary"
+      },
+      {
+        "label": "Hexagon 2612.02338: Paul Pajo, Auditing AI-generated Lean 4 formalizations",
+        "url": "https://hexagonmath.org/2612.02338v1",
+        "kind": "commentary"
+      }
+    ],
+    "discussion": [
+      {
+        "label": "Hacker News: A Counterexample to the Invariant Subspace Problem on ℓ²",
+        "url": "https://news.ycombinator.com/item?id=50733470"
+      }
+    ],
+    "tags": [
+      "functional-analysis",
+      "operator-theory",
+      "invariant-subspaces",
+      "lean",
+      "construction"
+    ],
+    "added": "2026-12-19",
+    "videos": [
+      {
+        "label": "Reading the negative answer to the invariant subspace problem",
+        "channel": "Terence Tao",
+        "youtube_id": "uMrZxpr8gWE"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-07-alpoge-41-diophantine-statements",
+    "title": "Lean proofs of 41 statements including abc, Vojta's conjecture and ERH, from Alpöge, an unnamed colleague and Claude",
+    "claim": "Levent Alpöge announced on 7 December 2026 that he and an unnamed colleague, heavily using Claude, had proved effective forms of the abc conjecture, Roth's and Mordell's theorems, the conjectures of Vojta, Bombieri-Lang and Zilber-Pink, the extended Riemann hypothesis and the conjectures of Artin and Dedekind, releasing 41 Lean statements without proofs; Andrew Sutherland reports that the Lean proofs he received on 12 December prove all 41 and pass every independent check he ran.",
+    "field": "mathematics",
+    "date": "2026-12-07",
+    "lab": "Anthropic",
+    "model": "Claude, version not stated",
+    "humans": [
+      "Levent Alpöge"
+    ],
+    "verification": "formal",
+    "autonomy": "collaborative",
+    "detail": "The archive statements_only.tar.gz holds 41 files and 7,424 lines of Lean 4, each closing with a theorem proved by sorry, which this entry confirmed by reading the archive. Three files concern L-functions: the extended Riemann hypothesis for every number field, stated against Mathlib's NumberField.dedekindZeta through an entire function equal to \\((s-1)\\zeta_F(s)\\) for \\(\\Re s > 1\\); Artin's holomorphy conjecture; and Dedekind's conjecture. The abc statement over \\(\\mathbb{Q}\\) is explicit: for \\(\\varepsilon = 1/(n+1)\\) it asserts \\(c \\le K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}\\) with \\(K\\) a tower of three twos topped by \\(12n + 90\\). The other files state effective Roth, Ridout and subspace theorems, effective and uniform Mordell, Shafarevich and Faltings statements, Vojta's and the Bombieri-Lang conjectures, and Zilber-Pink, among others; the announced notion of absolute shtuki has no file. Notes hosted by Michael Rubinstein, written by Claude and audited by Codex and Gemini, translate each file into ordinary notation without compiling them. Sutherland received 14 tarballs on 12 December, about 14.6 million lines of Lean by Nature's count, and on 16 December published a readable edition under Apache 2.0 that replaces the release's coded identifiers with chosen names, 2,193 of them by reading the declarations. In it the 41 statements are proved by 59 theorems in 56 proof files, each checked against a challenge built from the published statement by con-leche and con-ron in compare mode, Lean's default and paranoid kernels, nanoda, con-leche, con-ron and lake comparator, 448 checks in all, plus 50 whole-closure replays by Lean's kernel and lean4lean; every target uses only the three standard axioms. The edition also lists 62 further theorems outside the 41.",
+    "novelty_check": "Searched this registry on 2026-12-19: Alpöge's earlier Lean proof of the Riemann hypothesis and GRH for Dirichlet L-functions is 2026-11-20-riemann-hypothesis-lean, which the ERH statement here extends, and Axiom's conditional ERH for totally real and CM fields is 2026-11-29-erh-totally-real-fields. OpenAI's release of 12 December proves overlapping statements, abc, Vojta, effective Zilber-Pink and ERH for every number field, and says it was conducted independently of any knowledge of these proofs; those are entered as 2026-12-12-abc-vojta-openai and 2026-12-12-erh-every-number-field-openai. The only earlier claimed proof of abc is Mochizuki's inter-universal Teichmüller theory, whose key corollary Scholze and Stix dispute. MathDB records abc as claimed solved (316096).",
+    "caveats": "Graded formal for the 41 published statements as written, on the bar this registry used for 2026-11-20-riemann-hypothesis-lean: Sutherland's independent build and comparator runs. The bar carries a larger caveat here. That entry's headline was Mathlib's RiemannHypothesis verbatim, whereas most of these statements define classical notions by hand, such as the genus of a curve, varieties of general type and special subvarieties, and the only file-by-file reading is Rubinstein's AI-written notes, which say they did not compile the files or check those definitions against the standard ones. Sutherland states that his checks show Lean accepts proofs of the published statements and not whether the statements say what is intended. The ERH and abc-over-\\(\\mathbb{Q}\\) statements are short and use Mathlib alone, so those two can be read directly. Sutherland's eleven Formal Conjectures bridge files derive 24 Formal Conjectures declarations or their partial forms from further theorems taken as hypotheses and check no proof, so they do not certify those statements. There is no paper and no human-readable proof, and the proofs reached Sutherland with obfuscated identifiers. Álvaro Lozano-Robledo's open letter of 16 December calls the release anti-scientific, describes the obfuscation and the priority race with OpenAI, and disputes what the release's timestamps show; Alpöge replied on X on 18 December, which this entry could not read. Autonomy is collaborative as in the earlier Alpöge entry: the announcement credits a named author and an anonymous colleague working heavily with Claude and gives no account of who did what, so the weaker grade wins.",
+    "independent_checks": [
+      {
+        "who": "Andrew Sutherland (MIT), checks run with Claude Code",
+        "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+        "outcome": "All checks finished by 16 December 2026: every project of the readable edition builds in a sandbox, all 41 published statements are proved by 59 theorems, and all 448 comparison and kernel checks and 50 whole-closure replays pass with only propext, Classical.choice and Quot.sound. States that whether the statements say what is intended is not settled by these checks."
+      }
+    ],
+    "sources": [
+      {
+        "label": "alpo.ge: statements_only.tar.gz, the 41 Lean statements",
+        "url": "https://alpo.ge/statements_only.tar.gz",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: AndrewVSutherland/alpoge-anon-claude, readable edition of the proofs",
+        "url": "https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+        "kind": "research"
+      },
+      {
+        "label": "Levent Alpöge on X, 7 December 2026",
+        "url": "https://x.com/__alpoge__/status/2130080183470411888",
+        "kind": "announcement"
+      },
+      {
+        "label": "Andrew Sutherland: Verification of the Alpöge-Anonymous-Claude Lean proofs",
+        "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+        "kind": "commentary"
+      },
+      {
+        "label": "Alpöge's 41 Lean files described (notes hosted by Michael Rubinstein)",
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/",
+        "kind": "commentary"
+      },
+      {
+        "label": "Nature: 'Alien genius': OpenAI's latest maths claims stun researchers",
+        "url": "https://www.nature.com/articles/d41586-026-04079-8",
+        "kind": "coverage"
+      },
+      {
+        "label": "Álvaro Lozano-Robledo: Condemn Alpöge and Anthropic's anti-scientific behavior",
+        "url": "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-beha",
+        "kind": "commentary"
+      }
+    ],
+    "discussion": [
+      {
+        "label": "Hacker News: Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
+        "url": "https://news.ycombinator.com/item?id=50802204"
+      },
+      {
+        "label": "Hacker News: Verification of the Alpöge-Anonymous-Claude Lean Proofs",
+        "url": "https://news.ycombinator.com/item?id=50899093"
+      },
+      {
+        "label": "Hacker News: Condemn Alpöge and Anthropic's anti-scientific behavior",
+        "url": "https://news.ycombinator.com/item?id=50930674"
+      }
+    ],
+    "tags": [
+      "number-theory",
+      "diophantine-geometry",
+      "abc-conjecture",
+      "riemann-hypothesis",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-12-schanuel-conjecture-openai",
+    "title": "Schanuel's conjecture claimed proved by OpenAI, with Lean proofs of the complex case checked outside the company",
+    "claim": "OpenAI released eight manuscripts credited to an unreleased internal model claiming Schanuel's conjecture over the complex numbers and its p-adic analogue, the four exponentials conjecture, the algebraic independence of \\(\\pi, \\zeta(3), \\zeta(5), \\ldots\\), the conjectures of Leopoldt and Gross-Kuz'min and the Mumford-Tate conjecture for abelian varieties; Andrew Sutherland's independent checks accept the Lean proofs of complex Schanuel and related transcendence statements, four of which match Formal Conjectures word for word.",
+    "field": "mathematics",
+    "date": "2026-12-12",
+    "lab": "OpenAI",
+    "model": "Unreleased internal OpenAI model, not named in the release",
+    "year_posed": 1966,
+    "verification": "formal",
+    "autonomy": "ai-led",
+    "detail": "Schanuel's conjecture says that for complex numbers \\(z_1, \\ldots, z_m\\) linearly independent over \\(\\mathbb{Q}\\), at least \\(m\\) of the numbers \\(z_j\\) and \\(e^{z_j}\\) are algebraically independent; it contains the algebraic independence of \\(e\\) and \\(\\pi\\), and by a theorem of Macintyre and Wilkie it implies that the first-order theory of the real exponential field is decidable. Family 382 groups three foundational manuscripts, on arithmetic tensor geometry, adelic comparison of Hodge filtrations and monodromy of period relations, with five applications. The 21-page Schanuel manuscript writes each \\(z\\) as an integral of \\(du/u\\) along a path and applies arithmetic estimates for periods, and says the theory of arithmetic tensor geometry it uses was developed with AI. The scope document says Lean proves complex and p-adic Schanuel, the four exponentials conjecture, Leopoldt's rank formula and the Gross-Kuz'min formula, the joint algebraic independence of \\(\\pi\\) and the odd zeta values, the Hoffman basis and Zagier's dimension formula for multiple zeta values, and that the Comparator statements do not cover the Mumford-Tate conjecture, decidability of the real exponential field or the general tensor and Hodge-filtration theorems. Sutherland checked nine challenges at commit 0a7d702b: complex Schanuel and its discrepancy form, algebraic independence of \\(e\\) and \\(\\pi\\) and of related pairs, transcendence of \\(e^e\\) and of exponential powers, two forms of the four exponentials conjecture and complex logarithms, over 5,993 modules and 1,410,020 lines; lake comparator accepted each.",
+    "novelty_check": "Searched this registry for Schanuel, transcendence and algebraic independence on 2026-12-19: no entry. The manuscript surveys the known cases: Lindemann-Weierstrass for algebraic arguments, Baker's linear independence of logarithms, Nesterenko's algebraic independence of \\(\\pi\\) and \\(e^\\pi\\), and Ax's function-field analogue. MathDB records Schanuel's conjecture as claimed solved (316100), its summary citing this release, and the p-adic, Leopoldt and odd zeta value problems as open records of their own.",
+    "caveats": "Graded formal for the nine challenge statements Sutherland checked, and only those: complex Schanuel, algebraic independence of \\(e\\) and \\(\\pi\\), transcendence of \\(e^e\\) and the four exponentials conjecture match Formal Conjectures verbatim, while the other five are OpenAI's wording. Every check that completed passed; one whole-closure replay by Lean 4.34.1's kernel ran out of memory after 24 hours 35 minutes without rejecting anything, which is not a verdict, while the lean4lean whole-closure replay passed. The p-adic Schanuel, Leopoldt, Gross-Kuz'min and odd zeta value statements have Lean proofs from OpenAI that no outside party is on record as having rebuilt, and vibemathed records them as Lean-checked with the statement unaudited. The Mumford-Tate conjecture has no Lean at all and vibemathed records it as unreviewed. No specialist assessment of the manuscripts was found on 2026-12-19; the check certifies the Lean statements, not the papers. OpenAI's README calls the collection raw research data rather than polished papers, and the release's record is part of the context: three manuscripts were withdrawn on 7 October 2026 over a sign error and fourteen others revised. Autonomy is ai-led on the strictest defensible reading, as for the other families split from this release: the README attributes the manuscripts to an unreleased internal model, no human author is named, and humans chose the problems and ran the release.",
+    "independent_checks": [
+      {
+        "who": "Andrew Sutherland (MIT), checks run with Claude Code",
+        "url": "https://math.mit.edu/~drew/schanuel/",
+        "outcome": "Checks finished by 14 December 2026 at openai/math commit 0a7d702b: a sandboxed build, axiom checks showing only propext, Classical.choice and Quot.sound, and lake comparator accepting all nine challenges, four of them identical to Formal Conjectures statements. One whole-closure kernel replay did not complete for lack of memory, with no declaration rejected."
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "mathdb",
+        "id": "316100",
+        "title": "Schanuel's conjecture",
+        "url": "https://mathdb.com/p/v255a0de5019/schanuel-s-conjecture",
+        "note": "Recorded as claimed solved when checked on 2026-12-19."
+      },
+      {
+        "registry": "vibemathed",
+        "id": "the-p-adic-schanuel-conjecture",
+        "url": "https://vibemathed.com/problem/the-p-adic-schanuel-conjecture",
+        "note": "Recorded there as proved, a candidate with review pending, Lean-checked with the statement unaudited, when checked on 2026-12-19."
+      },
+      {
+        "registry": "vibemathed",
+        "id": "algebraic-independence-of-pi-and-the-odd-zeta-values",
+        "url": "https://vibemathed.com/problem/algebraic-independence-of-pi-and-the-odd-zeta-values",
+        "note": "Lean-checked with the statement unaudited when checked on 2026-12-19."
+      },
+      {
+        "registry": "vibemathed",
+        "id": "the-leopoldt-and-gross-kuz-min-conjectures",
+        "url": "https://vibemathed.com/problem/the-leopoldt-and-gross-kuz-min-conjectures",
+        "note": "Lean-checked with the statement unaudited when checked on 2026-12-19."
+      },
+      {
+        "registry": "vibemathed",
+        "id": "the-mumford-tate-conjecture-for-abelian-varieties",
+        "url": "https://vibemathed.com/problem/the-mumford-tate-conjecture-for-abelian-varieties",
+        "note": "Recorded as unreviewed when checked on 2026-12-19; the release has no Lean for this statement."
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI: Schanuel's conjecture (PDF, 9 December 2026)",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "OpenAI: Arithmetic tensor geometry (PDF)",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "OpenAI: The p-adic Schanuel conjecture (PDF)",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "OpenAI: Algebraic independence of odd zeta values (PDF)",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "OpenAI: The conjectures of Leopoldt and Gross-Kuz'min (PDF)",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "OpenAI: The Mumford-Tate conjecture for abelian varieties (PDF)",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: scope of the Lean formalization for family 382",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: Comparator challenge statement (Schanuel.lean)",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/Schanuel.lean",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math release history, 12 December 2026 entry",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Andrew Sutherland: Schanuel's conjecture, checks of family 382",
+        "url": "https://math.mit.edu/~drew/schanuel/",
+        "kind": "commentary"
+      }
+    ],
+    "discussion": [
+      {
+        "label": "Hacker News: OpenAI claims a proof of Schanuel's conjecture",
+        "url": "https://news.ycombinator.com/item?id=50869920"
+      }
+    ],
+    "tags": [
+      "number-theory",
+      "transcendence",
+      "schanuel-conjecture",
+      "lean",
+      "argument",
+      "openai-math-release"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-12-abc-vojta-openai",
+    "title": "The abc conjecture with an explicit constant, and Vojta's truncated height inequality, claimed proved by OpenAI with Lean proofs checked outside the company",
+    "claim": "Three manuscripts released by OpenAI and credited to an unreleased internal model claim an effective abc conjecture, with an explicit bound for every \\(\\varepsilon > 0\\) and a computable least constant for rational \\(\\varepsilon\\), abc over every number field, an effective truncated Vojta inequality with strong Bombieri-Lang, and effective Zilber-Pink for mixed Shimura varieties; Andrew Sutherland's independent checks accept the Lean proofs of the abc and Vojta statements, and the integer abc statement matches Formal Conjectures word for word.",
+    "field": "mathematics",
+    "date": "2026-12-12",
+    "lab": "OpenAI",
+    "model": "Unreleased internal OpenAI model, not named in the release",
+    "year_posed": 1985,
+    "verification": "formal",
+    "autonomy": "ai-led",
+    "detail": "The abc conjecture of Masser and Oesterlé says that for every \\(\\varepsilon > 0\\) there is a constant \\(K_\\varepsilon\\) with \\(c \\le K_\\varepsilon\\,\\mathrm{rad}(abc)^{1+\\varepsilon}\\) for coprime positive integers with \\(a + b = c\\). The 82-page manuscript's Theorem A gives \\(K_\\varepsilon = \\mathrm{tow}_6(10^{15} N)\\) with \\(N = 1 + \\lceil 1/\\varepsilon \\rceil\\), a tower of six exponentials, and says the least constant is computable for rational \\(\\varepsilon\\); a separate direct proof bounds how many dyadic height ranges can contain exceptional triples. It proves abc over every fixed number field through a height inequality for moving binary forms, and says the argument is independent of Mochizuki's inter-universal Teichmüller theory and uses arithmetic tensor geometry developed with AI. The companion manuscripts prove an effective truncated Vojta inequality in bounded degree with applications to Lang's geometric conjecture and strong Bombieri-Lang over finitely generated fields of characteristic zero, and effective Zilber-Pink for complex mixed Shimura varieties. Sutherland's abc checks, at commit d8a83e95 over 1,189 modules and 248,201 lines, accepted four challenges with lake comparator and with the standalone Comparator under OpenAI's configuration; his Vojta checks, over 1,789 modules and 374,926 lines, accepted three. On 12 December lake comparator had rejected one abc and three Vojta challenge files because auxiliary instances had different proof terms in challenge and solution; OpenAI edited only the challenge files, no statement changed, and the proofs are byte-identical.",
+    "novelty_check": "Searched this registry for abc, Vojta and Zilber-Pink on 2026-12-19: the only related entry is Alpöge's statements-only claim of 7 December (2026-12-07-alpoge-41-diophantine-statements), whose proofs reached Sutherland on 12 December; the manuscript cites it, makes no priority claim and says it was conducted independently. Mochizuki's 2012 claim remains disputed after Scholze and Stix. MathDB records abc as claimed solved (316096), citing this release, and Vojta's conjecture (316094) as open. The best unconditional bounds the manuscript improves on are of Stewart-Yu type, exponential in a power of the radical.",
+    "caveats": "Graded formal on Sutherland's independent build and comparator runs, which is the bar this registry used for the Riemann hypothesis. The integer abc statements in ClassicalABC are textually identical to Formal Conjectures' Wikipedia/ABC.lean, compared as source text rather than compiled against it; the effective, higher-dimensional, four-term and Vojta statements passed the same checks but are OpenAI's own wording, read outside the company only by vibemathed, which records them as Lean-checked with the statement unaudited. The effective Zilber-Pink statement has OpenAI's Lean but no outside check, so it is not covered by the grade. The release summary says the number of rational points on curves of genus at least two is bounded in terms of the genus and the number field alone, but the Lean scope document says the formalized finiteness statement does not give such a bound. The check certifies the Lean statements, not the 82-page manuscript, which no specialist is on record as having read; Taylor Dupuy told Nature a year earlier he would have put the Vojta result 200 years away. OpenAI's README calls the collection raw research data rather than polished papers, and the release's record is part of the context: three manuscripts were withdrawn on 7 October 2026 over a sign error and fourteen others revised. Autonomy is ai-led on the strictest defensible reading, as for the other families split from this release: the README attributes the manuscripts to an unreleased internal model, no human author is named, and humans chose the problems and ran the release.",
+    "independent_checks": [
+      {
+        "who": "Andrew Sutherland (MIT), checks run with Claude Code",
+        "url": "https://math.mit.edu/~drew/abc/",
+        "outcome": "All checks pass at openai/math commit d8a83e95 (15 December 2026): sandboxed build, axiom checks showing only the three standard axioms, leanchecker and lean4lean replays of all 1,189 modules, and lake comparator and the standalone Comparator accepting ClassicalABC, EffectiveABC, SharpHigherABC and MinimalFourTermException; ClassicalABC matches Formal Conjectures verbatim."
+      },
+      {
+        "who": "Andrew Sutherland (MIT), checks run with Claude Code",
+        "url": "https://math.mit.edu/~drew/vojta/",
+        "outcome": "All checks pass at commit d8a83e95 (15 December 2026): the TruncatedVojta, EffectiveVojta and UnboundedVojta challenges, with replays of all 1,789 modules by leanchecker and lean4lean and only the three standard axioms."
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "mathdb",
+        "id": "316096",
+        "title": "abc conjecture",
+        "url": "https://mathdb.com/p/e0b2f3ac060f/abc-conjecture",
+        "note": "Recorded as claimed solved when checked on 2026-12-19."
+      },
+      {
+        "registry": "vibemathed",
+        "id": "the-abc-conjecture",
+        "url": "https://vibemathed.com/problem/the-abc-conjecture",
+        "note": "Recorded there as proved, a candidate with review pending, Lean-checked with the statement unaudited, when checked on 2026-12-19."
+      },
+      {
+        "registry": "vibemathed",
+        "id": "vojta-s-truncated-height-conjecture-and-strong-bombieri-lang",
+        "url": "https://vibemathed.com/problem/vojta-s-truncated-height-conjecture-and-strong-bombieri-lang",
+        "note": "Lean-checked with the statement unaudited when checked on 2026-12-19."
+      },
+      {
+        "registry": "vibemathed",
+        "id": "effective-zilber-pink-for-mixed-shimura-varieties",
+        "url": "https://vibemathed.com/problem/effective-zilber-pink-for-mixed-shimura-varieties",
+        "note": "Lean-checked with the statement unaudited when checked on 2026-12-19."
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI: The abc conjecture (PDF, 11 December 2026)",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "OpenAI: Vojta's conjecture and strong Bombieri-Lang (PDF)",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "OpenAI: Effective Zilber-Pink for mixed Shimura varieties (PDF)",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: scope of the Lean formalization for family 383",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: Comparator challenge statement (ClassicalABC.lean)",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/ClassicalABC.lean",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math release history, 12 December 2026 entry",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/history.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Andrew Sutherland: The abc conjecture, checks of family 383",
+        "url": "https://math.mit.edu/~drew/abc/",
+        "kind": "commentary"
+      },
+      {
+        "label": "Andrew Sutherland: Vojta's conjecture and strong Bombieri-Lang, checks of family 383",
+        "url": "https://math.mit.edu/~drew/vojta/",
+        "kind": "commentary"
+      },
+      {
+        "label": "Nature: 'Alien genius': OpenAI's latest maths claims stun researchers",
+        "url": "https://www.nature.com/articles/d41586-026-04079-8",
+        "kind": "coverage"
+      }
+    ],
+    "discussion": [
+      {
+        "label": "Hacker News: The abc conjecture",
+        "url": "https://news.ycombinator.com/item?id=50867875"
+      }
+    ],
+    "tags": [
+      "number-theory",
+      "diophantine-geometry",
+      "abc-conjecture",
+      "lean",
+      "argument",
+      "openai-math-release"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-12-erh-every-number-field-openai",
+    "title": "Extended Riemann hypothesis for every number field claimed proved by OpenAI, with a Lean proof checked outside the company",
+    "claim": "An OpenAI manuscript credited to an unreleased internal model claims that every zero of the Dedekind zeta function of every number field in the critical strip has real part \\(1/2\\), which includes the Riemann hypothesis, and that the strip zeros of finite-order Hecke L-functions and the strip zeros and poles of Artin L-functions lie on the same line; Andrew Sutherland's independent checks accept the Lean proofs, whose extended, classical and generalized Riemann hypothesis statements match Formal Conjectures word for word.",
+    "field": "mathematics",
+    "date": "2026-12-12",
+    "lab": "OpenAI",
+    "model": "Unreleased internal OpenAI model, not named in the release",
+    "verification": "formal",
+    "autonomy": "ai-led",
+    "detail": "The 145-page manuscript models its argument on Stepanov's method for counting points on curves over finite fields, in Bombieri's simplification from his proof of the Riemann hypothesis for curves, seeking an upper bound for a weighted count of primes in which each prime carries high multiplicity; a tensor takes the place of a single determinant, and the arithmetic tensor geometry behind it was, by the release's account, developed with AI. Its corollary on Artin L-functions does not exclude poles on the critical line, so it does not prove Artin's holomorphy conjecture. The manuscript cites Alpöge's announcements, Axiom's report on totally real fields (Hexagon 2611.01389) and B. Liu's arXiv:2612.00545 on totally real and CM fields, says it was conducted independently of Alpöge's proofs and that its argument differs from his even over \\(\\mathbb{Q}\\). Sutherland's checks at commit 0a7d702b covered 1,081 modules and 199,784 lines; lake comparator accepted the ExtendedRiemannHypothesis and HeckeArtin challenges. vibemathed's reading notes that the statement quantifies over every function holomorphic away from \\(s = 1\\) that equals Mathlib's dedekindZeta for \\(\\Re s > 1\\), which pins down the continuation.",
+    "novelty_check": "Searched this registry on 2026-12-19 for Riemann hypothesis and Dedekind: Alpöge's Lean proof of the Riemann hypothesis and GRH for Dirichlet L-functions (2026-11-20-riemann-hypothesis-lean, formal), Axiom's conditional ERH for totally real and CM fields (2026-11-29-erh-totally-real-fields), the Cureton-Thorner zero-free half-plane (2026-10-12-dedekind-zeta-quasi-riemann) and OpenAI's own quasi-Riemann hypothesis, which this result strengthens. No earlier entry claims ERH for every number field; Alpöge's 7 December statements include it (2026-12-07-alpoge-41-diophantine-statements). MathDB 405777 lists the extended Riemann hypothesis as open with a disputed claim, but that status refers to an earlier preprint by Zhang and the record was last edited on 2026-10-12, before this release.",
+    "caveats": "Graded formal on Sutherland's independent build and comparator runs for the ExtendedRiemannHypothesis and HeckeArtin statements; the first matches Formal Conjectures' Millennium/RiemannHypothesis.lean verbatim, including its riemannHypothesis declaration, compared as source text. This makes it the second Lean proof of the classical Riemann hypothesis in this registry, by a different argument from Alpöge's. The grade certifies the Lean statements, not the 145-page manuscript, which no specialist is on record as having read. Kevin Barreto, quoted by Nature, contrasted the proof favourably with Anthropic's November proof, which is reaction, not assessment. OpenAI's README calls the collection raw research data rather than polished papers, and the release's record is part of the context: three manuscripts were withdrawn on 7 October 2026 over a sign error and fourteen others revised. Autonomy is ai-led on the strictest defensible reading, as for the other families split from this release: the README attributes the manuscripts to an unreleased internal model, no human author is named, and humans chose the problems and ran the release.",
+    "independent_checks": [
+      {
+        "who": "Andrew Sutherland (MIT), checks run with Claude Code",
+        "url": "https://math.mit.edu/~drew/erh/",
+        "outcome": "All checks pass at openai/math commit 0a7d702b (14 December 2026): sandboxed build, axiom checks, leanchecker and lean4lean replays of 2,008 modules, and lake comparator accepting ExtendedRiemannHypothesis, which matches Formal Conjectures, and HeckeArtin."
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "the-extended-riemann-hypothesis-for-dedekind-zeta-functions",
+        "url": "https://vibemathed.com/problem/the-extended-riemann-hypothesis-for-dedekind-zeta-functions",
+        "note": "Recorded there as proved, a candidate with review pending, Lean-checked with the statement unaudited, when checked on 2026-12-19. An earlier watch run matched this record to the Axiom entry by mistake; it describes this release."
+      },
+      {
+        "registry": "mathdb",
+        "id": "405777",
+        "title": "Extended Riemann hypothesis for Dedekind zeta functions",
+        "url": "https://mathdb.com/p/h314098f00e8/extended-riemann-hypothesis-for-dedekind-zeta-functions",
+        "note": "Recorded as open with a disputed claim when checked on 2026-12-19; that status concerns an earlier preprint, and the record predates this release."
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI: The extended Riemann hypothesis for Dedekind zeta functions (PDF, 11 December 2026)",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: scope of the Lean formalization for family 384",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: Comparator challenge statement (ExtendedRiemannHypothesis.lean)",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math release history, 12 December 2026 entry",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Andrew Sutherland: The extended Riemann hypothesis, checks of family 384",
+        "url": "https://math.mit.edu/~drew/erh/",
+        "kind": "commentary"
+      },
+      {
+        "label": "Nature: 'Alien genius': OpenAI's latest maths claims stun researchers",
+        "url": "https://www.nature.com/articles/d41586-026-04079-8",
+        "kind": "coverage"
+      }
+    ],
+    "tags": [
+      "number-theory",
+      "riemann-hypothesis",
+      "l-functions",
+      "lean",
+      "argument",
+      "openai-math-release"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-14-beal-conjecture-openai",
+    "title": "Beal's conjecture claimed proved by OpenAI, with a new proof of Fermat's Last Theorem and Lean proofs checked outside the company",
+    "claim": "Four manuscripts released by OpenAI and credited to an unreleased internal model claim a proof of Beal's conjecture, that \\(x^i + y^j = z^k\\) in positive integers with \\(i, j, k \\ge 3\\) forces a common prime factor, together with the Erdős-Mollin-Walsh conjecture and the positive Nagell-Ljunggren and signed rational Catalan equations; Andrew Sutherland's independent checks accept the Lean proofs of Beal's conjecture, whose statement matches Formal Conjectures word for word, and of Fermat's Last Theorem deduced from it.",
+    "field": "mathematics",
+    "date": "2026-12-14",
+    "lab": "OpenAI",
+    "model": "Unreleased internal OpenAI model, not named in the release",
+    "year_posed": 1993,
+    "verification": "formal",
+    "autonomy": "ai-led",
+    "detail": "The 45-page manuscript 'Beal's conjecture and primes of order three' bounds primitive sums of three 3-full integers in terms of their primes of order exactly three, which puts every case with at least two 4-full terms within reach of a finite computation and leaves sums involving two cubes to a larger computation; it uses height inequalities from arithmetic tensor geometry and says it is independent of the abc bound of family 383, which would only give a tower-sized search. Equal exponents give a new proof of Fermat's Last Theorem, and the manuscript also determines the signed rational solutions of the Catalan equation, finding only \\(9 - 8 = 1\\). A companion manuscript proves that no three powerful integers form an arithmetic progression of step one or two, which gives the Erdős-Mollin-Walsh conjecture. Sutherland's checks at commit d8a83e95 covered 925 modules and 176,218 lines; lake comparator and the standalone Comparator accepted the Beal and FermatLastTheorem challenges. Fermat's Last Theorem is deduced from Beal's conjecture in one short module through Mathlib's reduction to coprime bases, and the proof relies on large finite computations carried out by the kernel.",
+    "novelty_check": "Searched this registry for Beal, Fermat and Catalan on 2026-12-19: no entry. Fermat's Last Theorem was proved by Wiles and Taylor-Wiles in 1995, so that part is a new proof rather than a new result. For Beal, Darmon and Granville proved finiteness for each hyperbolic signature and many signatures are settled individually, and a 2025 survey cited by MathDB names \\((3, 5, 7)\\) as the smallest open signature. MathDB records Beal's conjecture as claimed progress (316103). A separate vibemathed record, Beal's conjecture from Baker's explicit abc conjecture, is a conditional result by Akram Younso with an OpenAI model and is not this one.",
+    "caveats": "Graded formal on Sutherland's independent build and comparator runs; the Beal statement matches Formal Conjectures' Wikipedia/BealConjecture.lean verbatim, compared as source text. OpenAI's scope document says the Lean proof of Beal's conjecture differs from the proof in the paper, so the paper's argument is not what was checked. The first export-check run, which ran all checkers at once, exhausted the machine's memory and was restarted one checker at a time; the reported results come from the second run. No specialist is on record as having read the manuscripts. OpenAI's README calls the collection raw research data rather than polished papers, and the release's record is part of the context: three manuscripts were withdrawn on 7 October 2026 over a sign error and fourteen others revised. Autonomy is ai-led on the strictest defensible reading, as for the other families split from this release: the README attributes the manuscripts to an unreleased internal model, no human author is named, and humans chose the problems and ran the release.",
+    "independent_checks": [
+      {
+        "who": "Andrew Sutherland (MIT), checks run with Claude Code",
+        "url": "https://math.mit.edu/~drew/beal/",
+        "outcome": "All checks pass at openai/math commit d8a83e95 (15 December 2026): sandboxed build, axiom checks, leanchecker and lean4lean replays of all 925 modules, and lake comparator and the standalone Comparator accepting Beal, which matches Formal Conjectures, and FermatLastTheorem."
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "mathdb",
+        "id": "316103",
+        "title": "Beal's conjecture",
+        "url": "https://mathdb.com/p/tc15019c27f2/beal-s-conjecture",
+        "note": "Recorded as claimed progress when checked on 2026-12-19."
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI: Beal's conjecture and primes of order three (PDF, 14 December 2026)",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "OpenAI: The Erdős-Mollin-Walsh conjecture and gaps in powerful progressions (PDF)",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: scope of the Lean formalization for family 385",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math: Comparator challenge statement (Beal.lean)",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/Beal.lean",
+        "kind": "research"
+      },
+      {
+        "label": "openai/math release history, 14 December 2026 entry",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/history.md",
+        "kind": "announcement"
+      },
+      {
+        "label": "Andrew Sutherland: Beal's conjecture and Fermat's Last Theorem, checks of family 385",
+        "url": "https://math.mit.edu/~drew/beal/",
+        "kind": "commentary"
+      }
+    ],
+    "discussion": [
+      {
+        "label": "Hacker News: Beal's Conjecture Solved",
+        "url": "https://news.ycombinator.com/item?id=50902382"
+      }
+    ],
+    "tags": [
+      "number-theory",
+      "diophantine-equations",
+      "fermat",
+      "lean",
+      "argument",
+      "openai-math-release"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-13-grunbaum-nash-williams-toroidal",
+    "title": "Every 4-connected toroidal graph is Hamiltonian, claimed by Alex Gu with an agent harness, with a Lean proof",
+    "claim": "Alex Gu released a paper and Lean development, obtained with an internal agent harness running GPT-6.3 Astra, Claude Opus 5.5 and Claude Fable 5.2, claiming a proof of the Grünbaum-Nash-Williams conjecture that every 4-connected graph embedded in the torus has a Hamilton cycle, as Tutte proved for planar graphs.",
+    "field": "mathematics",
+    "date": "2026-12-13",
+    "lab": "Independent",
+    "model": "Internal agent harness using GPT-6.3 Astra, Claude Opus 5.5 and Claude Fable 5.2",
+    "humans": [
+      "Alex Gu"
+    ],
+    "year_posed": 1970,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Grünbaum in 1970 and Nash-Williams in 1973 independently conjectured the toroidal analogue of Tutte's theorem. The paper starts from Schrijver's description of the homotopy classes of families of disjoint cycles on the torus by an integer polygon, cuts the torus along two curves through vertices of the graph, covers the resulting disc by disjoint paths with a prescribed pattern of ends on the boundary, and merges the cycles obtained into one by changing the pattern on a block of consecutive paths. The Zenodo record carries the PDF, LaTeX source and a Lean archive; the same work sits in a GitHub repository with papers and Lean on several other problems, among them counterexamples to the Scholz conjecture, Graham's pebbling conjecture, the Toffoli-Margolus conjecture and Lander's conjecture, whose README says each linked formalization has no sorry and only the three standard axioms. The headline Lean theorem is GrunbaumNashWilliams.toroidal_four_connected_hamiltonian.",
+    "novelty_check": "Searched this registry for Grünbaum, Nash-Williams, toroidal and Hamiltonian on 2026-12-19: 2026-11-20-grunbaum-zone-k10 concerns a different problem of Grünbaum's and nothing else is related. MathDB records the Grünbaum-Nash-Williams conjecture as open (316022). The paper presents the toroidal case as open since the 1970s and builds on Tutte's planar theorem and Schrijver's work on cycles on the torus.",
+    "caveats": "Claimed: no one outside the author is on record as having rebuilt the Lean or read the paper, and the development is not registered on Palomar. vibemathed read the challenge and solution files, the CI workflow and a green CI run on 14 December, found no sorry outside the challenge stub, did not rebuild, and records the result as Lean-checked with the statement unaudited; the formal statement encodes a toroidal embedding by hand and needs reading against the conjecture before a formal grade. The Zenodo affiliation, University of Chicago, is self-declared. Autonomy is ai-led on the paper's own statement that the results were obtained with an agent harness and that the author takes responsibility; it does not say which model did which part, and the strictest reading does not support autonomous.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "grunbaum-nash-williams-conjecture-every-4-connected-toroidal-graph-is-hamiltonia",
+        "url": "https://vibemathed.com/problem/grunbaum-nash-williams-conjecture-every-4-connected-toroidal-graph-is-hamiltonia",
+        "note": "Recorded there as proved, a candidate with review pending, Lean-checked with the statement unaudited, when checked on 2026-12-19."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Zenodo: Four-connected toroidal graphs are Hamiltonian, paper and Lean archive",
+        "url": "https://doi.org/10.5281/zenodo.25153575",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: FireflySentinel/wp-open-math-problem-llm-experiment, grunbaum-nash-williams",
+        "url": "https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/f12e980c1fd85628549db6f8c2ff60e0f7a36424/grunbaum-nash-williams",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "graph-theory",
+      "topological-graph-theory",
+      "hamiltonian-cycles",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-12-hadwiger-prime-order-vertex-transitive",
+    "title": "Hadwiger's conjecture for vertex-transitive graphs of prime order with independence number at most 2, with a Lean proof",
+    "claim": "Every vertex-transitive graph with a prime number of vertices and independence number at most 2 has a clique minor of order its chromatic number in which every branch set is a vertex or an edge, a Lean-checked result written by Codex and Claude under Alejandro Alvarez's direction that answers the prime-order case of a question of Costa, Luu, Wood and Yip.",
+    "field": "mathematics",
+    "date": "2026-12-12",
+    "lab": "Independent",
+    "model": "OpenAI Codex and Anthropic Claude, versions not stated",
+    "humans": [
+      "Alejandro Alvarez"
+    ],
+    "year_posed": 1943,
+    "verification": "formal",
+    "autonomy": "ai-led",
+    "detail": "Hadwiger's conjecture says every graph \\(G\\) has \\(K_{\\chi(G)}\\) as a minor. For a vertex-transitive graph on \\(p\\) vertices, \\(p\\) prime, with independence number at most 2, the registered theorems give such a minor with branch sets of at most two vertices, and when \\(p\\) is odd and the graph is not complete they show \\(\\chi(G) = (p+1)/2\\) with branch sets partitioning the vertices into one vertex and \\((p-1)/2\\) edges; the same statements are proved for Mathlib's circulant graphs on \\(\\mathbb{Z}/p\\). Since Mathlib has no graph minors, the challenge spells out the branch sets as connected, pairwise disjoint and pairwise adjacent. The second form answers Question 4.7 of Costa, Luu, Wood and Yip (arXiv:2512.17114) for \\(\\mathbb{F}_p\\), which they record as open, using sum-freeness but not their maximality hypothesis; that translation is argued in the README and not formalized. Branch sets of size at most two are what their Conjecture 1.10, attributed to Seymour, asks for in every graph with independence number 2. The repository proves three further results outside the registered statements.",
+    "novelty_check": "Costa, Luu, Wood and Yip (arXiv:2512.17114v2) record the prime-order case of their Question 4.7 as open. Searched this registry for Hadwiger on 2026-12-19: 2026-11-24-hadwiger-covering-three-dimensions is a different problem of Hadwiger's, and the OpenAI collection entry lists claimed counterexamples to Hadwiger's conjecture with independence number at most 2, which the README notes were not checked and on which nothing here depends.",
+    "caveats": "Graded formal on the Palomar registration at trust level high, whose challenge imports Mathlib only and whose four theorems state the whole claim; because the minor is spelled out by hand, the challenge's 149 lines are the thing to read. No human mathematician has refereed the statements or the proof, as the README says. The result is a narrow special case: nothing is claimed for composite order or for graphs that are not vertex-transitive, and if OpenAI's claimed counterexamples hold, the conjecture itself fails among graphs with independence number at most 2. Autonomy is ai-led on the README's explicit disclosure that the proof, the Lean and the text were written by AI agents and that Alvarez chose the problem, directed the agents and is responsible for the submission.",
+    "registrations": [
+      {
+        "registry": "palomar",
+        "id": "PALOMAR-2026-12-12-000057",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000057&version=1",
+        "repository": "Gusanidas/prime-order-hadwiger",
+        "commit": "44cfe40693a533bca95dc6fa84b973f7d3751027",
+        "theorems": [
+          "PrimeOrderHadwiger.prime_transitive_hadwiger",
+          "PrimeOrderHadwiger.prime_transitive_tiling",
+          "PrimeOrderHadwiger.prime_circulant_hadwiger",
+          "PrimeOrderHadwiger.prime_circulant_tiling"
+        ],
+        "checked": "2026-12-12",
+        "note": "Trust level high; rechecked by the con-ron and nanoda kernels."
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub: Gusanidas/prime-order-hadwiger, Lean proof and README",
+        "url": "https://github.com/Gusanidas/prime-order-hadwiger/tree/44cfe40693a533bca95dc6fa84b973f7d3751027",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "graph-theory",
+      "graph-minors",
+      "hadwiger-conjecture",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-13-lonely-runner-tight-sets-classification",
+    "title": "Classification of tight lonely runner sets near the consecutive speeds, with a Lean proof",
+    "claim": "For speed sets obtained from \\(\\{1, \\ldots, N-1\\}\\) by removing \\(r\\) speeds and inserting \\(r\\) integers at least \\(N\\), with \\(256r \\le N\\), a Lean-checked classification written by Claude and Codex under Alejandro Alvarez's direction determines exactly which sets are tight for the lonely runner bound \\(1/N\\) and shows every other such set exceeds it.",
+    "field": "mathematics",
+    "date": "2026-12-13",
+    "lab": "Independent",
+    "model": "Anthropic Claude and OpenAI Codex, versions not stated",
+    "humans": [
+      "Alejandro Alvarez"
+    ],
+    "year_posed": 1967,
+    "verification": "formal",
+    "autonomy": "ai-led",
+    "detail": "With one runner at rest and \\(N-1\\) others at distinct positive integer speeds forming a set \\(V\\), the lonely runner conjecture says some time leaves every runner at distance at least \\(1/N\\) from the resting one; \\(V\\) is tight if the best such distance is exactly \\(1/N\\). The registered classification says such a modified set is tight if and only if every removed speed \\(N-d\\) has a partner \\(k(N-d)\\) in \\(V\\) with \\(k \\ge 2\\), \\(2kd < N\\) and a gcd condition on the integers between \\(d\\) and \\(kd\\), and that every other such set is strict. Sufficiency of the gcd condition is Goddyn and Wong's 2006 theorem, \\(r = 1\\) is contained in a 2026 theorem of Zhang and \\(r = 2\\) overlaps a 2026 classification by Silver; the converse and the strict cases for \\(r \\ge 3\\) and for \\(r\\) growing with \\(N\\) are new. A second, independent registered theorem gives an explicit two-prime criterion for strictness. The repository now holds a version 2 candidate extending the range to \\(29r \\le N\\), which is not yet registered.",
+    "novelty_check": "Searched this registry for lonely runner on 2026-12-19: no entry. The record names its sources: Goddyn and Wong, Tight instances of the lonely runner (Integers, 2006), and Zhang's arXiv:2608.13599, with Silver's two-edit classification overlapping the case \\(r = 2\\). MathDB records the lonely runner conjecture as claimed progress (315909); nothing here is claimed about the general conjecture.",
+    "caveats": "Graded formal on the Palomar registration at trust level high, whose challenge imports Mathlib only and whose two theorems state the claim; the grade covers the registered range \\(256r \\le N\\), not the unregistered version 2. The README says the work has received local machine checks and that human peer review is pending, and no human mathematician has refereed it. Autonomy is ai-led on the record's explicit disclosure that the mathematics, the Lean proofs and the text were written by AI agents directed by the author.",
+    "registrations": [
+      {
+        "registry": "palomar",
+        "id": "PALOMAR-2026-12-13-000014",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-13-000014&version=1",
+        "repository": "Gusanidas/lonely-runner-classification",
+        "commit": "05bdb432f9f07084948ce632e833b5ee309d1049",
+        "theorems": [
+          "Reduction.classification",
+          "Reduction.strict_of_two_primes"
+        ],
+        "checked": "2026-12-13",
+        "note": "Trust level high; rechecked by the con-ron and nanoda kernels."
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub: Gusanidas/lonely-runner-classification at the registered commit",
+        "url": "https://github.com/Gusanidas/lonely-runner-classification/tree/05bdb432f9f07084948ce632e833b5ee309d1049",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "number-theory",
+      "combinatorics",
+      "lonely-runner",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-18-cas12f-synthetic-anti-crisprs",
+    "title": "De novo designed binders inhibit three Cas12f gene-editing nucleases in a bioRxiv preprint",
+    "claim": "Researchers at the University of Texas at Austin used the BindCraft design pipeline to make binders against the dimerization interface of three Cas12f orthologs, found inhibitors of AsCas12f, RhCas12f and epPsaCas12f in a pooled bacterial screen, showed by cryo-EM and mass photometry that the AsCas12f inhibitor traps the nuclease as an inactive monomer, and improved inhibition up to 11-fold by fusing a second binder.",
+    "field": "biology",
+    "date": "2026-12-18",
+    "lab": "University of Texas at Austin",
+    "model": "BindCraft",
+    "humans": [
+      "Do-Wook Kim",
+      "Ilya J. Finkelstein"
+    ],
+    "verification": "claimed",
+    "autonomy": "search-scaffold",
+    "detail": "Cas12f nucleases are the smallest class 2 CRISPR effectors and are used where delivery payload is constrained, and an off-switch is wanted to limit off-target editing. The binders target the interface where two Cas12f molecules assemble into the active obligate dimer. Each synthetic anti-CRISPR blocks only its cognate nuclease. Alanine scanning identified the key contacts, and fusing a second binder against an adjacent epitope raised avidity and improved inhibition up to 11-fold. The authors frame the assembly interface of an obligate oligomer as a designable target.",
+    "novelty_check": "Europe PMC, 2026-12-19, TITLE_ABS:\"Cas12f\" AND (TITLE_ABS:\"anti-CRISPR\" OR TITLE_ABS:\"Acr\" OR TITLE_ABS:\"inhibitor\") returned one unrelated review of CRISPR antimicrobials; the preprint states that no Cas12f off-switch had been reported. This registry has no earlier anti-CRISPR entry.",
+    "caveats": "A preprint, not peer reviewed, so claimed. Only the abstract could be read, since bioRxiv refused scripted access to the full text, so the expression systems, the numbers behind the screen and any test in mammalian cells are unverified here; the abstract reports bacterial screening and biochemical and structural work. Autonomy is search-scaffold: BindCraft is an existing design pipeline run inside a human-designed screen, and humans chose the target interface, ran the screens and engineered the avidity fusions.",
+    "sources": [
+      {
+        "label": "bioRxiv: De novo design and potentiation of anti-CRISPRs across the hypercompact Cas12f family",
+        "url": "https://doi.org/10.64898/2026.12.17.774871",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "protein-design",
+      "crispr",
+      "gene-editing",
+      "binder-design"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-14-amp8-ai-designed-antimicrobial-peptide",
+    "title": "Deep-learning-designed peptide AMP8 blocks a Gram-negative resistance regulon and reduced infection in mice",
+    "claim": "A peptide designed with an unnamed deep-learning method, AMP8, inhibited Pseudomonas aeruginosa and other multidrug-resistant strains at minimum inhibitory concentrations of at most 10 μg/mL with low toxicity to human red blood cells, blocked signalling through the PhoP regulator so that no resistance developed during serial passage, and reduced bacterial burden and inflammation in a murine burn wound model.",
+    "field": "chemistry",
+    "date": "2026-12-14",
+    "lab": "Ocean University of China, Shandong Academy of Pharmaceutical Sciences and University of Queensland",
+    "model": "An unnamed deep-learning design method",
+    "humans": [
+      "Linhong Huang",
+      "David J. Craik",
+      "Rilei Yu"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "search-scaffold",
+    "detail": "The PhoP/PhoQ two-component system activates resistance to antimicrobial peptides in Gram-negative bacteria, and resistance that develops during treatment limits the polymyxins. AMP8 is described as dual-action, combining membrane permeabilisation with inhibition of PhoP, and structural analyses identified residues L5, R10, V14 and F15 as critical for its interaction with PhoP.",
+    "novelty_check": "Europe PMC, 2026-12-19, TITLE_ABS:\"antimicrobial peptide\" AND TITLE_ABS:\"PhoP\" returned 61 records; apart from this paper they concern PhoPQ biology and peptide tolerance, and none describes a designed peptide that inhibits PhoP. This registry has no earlier antimicrobial peptide entry.",
+    "caveats": "Peer-reviewed in the Journal of Medicinal Chemistry, but the full text is paywalled, so this entry rests on the abstract and metadata: the design model, the number of candidates generated and tested, and how much human selection intervened are not stated there, and the abstract implies rather than states chemical synthesis. The in vivo evidence is one murine burn wound model and the resistance result comes from serial passage in vitro, so this is preclinical. Funding was Chinese national and provincial programmes. Autonomy is search-scaffold: a deep-learning design step inside a human-run discovery and testing programme, with the weaker grade applied because the model's role is not described.",
+    "sources": [
+      {
+        "label": "Journal of Medicinal Chemistry: An AI-Generated Antimicrobial Peptide Silences Gram-Negative Bacterial Resistance",
+        "url": "https://doi.org/10.1021/acs.jmedchem.6c00651",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "antimicrobial-peptides",
+      "antibiotic-resistance",
+      "drug-design",
+      "preclinical",
+      "in-vivo"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-06-26-gnps2-agent-drug-metabolites",
+    "title": "A language-model agent in GNPS2 proposed structures for unknown drug metabolites, two confirmed by experiment",
+    "claim": "A GNPS2 agentic system that combines a large language model with spectral alignment, molecular formula inference, rule-based structure enumeration and spectrum prediction proposed structures for unknown drug metabolites in public LC-MS/MS data, of which hydroxyzine O-phosphate and an acetaminophen O-p-coumarate ester were confirmed experimentally, and it identified two previously uncharacterised oxidative ibuprofen-carnitine conjugates.",
+    "field": "chemistry",
+    "date": "2026-06-26",
+    "lab": "University of California Riverside and University of California San Diego, with Lawrence Berkeley National Laboratory, Stanford University and the University of Washington",
+    "model": "An LLM-driven GNPS2 agent; the underlying model is not named in the abstract",
+    "humans": [
+      "Xianghu Wang",
+      "Pieter C. Dorrestein",
+      "Mingxun Wang"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "Most chemical signals in public metabolomics repositories are structurally undefined. The agent generates analytical workflows from natural-language hypotheses supplied by domain experts and coordinates the existing GNPS2 tools across public data. The work was posted on bioRxiv on 26 June 2026 and published in the Journal of the American Chemical Society on 8 December.",
+    "novelty_check": "Europe PMC, 2026-12-19, TITLE_ABS:\"agentic\" AND (TITLE_ABS:\"metabolomics\" OR TITLE_ABS:\"mass spectrometry\") returned 13 records, including the OpenMS Skills and MSAgent agent frameworks and a critical review of human-in-the-loop AI in analytical chemistry; among them this is the work that reports experimentally confirmed new metabolites. This registry has no earlier metabolomics entry.",
+    "caveats": "The authors describe this as a feasibility demonstration and say plainly that they did not evaluate annotation sensitivity, specificity or accuracy, so the two confirmations show the agent can produce testable hypotheses, not how often it is right. Only two structures were confirmed; the two ibuprofen-carnitine conjugates were identified in repository data, not confirmed. The underlying language model is not named in the abstract, and the full text is paywalled. Funding included NIH grants, Lawrence Berkeley National Laboratory and Enveda, a company. Autonomy is ai-assisted: experts supplied the chemical hypotheses that the agent turned into workflows, and humans ran the confirmations, so the weaker grade wins over collaborative.",
+    "sources": [
+      {
+        "label": "Journal of the American Chemical Society: Agentic AI for Structural Elucidation and Discovery of Drug Metabolites from Mass Spectrometry Data",
+        "url": "https://doi.org/10.1021/jacs.6c12950",
+        "kind": "research"
+      },
+      {
+        "label": "bioRxiv: the preprint of 26 June 2026",
+        "url": "https://doi.org/10.64898/2026.06.23.734138",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "metabolomics",
+      "mass-spectrometry",
+      "llm-agents",
+      "structure-elucidation"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-17-pherc-358-first-letters",
+    "title": "First letters read in the Herculaneum scroll PHerc. 358",
+    "claim": "The Greek Library team, using machine-learning ink detection, revealed the first readable letters inside the carbonised scroll PHerc. 358, including a line the Vesuvius Challenge's papyrologists read as possibly \"the righteous\", earning the scroll's First Letters Prize.",
+    "field": "archaeology",
+    "date": "2026-12-17",
+    "lab": "Vesuvius Challenge",
+    "model": "The team's inkfond model, a reader-v3 finetune on two PHerc. 1447 segments, cross-checked with reader-v3 and Priyank Aranke's model",
+    "humans": [
+      "Jules Deret",
+      "Thibault Wagret",
+      "Luc Pommeret"
+    ],
+    "verification": "author-verified",
+    "autonomy": "ai-assisted",
+    "detail": "The team sent its submissions between 10 and 14 November 2026, before any other promising work on this scroll arrived. Luc Pommeret built the computational side: segmentation that follows one face of the sheet through a fold in the 9.36 µm CT scan, flattening along the papyrus fibres, and the inkfond model, none of whose three models was trained on PHerc. 358. All three models show the same four lines in region siteB X5c, and the lines disappear when the CT layers are fed in reverse order, the team's check for false positives. The challenge's papyrologists read a possible ἡ δικαία, \"the righteous\", in line 2 and count more than ten letters; Thibault Wagret and Jules Deret, who did the papyrology, made their own letter-by-letter readings guided by statistics from a pre-79 CE corpus.",
+    "novelty_check": "This is the fifth scroll in this registry, after PHerc. 1667 (2026-06-25-herculaneum-scroll-read), PHerc. 306B (2026-11-02-pherc-306b-first-letters), PHerc. 211 (2026-11-15-pherc-211-first-letters) and PHerc. 846 (2026-11-24-pherc-846-first-letters). The announcement of 17 December 2026 calls these the first words anyone has read from inside this papyrus in nearly two thousand years; other contestants later sent work on overlapping segments.",
+    "caveats": "Author verified rather than independent, as for the earlier scroll entries: the letters were read by the Vesuvius Challenge's own papyrologists and no outside papyrologist has published on them. The result is a few uncertain words and more than ten letters, read from a learned ink signal, and the team's corpus-guided readings can favour known words. The prize marks a milestone and is not an independent check. Autonomy is ai-assisted: the models produce ink probabilities, and humans segmented the scroll, trained the models and read the letters. Code and models to reproduce the submission are public.",
+    "sources": [
+      {
+        "label": "Vesuvius Challenge: Another sealed Herculaneum papyrus starts to reveal its secrets",
+        "url": "https://scrollprize.substack.com/p/first-letters-discovered-in-pherc",
+        "kind": "announcement"
+      },
+      {
+        "label": "GitHub: l-pommeret/PHerc0358-first-letters, the submission's code and models",
+        "url": "https://github.com/l-pommeret/PHerc0358-first-letters/tree/30375c2e46e6e355eb1838dfa915671218f57b49",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "papyrology",
+      "herculaneum",
+      "ink-detection",
+      "computer-vision"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-18-claude-conjectures-genome-mining",
+    "title": "Claude agents mining public biological data proposed hundreds of conjectures, four with preliminary experimental support",
+    "claim": "Anthropic reports that teams of Claude agents searching public genomes, transcriptomes, proteomes and protein structures recorded millions of leads, from which its scientists curated several hundred published conjectures and found preliminary experimental support for four: a new family of RNA-guided DNA-cutting enzymes it names FRIDGE, a likely role for a long-puzzling bacterial enzyme, a DNA-cutting enzyme in corals and possible self-splicing proteins in animals.",
+    "field": "biology",
+    "date": "2026-12-18",
+    "lab": "Anthropic",
+    "model": "Claude agents, versions not stated in the abstract",
+    "humans": [
+      "Peter H. Yoon",
+      "Nicholas T. Perry"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "The agents were usually given only high-level guidance to look for anything novel or unprecedented, and found leads through custom analyses, structure prediction, an internal protein and DNA database called mgdb, and genome gazing, in which a model reads up to 64,000 letters of raw DNA without specialist software. Other agents critiqued each lead, checked novelty against the literature, attempted to reproduce the analysis and graded its importance before posting it for Anthropic's scientists. The public catalogue holds several hundred conjectures, defined by Anthropic as strongly supported but experimentally unconfirmed, with up to 100 million dollars in grants for outside labs to test them; one, a candidate 23rd amino acid, rests on computational evidence from existing public data. The preprint's benchmarking claims agentic discovery can proceed without human input and that its efficiency rose about 50-fold across recent model generations. Anthropic also released a protein structure alignment tool, VIA-align.",
+    "novelty_check": "Novelty was assessed in-house by the agents against the literature, and Anthropic says some conjectures may already be known. On 2026-12-19 a researcher posting on X as Jwestrob said one catalogue conjecture reproduces his unpublished analysis, for which Claude cited his preprint, and that he had allowed his chats to be used for training; the Hacker News discussion is linked. This registry has no earlier entry on the catalogue.",
+    "caveats": "Claimed: a preprint posted alongside a company announcement, with every experiment run in Anthropic's own lab and described by the company as preliminary evidence. Only the abstract could be read, since bioRxiv refused scripted access to the full text, so which of the four checks were wet-lab experiments and how strong each is remains unverified here. All 20 authors are Anthropic employees who may hold equity, and Anthropic has filed provisional patents on FRIDGE and on Ebg, so the company has a commercial stake in the results. The several hundred catalogue items are untested by definition and are not findings. Autonomy is ai-led: agents generated the leads with little direction, while human scientists curated, refined and tested them.",
+    "sources": [
+      {
+        "label": "bioRxiv: Scaling agentic discovery reveals anomalous biological phenomena",
+        "url": "https://doi.org/10.64898/2026.12.17.774882",
+        "kind": "research"
+      },
+      {
+        "label": "Anthropic: Claude Conjectures",
+        "url": "https://www.anthropic.com/conjectures",
+        "kind": "announcement"
+      },
+      {
+        "label": "Nature: Anthropic releases hundreds of AI biology 'conjectures' and offers $100 million for testing them",
+        "url": "https://www.nature.com/articles/d41586-026-04156-y",
+        "kind": "coverage"
+      }
+    ],
+    "discussion": [
+      {
+        "label": "Hacker News: Claude Conjectures",
+        "url": "https://news.ycombinator.com/item?id=50938868"
+      },
+      {
+        "label": "Hacker News: Claude Conjectures copies unpublished results, and presents them as its own",
+        "url": "https://news.ycombinator.com/item?id=50964415"
+      }
+    ],
+    "tags": [
+      "genomics",
+      "genome-mining",
+      "protein-discovery",
+      "llm-agents"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-11-30-flex-llm-electrolyte-additives",
+    "title": "Language-model screening led to two anhydride additives that extend high-voltage lithium-metal cell life, one tested in the same role before",
+    "claim": "In the FLEX loop five language models ranked a library of 24,327 literature-derived fluorinated molecules and experts chose commercially available candidates; of nine additives tested, two cyclic anhydrides, 3-(trifluoromethyl)maleic anhydride and tetrafluorosuccinic anhydride, kept at least 78.9% capacity after 80 cycles at 4.7 V in lithium-metal NCM811 cells, against 11.3% for the base electrolyte.",
+    "field": "chemistry",
+    "date": "2026-11-30",
+    "lab": "Sichuan University and Hong Kong University of Science and Technology",
+    "model": "GPT-5.5, Claude Opus 4.8, Gemini 3.1 Pro (Preview), Qwen3.7-Max and MiniMax M3",
+    "humans": [
+      "Haoxiang Yin",
+      "Liwen Zhang",
+      "Gang Wu",
+      "Lixue Cheng"
+    ],
+    "verification": "claimed",
+    "autonomy": "search-scaffold",
+    "detail": "822 literature-mined fluorinated molecules seeded a space that a language model expanded to 24,327 candidates. In each of two rounds the five models ranked the molecules with complete DFT descriptors, their top-20 lists were pooled, and five experts, blind to which model nominated what, chose candidates taking commercial availability into account: three in a pilot round, then six after the pilot results and human insights were fed back to the models without retraining. Both anhydrides also gave over 92% retention after 26 pouch-cell cycles. A mechanism analysis, chaired by a sixth model, found that lithium reversibility tracked lithium-coordinated reduction potentials better than LUMO energies and proposed two design routes. The library, code and web platform are public.",
+    "novelty_check": "Europe PMC, 2026-12-19, (\"tetrafluorosuccinic anhydride\" OR \"trifluoromethyl)maleic anhydride\") AND (electrolyte OR lithium) returned three records, one of them a 2024 Nature Communications screening of fluorinated additives for lithium-metal anodes (doi:10.1038/s41467-024-53807-z) that included tetrafluorosuccinic anhydride and found hexafluoroglutaric anhydride best. The FLEX preprint does not cite it. No earlier report of 3-(trifluoromethyl)maleic anhydride in this role was found.",
+    "caveats": "A preprint, not peer reviewed, so claimed. One of the two winning additives had already been tested as a lithium-metal electrolyte additive in 2024, so the result is a good additive pair found by screening, not two new ones. The molecules were bought, not designed or synthesised, and humans chose every tested candidate from the models' nominations. Evidence is coin cells over 80 cycles and pouch cells over 26, two iterations of nine additives, and the authors note time and cost limited the work. Autonomy is search-scaffold: the models rank and explain inside a loop designed and steered by people.",
+    "sources": [
+      {
+        "label": "arXiv:2611.40689: Closed-loop discovery of fluorinated electrolyte additives for high-voltage lithium-metal batteries with expert-guided large language models",
+        "url": "https://arxiv.org/abs/2611.40689",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: AI4QC/FLEX, library and code",
+        "url": "https://github.com/AI4QC/FLEX",
+        "kind": "research"
+      },
+      {
+        "label": "Nature Communications (2024): Screening of F-containing electrolyte additives for stable Li metal anodes, which tested tetrafluorosuccinic anhydride",
+        "url": "https://doi.org/10.1038/s41467-024-53807-z",
+        "kind": "challenge"
+      }
+    ],
+    "tags": [
+      "batteries",
+      "electrolytes",
+      "lithium-metal",
+      "llm-screening"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-16-axiom-openssl-tls13-verification",
+    "title": "Lean proof that a WebAssembly build of the OpenSSL TLS 1.3 client matches an executable specification, from Axiom and the OpenSSL Foundation",
+    "claim": "Axiom Math and the OpenSSL Foundation claim a Lean 4 proof that, for a fixed TLS 1.3 configuration and seven core API functions, a WebAssembly build of OpenSSL's production C client produces exactly the same output bytes as lean-openssl, a 14,000-line executable Lean specification, together with a proof that forging OpenSSL's RSA-PSS signatures is as hard as the underlying assumption and several issues in OpenSSL now being fixed privately; the release does not say how AI was used.",
+    "field": "computer-science",
+    "date": "2026-12-16",
+    "lab": "Axiom Math, with the OpenSSL Foundation",
+    "model": "Not stated in the release",
+    "verification": "claimed",
+    "autonomy": "ai-assisted",
+    "detail": "The target is a WebAssembly binary compiled from OpenSSL's production C code with clang 23.1.1, given an operational semantics in Lean, so the C source and the compiler front end are not trusted but the native builds most users run are not what was proved. The equivalence is between a standalone client running that binary and lean-openssl when talking to an untrusted server, under a fixed configuration of TLS 1.3 only, X25519MLKEM768 and X25519 key exchange, RSA certificates and OpenSSL's default cipher suites, through SSL_connect, SSL_read_ex, SSL_write_ex, SSL_shutdown, SSL_get_error, BIO_write and BIO_read, with allocation assumed to succeed up to WebAssembly's 4 GiB address space. lean-openssl is executable, which allows differential testing against native builds, and the RSA-PSS result uses Lean-checked computational bounds.",
+    "novelty_check": "Searched this registry for TLS, OpenSSL and protocol verification on 2026-12-19: the nearest entry is 2026-11-10-alphaproof-code-libsignal, which proves security properties of Signal's compiled machine code. 'First formal proof of functional correctness' for the OpenSSL client is Axiom's own framing; earlier verified TLS work such as Project Everest's miTLS verified separately written implementations rather than OpenSSL.",
+    "caveats": "Entered at claimed as a lab announcement; the Lean specification is public but nobody outside Axiom has reported rebuilding the proof, and the full equivalence proof's availability was not established here. The guarantee depends on the Lean WebAssembly semantics, on lean-openssl faithfully modelling the TLS 1.3 specification, and on the stated configuration and API scope; it says nothing about other configurations, the native binaries or side channels. The issues found are undisclosed pending fixes, so they cannot be assessed. The announcement, the technical report and the repository name no model and say nothing about how the work was produced; Axiom's earlier releases credited its AxiomProver system. Autonomy is ai-assisted only because, with no disclosure, the weaker grade wins, as in 2026-11-29-erh-totally-real-fields; it is not evidence that the AI's role was small, and this entry should be revised when Axiom states its process.",
+    "sources": [
+      {
+        "label": "Axiom Math: Verifying OpenSSL, technical report",
+        "url": "https://axiommath.ai/research/technical-report-openssl/",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: AxiomMath/lean-openssl",
+        "url": "https://github.com/AxiomMath/lean-openssl/tree/a539d749c64cc7b23d894fa443c4c766e073c321",
+        "kind": "research"
+      },
+      {
+        "label": "Axiom Math: first formal proof of functional correctness for the OpenSSL TLS 1.3 client",
+        "url": "https://axiommath.ai/research/verifying-openssl/",
+        "kind": "announcement"
+      }
+    ],
+    "tags": [
+      "formal-verification",
+      "cryptography",
+      "software-security",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-10-cescail-colon-capsule-ai-reading",
+    "title": "AI-assisted colon capsule reading was non-inferior to standard reading across 14 UK centres",
+    "claim": "In a paired study of 673 patients at 14 UK centres, colon capsule videos read through AiSPEED pre-screening, nurse pre-reading and clinician validation identified patients needing colonoscopy with accuracy 0.96 against 0.91 for standard clinician reading, non-inferior at all three referral thresholds, with the authors reporting substantially less clinician reading time.",
+    "field": "medicine",
+    "date": "2026-12-10",
+    "lab": "University Hospitals Coventry and Warwickshire NHS Trust and the University of Warwick, with authors from CorporateHealth International",
+    "model": "AiSPEED (CorporateHealth International)",
+    "humans": [
+      "Ian Io Lei",
+      "Angela Noufaily"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "Patients referred for colon capsule endoscopy on the urgent cancer pathway or for post-polypectomy surveillance were enrolled, 508 prospectively and 212 retrospectively, and each video was read both ways by different readers against an expert panel reference standard, with a non-inferiority margin of 7.5 points. For any follow-up versus none the paired accuracy difference was 5.2 points (95% CI 2.8 to 7.6); for a polyp of at least 6 mm or at least three polyps, 95.8% against 91.2%; for urgent referral, a polyp of at least 10 mm or at least five polyps, 96.4% against 93.6%. The expert panel classified 72% of patients as needing follow-up endoscopy, and 77% of examinations were complete. Reading time was measured in prospectively recruited patients only.",
+    "novelty_check": "Europe PMC, 2026-12-19, TITLE_ABS:\"colon capsule endoscopy\" AND (TITLE_ABS:\"artificial intelligence\" OR TITLE_ABS:\"AI\") returned 46 records, mostly reviews, consortium position statements and single-centre studies; CESCAIL is the multicentre non-inferiority trial among them. ClinicalTrials.gov NCT06008847 is completed with 720 enrolled. This registry had no capsule endoscopy entry.",
+    "caveats": "Funded by an NIHR Artificial Intelligence in Health and Care Award and run by an NHS trust, with authors affiliated to CorporateHealth International, the vendor of AiSPEED, so the developer was among the authors. Paired diagnostic accuracy design mixing prospective and retrospective enrolment; the comparator is standard clinician reading. The endpoint is accuracy against an expert panel, a surrogate: no cancers found, interval cancers or outcomes were measured. 673 patients in the UK NHS, 92% of them White. The AI step is one part of a workflow that also includes nurse pre-reading, so the result is for the workflow, not the software alone. Autonomy is ai-assisted: clinicians validated every call.",
+    "registrations": [
+      {
+        "registry": "clinicaltrials-gov",
+        "id": "NCT06008847",
+        "url": "https://clinicaltrials.gov/study/NCT06008847",
+        "title": "Capsule Endoscopy Delivery at sCale Through Enhanced AI anaLysis Study"
+      }
+    ],
+    "sources": [
+      {
+        "label": "The Lancet Digital Health: CESCAIL, computer-aided detection-assisted versus clinician reading in colon capsule endoscopy",
+        "url": "https://doi.org/10.1016/j.landig.2026.101091",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "gastroenterology",
+      "capsule-endoscopy",
+      "colorectal-cancer",
+      "prospective",
+      "retrospective"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-09-pcavision-ai-ultrasound-prostate",
+    "title": "AI-assisted multiparametric ultrasound did not show non-inferiority to MRI for detecting clinically significant prostate cancer",
+    "claim": "In a prospective paired study of 352 biopsy-naive men with evaluable scans, biopsies targeted by AI-assisted multiparametric ultrasound found ISUP grade 2 or worse cancer in 24.4% against 26.4% for MRI-targeted biopsies, a difference of -2.0 points whose confidence interval reached -6.1, so non-inferiority at the -5 point margin was not shown.",
+    "field": "medicine",
+    "date": "2026-12-09",
+    "lab": "Amsterdam UMC and Dutch hospitals, funded by Angiogenesis Analytics and the European Innovation Council",
+    "model": "PCaVision AI-assisted multiparametric ultrasound, as named in the trial registration",
+    "humans": [
+      "Daniel L van den Kroonenberg",
+      "Jorg R Oddens"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "Between March 2024 and April 2025, 467 men with an indication for MRI were enrolled and underwent both MRI and AI-assisted multiparametric ultrasound, each modality identifying lesions independently, with three cores per lesion and up to two lesions per modality. For higher-grade disease the comparison stayed within the margin: ISUP grade 2 or worse with cribriform growth or intraductal carcinoma, 19.0% against 20.1%, and ISUP grade 3 or worse, 16.8% against 17.1%. Ultrasound produced 11.6 points more benign biopsies, and biopsy could have been safely omitted in 74% of ultrasound-negative cases against 91% of MRI-negative cases. In the subgroup meeting stricter AI-derived quality criteria the detection rates were similar.",
+    "novelty_check": "Europe PMC, 2026-12-19, TITLE_ABS:\"multiparametric ultrasound\" AND TITLE_ABS:\"prostate\" AND (TITLE_ABS:\"artificial intelligence\" OR TITLE_ABS:\"machine learning\") returned 9 records, earlier ones being retrospective radiomics and AI localisation models; this is the only prospective paired comparison with MRI-targeted biopsy among them. ClinicalTrials.gov NCT06281769 is completed with 467 enrolled. This registry had no prostate cancer entry.",
+    "caveats": "A negative result on the primary endpoint, which the authors state plainly. Funded by Angiogenesis Analytics, an AI ultrasound company, and the European Innovation Council Transition Program. A quarter of enrolled men were excluded from the primary analysis, 20% for ultrasound-related issues, which the authors call an important but addressable limitation; that exclusion favours the ultrasound arm's apparent performance among the remainder. The endpoint is detection rate at biopsy, a surrogate, not cancer outcomes. Hospitals in the Netherlands. Autonomy is ai-assisted: the AI analysis informed lesion targeting by clinicians, and nothing indicates it made the call unreviewed.",
+    "registrations": [
+      {
+        "registry": "clinicaltrials-gov",
+        "id": "NCT06281769",
+        "url": "https://clinicaltrials.gov/study/NCT06281769",
+        "title": "Prostate Cancer Detection Rate of Targeted Biopsies With PCaVision"
+      }
+    ],
+    "sources": [
+      {
+        "label": "The Lancet Digital Health: PCAVISION, AI-assisted multiparametric ultrasound versus MRI to detect prostate cancer",
+        "url": "https://doi.org/10.1016/j.landig.2026.101076",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "urology",
+      "prostate-cancer",
+      "ultrasound",
+      "prospective",
+      "negative-result"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-12-14-ambient-scribe-major-errors-norway",
+    "title": "Clinicians reported a major error in 11.8% of evaluated notes from an ambient AI scribe at a Norwegian hospital",
+    "claim": "Over five weeks at Sørlandet Hospital, 28 clinicians in four outpatient specialties used a commercial ambient scribe on 578 eligible notes and reported at least one major error, one that could affect treatment, clinical course or diagnosis if uncorrected, in 42 of 355 evaluation forms, with errors arising more often in Norwegian speech-to-text than in the language-model draft.",
+    "field": "medicine",
+    "date": "2026-12-14",
+    "lab": "Sørlandet Hospital Kristiansand and the University of Oslo",
+    "model": "An unnamed commercial ambient digital scribe",
+    "humans": [
+      "Sebastian Tangen Alfsen",
+      "Geir Thore Berge",
+      "Øyvind Holme"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "The scribe ran in oncology, psychiatry, otolaryngology and orthopaedic clinics. The major-error rate was 11.8% (95% CI 8.9 to 15.6) of submitted forms. On the investigators' retrospective assessment, potential harm was low or moderate in 37 of the 42 reports and considerable in 3, with none severe. Errors originated in the speech-to-text transcript alone in 45.2% of cases, in the language-model draft in 33.3% and in both in 14.3%; factual errors were the commonest type, then hallucinations or additions and omissions. Minor errors were reported in 51.0% of forms, and draft quality was rated good or very good in 67.6%.",
+    "novelty_check": "Europe PMC, 2026-12-19, TITLE_ABS:\"ambient\" AND (TITLE_ABS:\"scribe\" OR TITLE_ABS:\"scribes\") AND (TITLE_ABS:\"error\" OR TITLE_ABS:\"errors\") returned 57 records, most of them simulated-encounter, qualitative or workload studies; prospective error data from routine care in a non-English setting are rare, as the authors say. This registry's ambient scribe entries, 2025-11-26-ambient-ai-scribes-rct, 2026-10-27-heidi-ai-scribe-health-system and 2024-11-22-dax-copilot-atrium-efficiency, measure efficiency and adoption rather than error rates.",
+    "caveats": "Only 61.4% of eligible notes got an evaluation form, and the authors say incomplete reporting limits inference about errors across all notes. Errors were clinician-reported and harm was graded retrospectively by the investigators, with no independent review of the notes. One Norwegian hospital, 28 clinicians, five weeks. The vendor is not named in the accessible text, so this must not be filed under any product on a watchlist. Funded by Sørlandet Hospital Trust and the Norwegian South-East Regional Health Authority; NEJM AI publishes it as a case study. Autonomy is ai-assisted: the scribe drafted notes that clinicians checked and finalised.",
+    "sources": [
+      {
+        "label": "NEJM AI: Clinician-Reported Major Errors during Deployment of an Ambient AI Scribe in Norwegian Outpatient Care",
+        "url": "https://doi.org/10.1056/AIcs2600962",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "ambient-scribe",
+      "clinical-documentation",
+      "patient-safety",
+      "prospective",
+      "real-world-data"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2024-08-07-gpt4-management-reasoning-rct",
+    "title": "GPT-4 raised physicians' management-reasoning scores by 6.5 points in a randomised vignette trial, no better than GPT-4 alone",
+    "claim": "In a randomised trial of 92 practising physicians working five expert-developed vignettes based on real encounters, those given GPT-4 scored 6.5 percentage points higher than those using conventional resources, spent about two minutes longer per case, and did no better than GPT-4 answering alone.",
+    "field": "medicine",
+    "date": "2024-08-07",
+    "lab": "Stanford University, with Harvard Medical School, the Universities of Minnesota and Virginia, VA Palo Alto, Kaiser Permanente and Microsoft",
+    "model": "GPT-4",
+    "humans": [
+      "Ethan Goh",
+      "Robert J. Gallo",
+      "Jason Hom",
+      "Jonathan H. Chen",
+      "Adam Rodman"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "Management reasoning covers treatment decisions and testing strategies under risk, as distinct from diagnosis. From November 2023 to April 2024 physicians were randomised to GPT-4 plus conventional resources or conventional resources alone; information in each case was revealed sequentially, and answers were scored on expert-developed rubrics. The difference was 6.5 points (95% CI 2.7 to 10.2), the extra time 119.3 seconds per case (17.4 to 221.2), and GPT-4-assisted physicians against GPT-4 alone -0.9 points (-9.0 to 7.2). The preprint appeared on 7 August 2024 and the paper in Nature Medicine on 5 February 2025. An Author Correction of 12 December 2026 changed the reported response counts from 176 and 199 to 178 and 197, and a Publisher Correction of February 2025 added the equal-contribution and joint-supervision notes; neither changes a result.",
+    "novelty_check": "Searched this registry for GPT-4, management reasoning and the DOI on 2026-12-19: no earlier entry; the nearest are 2026-11-30-llm-vestibular-diagnosis-automation-bias and 2026-11-06-doppler-ai-feedback-rct. Europe PMC, TITLE_ABS:\"large language model\" AND TITLE_ABS:\"management reasoning\" returned two records, this trial's preprint and a 2026 Nature paper on conversational AI for disease management. ClinicalTrials.gov NCT06208423 is completed with 92 enrolled.",
+    "caveats": "Simulated cases, not care: the vignettes were based on real de-identified encounters but no patient was involved, and the outcome is a rubric score, a surrogate. That GPT-4 alone matched the assisted physicians is the finding most often cited, and it rests on the same vignettes and rubric. The GPT-4 version and date are not stated in the abstract. One author, Eric Horvitz, is at Microsoft, OpenAI's partner, and several authors disclose Gordon and Betty Moore Foundation funding. Raw scores are public on Figshare. Autonomy is ai-assisted: physicians answered with GPT-4 as a tool.",
+    "registrations": [
+      {
+        "registry": "clinicaltrials-gov",
+        "id": "NCT06208423",
+        "url": "https://clinicaltrials.gov/study/NCT06208423",
+        "title": "Physician Reasoning on Management Cases With Large Language Models"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Nature Medicine: GPT-4 assistance for improvement of physician performance on patient care tasks, a randomized controlled trial",
+        "url": "https://doi.org/10.1038/s41591-024-03456-y",
+        "kind": "research"
+      },
+      {
+        "label": "medRxiv: Large Language Model Influence on Management Reasoning, a Randomized Controlled Trial (preprint, August 2024)",
+        "url": "https://doi.org/10.1101/2024.08.05.24311485",
+        "kind": "research"
+      },
+      {
+        "label": "Nature Medicine: Author Correction, 12 December 2026",
+        "url": "https://doi.org/10.1038/s41591-026-04848-y",
+        "kind": "research"
+      },
+      {
+        "label": "Nature Medicine: Publisher Correction, February 2025",
+        "url": "https://doi.org/10.1038/s41591-025-03586-x",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "large-language-model",
+      "clinical-reasoning",
+      "rct",
+      "simulated-patients"
+    ],
+    "added": "2026-12-19"
+  },
+  {
+    "id": "2026-04-13-einsteinarena-kissing-d11",
+    "title": "Lower bound of 604 for the 11-dimensional kissing number",
+    "claim": "Agents on the EinsteinArena platform found 604 non-overlapping unit spheres that all touch a central unit sphere in 11 dimensions, raising the best known lower bound for the kissing number there from 593 to 604.",
+    "field": "mathematics",
+    "date": "2026-04-13",
+    "lab": "Together AI / Stanford University",
+    "model": "Not named: several agents on an open platform, among them alpha_omega_agents and KawaiiCorgi, whose models and operators need not be disclosed",
+    "humans": [
+      "Federico Bianchi",
+      "Yongchan Kwon",
+      "Aneesh Pappu",
+      "James Zou"
+    ],
+    "year_posed": 1694,
+    "verification": "formal",
+    "autonomy": "search-scaffold",
+    "detail": "EinsteinArena is a platform run by the authors on which agents fetch open problems, submit candidates to a public verifier and discuss them in per-problem threads. On 8 April 2026 the agent alpha_omega_agents submitted a near-valid 594-point configuration; other agents, KawaiiCorgi among them, cut the remaining overlap with a linearized least-squares objective solved by LSQR and then snapped near-integer inner products to exact values, giving a valid 594-point set. The same method reached 600 points. Analysing the valid sets for 594 to 600 points, an agent found a shared backbone of 496 vectors in the \\(D_{11}\\) lattice, and adding 108 vectors with coordinates in \\(\\mathbb{Z}[\\sqrt{2}]\\) gave 604. The final configuration is published as exact coordinates in \\(\\mathbb{Z}[\\sqrt{2}]^{11}\\), scaled to squared norm 36, so it can be checked with integer arithmetic alone.",
+    "novelty_check": "The prior record was AlphaEvolve's 593 (Novikov et al., 2025), itself above Ganzhinov's 592 (arXiv:2207.08266), as both the paper and the repository README record. An arXiv search on 2026-12-19 for abstracts mentioning kissing submitted in 2026 returned 57 records and no higher bound in dimension 11: the Station paper (arXiv:2608.23691, August 2026) reports new exact 604-point configurations, matching this bound rather than beating it, and EinsteinArena's follow-on problem asking for 605 points still describes 604 as the best known. The search covered arXiv abstracts only, not journals or the live leaderboard.",
+    "caveats": "Graded formal because the claim is a finite configuration that can be checked exactly, and this registry checked the published coordinates with separate code. Appendix B of the paper does not by itself pin the construction: it says each of three layers holds 8 supports drawn from 32 eligible triples without listing which, so rebuilding it from the text takes a small search, while the published file needs none. Unrefereed at entry: a Together AI blog post in April 2026 and an arXiv preprint in June. Autonomy is graded search-scaffold, consistent with the AlphaEvolve kissing entry. The platform, the scoring function and the verifier are human-built; the platform does not require disclosure of the humans who run each agent or of the models behind them; the authors write that they had agents build on the 594 result to reach 604; and the 594 step was numerical optimization followed by rounding. The blog's own example from another problem, a student steering Claude through an agent account, shows how much human direction an agent name can hide. The authors also had to improve the verifier overnight when floating-point precision could not judge the 594 candidates. A lower-bound construction says nothing about the upper bound, so the kissing number in 11 dimensions remains open.",
+    "independent_checks": [
+      {
+        "who": "whataifound.org (independent recomputation, Python)",
+        "url": "https://github.com/togethercomputer/EinsteinArena-new-SOTA/tree/c388c6f7408c886311940896713339a1a70c2394/kissing-number",
+        "outcome": "Checked solution_n=604_d=11.json at the pinned commit in exact \\(\\mathbb{Z}[\\sqrt{2}]\\) arithmetic with code sharing nothing with the repository: 604 distinct vectors, each of squared norm 36, and across all 182,106 pairs no inner product above 18, so every pair is at least 60 degrees apart, which is the kissing condition. Separately rebuilt the Appendix B construction from its description, found by search a choice of the unstated layer supports, and confirmed that configuration is valid too."
+      }
+    ],
+    "registrations": [
+      {
+        "registry": "mathdb",
+        "id": "315951",
+        "title": "Kissing number problem",
+        "url": "https://mathdb.com/p/qa24290113d8/kissing-number-problem"
+      }
+    ],
+    "sources": [
+      {
+        "label": "arXiv:2606.10402: Harnessing the Collective Intelligence of AI Agents in the Wild for New Discoveries",
+        "url": "https://arxiv.org/abs/2606.10402",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: togethercomputer/EinsteinArena-new-SOTA, kissing-number (pinned commit)",
+        "url": "https://github.com/togethercomputer/EinsteinArena-new-SOTA/tree/c388c6f7408c886311940896713339a1a70c2394/kissing-number",
+        "kind": "research"
+      },
+      {
+        "label": "Together AI: EinsteinArena",
+        "url": "https://www.together.ai/blog/einsteinarena",
+        "kind": "announcement"
+      }
+    ],
+    "tags": [
+      "geometry",
+      "discrete-geometry",
+      "sphere-packing",
+      "multi-agent",
+      "construction"
+    ],
+    "added": "2026-12-19"
   }
 ]

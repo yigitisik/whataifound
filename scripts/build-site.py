@@ -1599,6 +1599,9 @@ def entry_page(e, entries, updated):
     # The in-UI route, which is the primary one: same questions as the issue templates
     # above and the same review at the end, without needing a GitHub account or a fork. The
     # GitHub links stay, quieter, for a contributor who already lives there.
+    # The anchors carry rel="nofollow": two per finding means hundreds of URLs that all
+    # serve the same form, and crawlers were spending their visits there (robots.txt
+    # disallows them too).
     # Raw "&" here: esc() runs on the way into the href, and pre-escaping would emit
     # &amp;amp;.
     def ui_url(kind):
@@ -1865,8 +1868,8 @@ if(lt){{var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#
     <p class="challenge-t">{esc(ask_title)}</p>
     <p class="challenge-d">{ask_body}</p>
     <div class="challenge-acts">
-      <a class="btn primary challenge-b" href="{esc(ui_check if unchecked else ui_challenge)}">{"Submit a check" if unchecked else "Challenge this grade"}</a>
-      <a class="btn challenge-b" href="{esc(ui_challenge if unchecked else ui_check)}">{"Challenge the grade" if unchecked else "Submit a check"}</a>
+      <a class="btn primary challenge-b" href="{esc(ui_check if unchecked else ui_challenge)}" rel="nofollow">{"Submit a check" if unchecked else "Challenge this grade"}</a>
+      <a class="btn challenge-b" href="{esc(ui_challenge if unchecked else ui_check)}" rel="nofollow">{"Challenge the grade" if unchecked else "Submit a check"}</a>
       {discuss}
     </div>
     <p class="challenge-gh">{GH_MARK}<span class="challenge-gh-t">Or on GitHub:</span>
@@ -3292,6 +3295,23 @@ TOPIC_ROWS = 6
 STANDING_ROWS = 4
 
 
+def home_cards():
+    """How many cards the home page pre-renders: the first screen, LIST_CAP.cards in
+    app.js, read from there so the two cannot drift.
+
+    The rest used to be pre-rendered too, and that made index.html 3.2 MB, by far the most
+    fetched URL on the site, nearly all of it bytes no reader saw before app.js had the
+    registry anyway. A crawler that never runs JavaScript still reaches every finding: the
+    table under the cards is pre-rendered whole and links each one, and every finding has
+    its own pre-rendered page. render() in app.js appends the remaining cards on load.
+    verify-parity.py reads the same number."""
+    with open(os.path.join(ROOT, "js", "app.src.js")) as f:
+        m = re.search(r"^const LIST_CAP = \{ cards: (\d+),", f.read(), re.M)
+    if not m:
+        sys.exit("build-site: could not find LIST_CAP.cards in js/app.src.js")
+    return int(m.group(1))
+
+
 def build_activity(entries):
     """The activity feed in the hero: what has changed in the registry, newest first.
 
@@ -3432,7 +3452,7 @@ def build_review(entries):
             f'<span class="q-lab">{esc(e.get("lab"))}</span>'
             f'<span class="q-sig" data-sig hidden></span></div>'
             f'</div>'
-            f'<a class="btn q-act" href="{esc(check)}">Check this</a>'
+            f'<a class="btn q-act" href="{esc(check)}" rel="nofollow">Check this</a>'
             f'</div>')
 
     # Only the first tier opens: it is the highest-value work, and a queue that opens showing
@@ -3726,7 +3746,7 @@ def build_index(entries, updated):
     with open(path) as f:
         src = f.read()
 
-    cards = "\n".join(card(e) for e in entries)
+    cards = "\n".join(card(e) for e in entries[:home_cards()])
     src = inject(src, "<!--ENTRIES:START-->", "<!--ENTRIES:END-->",
                  "\n" + cards + "\n", "entry list")
     # No newlines around it: verify-parity.py diffs this region against tableView()'s
