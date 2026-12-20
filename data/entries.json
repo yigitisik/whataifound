@@ -544,6 +544,11 @@
         "who": "whataifound.org (independent recomputation, Python)",
         "url": "https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb",
         "outcome": "Read the 593 integer vectors from section B.11 of DeepMind's notebook at the pinned commit and checked them with exact integer arithmetic, sharing no code with the notebook's own verification cell. The vectors are distinct, nonzero and 11-dimensional. Across all 175,528 pairs the smallest squared distance exceeds the largest squared norm, the sufficient condition of the paper's lemma, and every pair is strictly more than 60 degrees apart. This checks the construction, not the search that found it."
+      },
+      {
+        "who": "On Interesting Times – Maths Field Guide (AI-assisted recomputation)",
+        "url": "https://oninterestingtimes.co.uk/packing-check/",
+        "outcome": "Extracted the 593 vectors from the pinned notebook cell and found all 175,528 pairs pass the Appendix B.11 test, the closest pair (rows 322 and 326) clearing the largest squared norm by 31,644,395,234,955, with a separate exact dot-product check putting every angle strictly above 60 degrees. Checks the construction only, not optimality or the search."
       }
     ],
     "registrations": [
@@ -586,6 +591,12 @@
       "geometry",
       "sphere-packing",
       "alphaevolve"
+    ],
+    "contributors": [
+      {
+        "name": "On Interesting Times – Maths Field Guide",
+        "note": "Sent an AI-assisted recheck of the 593-point construction that prompted the 2026-12-19 corrections."
+      }
     ],
     "added": "2026-07-20",
     "revisions": [
