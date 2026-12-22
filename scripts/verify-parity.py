@@ -11,7 +11,7 @@ Several renderers in build-site.py are hand-ports of functions in app.js:
                   visuals.html mounts; a drift shows as two different charts of the same
                   data on two pages of the same site.
     table_view()  the sortable table, which is the default view.
-    year_card()      findings per year,
+    month_card()     findings per month,
     topic_card()     findings by topic area,
     evidence_card()  the evidence chain, and
     standing_card()  the problems that stood longest: all four cards in the home page's
@@ -57,7 +57,7 @@ head = head.replace("const REDUCE = matchMedia('(prefers-reduced-motion: reduce)
                     "const REDUCE = false;")
 head = re.sub(r"// Theme: light / dark / system.*?\n\}\)\(\);\n", "", head, flags=re.S)
 # matrixCard(), the colour table it reads, and the two pure chart builders that sit
-# beside it. All are past the cut above, and hbarsHtml()/yearCard()/topicCard() were
+# beside it. All are past the cut above, and hbarsHtml()/monthCard()/topicCard() were
 # hoisted out of renderCharts() into this span precisely so they could be sliced here:
 # a closure inside a function that writes to the DOM cannot be called from a parity check.
 head += region("const AUT_COLOR", "function wireScatterTip")
@@ -116,7 +116,7 @@ script = (head + "\nconst DATA = " + json.dumps(entries) + ";\n"
           + "ALL = DATA;\n"
           + "MATH = " + json.dumps(math) + ";\n"
           + f"process.stdout.write([DATA.slice(0, {HOME_CARDS}).map(card).join('\\n'), matrixCard(), tableView(DATA),"
-          + f" yearCard(), topicCard({TOPIC_ROWS}), evidenceCard(),"
+          + f" monthCard(), topicCard({TOPIC_ROWS}), evidenceCard(),"
           + f" standingCard({STANDING_ROWS})].join(" + json.dumps(SPLIT) + "));\n")
 
 # Delivered on stdin rather than as `node -e <script>`: the script embeds the whole
@@ -131,7 +131,7 @@ except FileNotFoundError:
 except subprocess.CalledProcessError as exc:
     sys.exit(f"verify-parity: app.js failed to run:\n{exc.stderr}")
 
-(js_cards, js_matrix, js_table, js_year, js_topic,
+(js_cards, js_matrix, js_table, js_month, js_topic,
  js_evidence, js_standing) = js.split(SPLIT)
 
 checks = [
@@ -141,8 +141,8 @@ checks = [
      "pre-rendered hero matrix matches app.js matrixCard() exactly"),
     ("table", rendered("<!--TABLE:START-->", "<!--TABLE:END-->"), js_table,
      f"pre-rendered table of {len(entries)} findings matches app.js tableView() exactly"),
-    ("year", rendered("<!--RYEAR:START-->", "<!--RYEAR:END-->"), js_year,
-     "pre-rendered findings-per-year card matches app.js yearCard() exactly"),
+    ("month", rendered("<!--RMONTH:START-->", "<!--RMONTH:END-->"), js_month,
+     "pre-rendered findings-per-month card matches app.js monthCard() exactly"),
     ("topic", rendered("<!--RTOPIC:START-->", "<!--RTOPIC:END-->"), js_topic,
      f"pre-rendered topic card matches app.js topicCard({TOPIC_ROWS}) exactly"),
     ("evidence", rendered("<!--RCHAIN:START-->", "<!--RCHAIN:END-->"), js_evidence,

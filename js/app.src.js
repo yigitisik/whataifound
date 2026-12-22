@@ -485,93 +485,66 @@ function matrixCard(){
   // dropped that column would hide it.
   const axRanks = [...new Set(Object.values(AUT_RANK))].sort((a,b)=>a-b);
   const vyScores = [...new Set(Object.values(VER_SCORE))].sort((a,b)=>a-b);
-  const vyMin = Math.min(...vyScores), vyMax = Math.max(...vyScores);
-  const axMin = Math.min(...axRanks), axMax = Math.max(...axRanks);
 
-  // Rows are positioned by their index in the score list, not by the score itself: the
-  // scale skips 0 (there is no neutral grade), so spacing by value would leave a gap
-  // twice the height of every other row straddling the zero line.
-  const W = 470, H = 310, PADL = 108, PADR = 12, PADT = 10, PADB = 70;
-  const rowOf = v => vyScores.indexOf(v);
-  const cw = (W - PADL - PADR) / (axMax - axMin + 1);
-  const ch = (H - PADT - PADB) / vyScores.length;
-  const cx = a => PADL + (a - axMin + 0.5) * cw;
-  const cy = v => H - PADB - (rowOf(v) + 0.5) * ch;
-
-  // Area-proportional radius: doubling the count doubles the ink, not the width, which
-  // is what makes 18 read as roughly twice 10 rather than four times it.
+  // Best evidence at the top, and the signed scale splits into two bands: grades that
+  // support a claim, then grades that count against it.
+  const rowsPos = vyScores.filter(v => v > 0).reverse();
+  const rowsNeg = vyScores.filter(v => v < 0).reverse();
   const maxN = Math.max(...[...cells.values()].map(c => c.list.length));
-  const rMax = Math.min(cw, ch) / 2 - 3;
-  const rOf = n => Math.max(3.5, rMax * Math.sqrt(n / maxN));
-
-  // A single label per autonomy column, rotated: the full labels ("Search scaffold")
-  // do not fit horizontally in a half-width card.
   const AUT_BY_RANK = {};
   Object.entries(AUT_RANK).forEach(([slug, r]) => { AUT_BY_RANK[r] = slug; });
-  const xlabels = axRanks.map(a => {
-    const slug = AUT_BY_RANK[a];
-    const x = cx(a).toFixed(1), y = H - PADB + 13;
-    return `<text x="${x}" y="${y}" class="mx-tick" text-anchor="end"`+
-      ` transform="rotate(-35 ${x} ${y})">${esc(AUT_LABEL[slug]||slug)}</text>`;
-  }).join('');
 
   // One row label per distinct score. Grades that share a score share a row, so the
   // label names the row, not any single grade.
   const VROW = {4:'Formal', 3:'Independent / peer', 2:'Author verified', 1:'Claimed',
     '-1':'Already known', '-2':'Disputed', '-3':'Refuted'};
-  const ylabels = vyScores.map(v =>
-    `<text x="${PADL-9}" y="${(cy(v)+3.5).toFixed(1)}" class="mx-tick" text-anchor="end">`+
-    `${esc(VROW[v]||v)}</text>`).join('');
 
-  // Faint cell guides, plus the zero line: the boundary between evidence for a claim and
-  // evidence against it is the one line on this axis worth drawing heavier. It sits on
-  // the row boundary between the lowest positive score and the highest negative one.
-  const firstPos = vyScores.findIndex(v => v > 0);
-  const zeroY = firstPos > 0 ? H - PADB - firstPos * ch : null;
-  const guides = vyScores.map(v =>
-    `<line x1="${PADL}" y1="${cy(v).toFixed(1)}" x2="${W-PADR}" y2="${cy(v).toFixed(1)}" class="mx-guide"/>`).join('')
-    + (zeroY != null
-      ? `<line x1="${PADL}" y1="${zeroY.toFixed(1)}" x2="${W-PADR}" y2="${zeroY.toFixed(1)}" class="mx-zero"/>`
-        + `<text x="${W-PADR}" y="${(zeroY-4).toFixed(1)}" class="mx-zlab" text-anchor="end">supports the claim ↑</text>`
-        + `<text x="${W-PADR}" y="${(zeroY+11).toFixed(1)}" class="mx-zlab" text-anchor="end">counts against it ↓</text>`
-      : '');
-
-  const dots = [...cells.values()].map(c => {
-    const n = c.list.length;
-    const col = AUT_COLOR[AUT_BY_RANK[c.ax]] || 'var(--muted)';
-    const names = c.list.slice(0,4).map(e=>e.title).join(' · ')
-      + (n > 4 ? ` · +${n-4} more` : '');
-    const vlab = VROW[c.vy] || c.vy, alab = AUT_LABEL[AUT_BY_RANK[c.ax]];
-    return `<circle cx="${cx(c.ax).toFixed(1)}" cy="${cy(c.vy).toFixed(1)}" r="${rOf(n).toFixed(1)}"`+
-      ` fill="${col}" class="mx-dot" tabindex="0" role="img"`+
-      ` data-title="${esc(`${alab} · ${vlab}`)}"`+
-      ` data-aut="${esc(`${n} finding${n===1?'':'s'}`)}"`+
-      ` data-autcol="${col}"`+
-      ` data-open="${esc(names)}"`+
-      ` aria-label="${esc(`${alab}, ${vlab}: ${n} finding${n===1?'':'s'}.`)}"></circle>`+
-      (n >= 4 ? `<text x="${cx(c.ax).toFixed(1)}" y="${(cy(c.vy)+3.5).toFixed(1)}"`+
-        ` class="mx-n" text-anchor="middle">${n}</text>` : '');
-  }).join('');
-
-  const midY = (PADT + (H - PADB)) / 2;
-  const axisTitles =
-    `<text x="${(PADL+(W-PADR))/2}" y="${H-4}" class="sc-axis" text-anchor="middle">More AI-driven →</text>`+
-    `<text x="10" y="${midY.toFixed(1)}" class="sc-axis" text-anchor="middle"`+
-    ` transform="rotate(-90 10 ${midY.toFixed(1)})">Better evidence →</text>`;
+  // A tile rather than a circle: a circle sized by its count has to print that count inside
+  // itself, and below about fifteen findings the digits no longer fit. A tile is the same
+  // size whatever it holds, so the numeral always fits, and the count is carried twice, by
+  // the depth of the tint and by the length of the bar along its foot. The tint stops at
+  // 52% because that is where --ink stops clearing 4.5:1 on it in the dark theme.
+  const tile = (a, v) => {
+    const c = cells.get(a + ':' + v);
+    if (!c) return `<span class="mx-cell is-empty" aria-hidden="true"></span>`;
+    const n = c.list.length, slug = AUT_BY_RANK[a];
+    const col = AUT_COLOR[slug] || 'var(--muted)';
+    const names = c.list.slice(0,4).map(e=>e.title).join(' · ') + (n > 4 ? ` · +${n-4} more` : '');
+    const vlab = VROW[v] || v, alab = AUT_LABEL[slug];
+    const count = `${n} finding${n===1?'':'s'}`;
+    return `<span class="mx-cell" tabindex="0" role="img"`+
+      ` style="--c:${col};--p:${Math.round(10 + 42*Math.sqrt(n/maxN))}%;--w:${Math.round(n/maxN*100)}%"`+
+      ` data-title="${esc(`${alab} · ${vlab}`)}" data-aut="${esc(count)}" data-autcol="${col}"`+
+      ` data-open="${esc(names)}" aria-label="${esc(`${alab}, ${vlab}: ${count}.`)}">${n}</span>`;
+  };
+  const sum = fn => pts.filter(fn).length;
+  const row = v => `<span class="mx-row">${esc(VROW[v]||v)}</span>` + axRanks.map(a => tile(a, v)).join('') +
+    `<span class="mx-sum">${sum(e => VER_SCORE[e.verification] === v)}</span>`;
+  const grid =
+    `<span class="mx-axis">More AI-driven →</span>`+
+    `<span class="mx-row"></span>` + axRanks.map(a =>
+      `<span class="mx-col">${esc(AUT_LABEL[AUT_BY_RANK[a]]||AUT_BY_RANK[a])}</span>`).join('') +
+    `<span class="mx-col">All</span>`+
+    rowsPos.map(row).join('') +
+    `<span class="mx-zero"><span>Supports the claim ↑</span><span>Counts against it ↓</span></span>`+
+    rowsNeg.map(row).join('') +
+    `<span class="mx-row mx-foot">All</span>` + axRanks.map(a =>
+      `<span class="mx-sum mx-foot">${sum(e => AUT_RANK[e.autonomy] === a)}</span>`).join('') +
+    `<span class="mx-sum mx-foot">${pts.length}</span>`;
 
   const summary = [...cells.values()].sort((a,b)=>b.list.length-a.list.length).slice(0,3)
     .map(c => `${AUT_LABEL[AUT_BY_RANK[c.ax]]} and ${VROW[c.vy]||c.vy}: ${c.list.length}`).join('; ');
   const label = `Matrix of verification against autonomy for ${pts.length} findings. `+
-    `Circle area is the number of findings in each combination. Largest groups: ${summary}.`;
+    `Each tile is the number of findings in that combination. Largest groups: ${summary}.`;
   const note = missing ? `<p class="qv-foot">${missing} entr${missing===1?'y':'ies'} not shown (unrecognised grade).</p>` : '';
 
-  return `<div class="qv-card"><h3 class="qv-title">Evidence vs. autonomy</h3>`+
+  return `<div class="qv-card mx-card"><h3 class="qv-title">Evidence vs. autonomy</h3>`+
     `<div class="sc-wrap">`+
-    `<svg class="sc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" preserveAspectRatio="xMidYMid meet">`+
-    guides + xlabels + ylabels + axisTitles + dots + `</svg>`+
+    `<div class="mx" role="group" aria-label="${esc(label)}"`+
+    ` style="--cols:${axRanks.length};--pos:${rowsPos.length};--neg:${rowsNeg.length}">${grid}</div>`+
     `<div class="sc-tip" hidden aria-hidden="true"></div>`+
     `</div>`+
-    `<p class="qv-foot">Circle area = findings in that combination. All ${pts.length} entries carry both grades.</p>`+
+    `<p class="qv-foot">Findings in each combination: the deeper the tile and the longer its bar, the more there are.</p>`+
     note + `</div>`;
 }
 
@@ -591,25 +564,47 @@ function hbarsHtml(rows, name){
   return `<div class="hbars" role="img" aria-label="${esc(lab)}">` + rows.map(([label,c,sw,tt,cls])=>
     `<div class="hbar${cls?' '+cls:''}" title="${esc(tt || `${label}: ${c}`)}">`+
     `<span class="hbar-label">${sw?`<i class="sw" style="background:${sw}"></i>`:''}${esc(label)}</span>`+
-    `<span class="hbar-track"><span class="hbar-fill" style="width:${Math.round(c/max*100)}%"></span></span>`+
+    `<span class="hbar-track"><span class="hbar-fill" style="width:${Math.round(c/max*100)}%${sw?`;background:${sw}`:''}"></span></span>`+
     `<span class="hbar-val">${c}</span></div>`).join('') + `</div>`;
 }
 
-// Time series: findings per year, gaps filled. Empty years are drawn rather than skipped
-// because a gap is a fact about the registry, and a bar chart that closed up its own
-// quiet years would read as steady output.
-function yearCard(){
-  const years = ALL.map(e=>+e.date.slice(0,4));
-  const y0=Math.min(...years), y1=Math.max(...years), byYear=[];
-  for (let y=y0; y<=y1; y++) byYear.push([y, years.filter(v=>v===y).length]);
-  const ymax = Math.max(...byYear.map(d=>d[1]), 1);
-  const vLabel = 'Findings per year. ' + byYear.map(([y,c])=>`${y}: ${c}`).join('; ');
-  const bars = `<div class="vbars" role="img" aria-label="${esc(vLabel)}">` + byYear.map(([y,c])=>
-    `<div class="vbar" title="${y}: ${c} finding${c===1?'':'s'}">`+
+const MONTHS = ['January','February','March','April','May','June','July','August',
+  'September','October','November','December'];
+
+// The stretch of the registry worth drawing month by month. Most of it is recent, so a
+// yearly axis is nine near-empty slots and one bar that holds everything. The window opens
+// on a January, so every year before it is whole and can be counted as a year: the newest
+// year, or the one before it while the newest has fewer than six months in it. Read from
+// the data rather than from a clock, because build-site.py ports this and has none.
+function paceWindow(){
+  const last = ALL.reduce((m,e) => e.date.slice(0,7) > m ? e.date.slice(0,7) : m, '');
+  const y1 = +last.slice(0,4), m1 = +last.slice(5,7);
+  const from = m1 >= 6 ? y1 : y1 - 1, months = [];
+  for (let y = from; y <= y1; y++)
+    for (let m = 1; m <= (y === y1 ? m1 : 12); m++) months.push([y, m]);
+  return { from, y1, months, y0: Math.min(...ALL.map(e => +e.date.slice(0,4))) };
+}
+
+// Findings per month over that window, with everything older stated as one figure. Empty
+// months are drawn rather than skipped, because a gap is a fact about the registry.
+function monthCard(){
+  const { from, months, y0 } = paceWindow();
+  const rows = months.map(([y,m]) => {
+    const key = `${y}-${String(m).padStart(2,'0')}`;
+    return [`${MONTHS[m-1]} ${y}`, MONTHS[m-1][0], ALL.filter(e => e.date.slice(0,7) === key).length];
+  });
+  const max = Math.max(...rows.map(r => r[2]), 1);
+  const recent = rows.reduce((s,r) => s + r[2], 0), before = ALL.length - recent;
+  const label = 'Findings per month. ' + rows.map(([l,,c]) => `${l}: ${c}`).join('; ');
+  const bars = `<div class="vbars" role="img" aria-label="${esc(label)}">` + rows.map(([l,x,c]) =>
+    `<div class="vbar" title="${l}: ${c} finding${c===1?'':'s'}"><span class="vbar-plot">`+
     `<span class="vbar-val">${c}</span>`+
-    `<span class="vbar-fill" style="height:${Math.max(Math.round(c/ymax*72),2)}px"></span>`+
-    `<span class="vbar-x">'${String(y).slice(2)}</span></div>`).join('') + `</div>`;
-  return `<div class="qv-card"><h3 class="qv-title">Findings per year</h3>${bars}</div>`;
+    `<span class="vbar-fill" style="--h:${Math.round(c/max*100)}"></span></span>`+
+    `<span class="vbar-x">${x}</span></div>`).join('') + `</div>`;
+  return `<div class="qv-card"><h3 class="qv-title">Findings per month</h3>`+
+    `<p class="qv-lead"><b>${recent}</b> of ${ALL.length} became public since January ${from}.</p>${bars}`+
+    `<p class="qv-foot">${before ? `The ${before} before that go back to ${y0}. ` : ''}`+
+    `The newest month may still be filling.</p></div>`;
 }
 
 // Findings by topic area. `max` is a height budget, not a ranking: /visuals passes 0 and
@@ -659,7 +654,7 @@ function evidenceCard(){
         `<i class="sw" style="background:var(--src-${esc(k)})"></i>`+
         `${esc(SRC_CHIP[k])}</span>`+
         `<span class="hbar-track"><span class="hbar-fill"`+
-        ` style="width:${Math.round(c/n*100)}%"></span></span>`+
+        ` style="width:${Math.round(c/n*100)}%;background:var(--src-${esc(k)})"></span></span>`+
         `<span class="hbar-val">${c}</span></div>`;
     }).join('') + `</div>`;
   const noChallenge = n - (perKind.challenge || 0);
@@ -855,7 +850,7 @@ function segHtml(views, current){
   ).join('') + `</div>`;
 }
 
-/** Per-year counts by autonomy, gap years filled. Shared by the trend and mix cards. */
+/** Per-year counts by autonomy, gap years filled, for the mix card. */
 function autoByYear(){
   const years = ALL.map(e => +e.date.slice(0,4));
   const y0 = Math.min(...years), y1 = Math.max(...years), span = [];
@@ -867,89 +862,127 @@ function autoByYear(){
   return { span, series, per };
 }
 
-// The page's centrepiece: how the registry filled up, and what it filled up with. Cumulative
-// is the honest time encoding for 77 entries over ten years, because raw monthly counts are
-// mostly ones and read as noise; the per-year view is a toggle rather than a second card so
-// both states describe the same whole registry, which is what the lede promises.
+// The time axis the trend and checking cards share: whole years in a narrow band on the left,
+// then the recent window month by month across the rest. A slot on the left covers twelve
+// times as long as one on the right, so the two are ruled apart and each is captioned with
+// its unit. Counts still share one vertical scale, which makes the comparison a fair one:
+// a full early year drawn beside a single recent month.
+function paceAxis(x0, x1, yTop, yBot, share){
+  const { from, y1, months, y0 } = paceWindow();
+  const years = [];
+  for (let y = y0; y < from; y++) years.push(y);
+  const GAP = years.length ? 22 : 0;
+  const split = years.length ? x0 + (x1 - x0) * share : x0;
+  const yw = years.length ? (split - x0) / years.length : 0;
+  const mw = (x1 - split - GAP) / months.length;
+  const slots = years.map((y,i) => ({ key: String(y), title: String(y), tick: `'${String(y).slice(2)}`,
+      show: yw >= 17 || i === 0 || i === years.length - 1, x: x0 + (i+.5)*yw, w: yw }))
+    .concat(months.map(([y,m],i) => ({ key: `${y}-${String(m).padStart(2,'0')}`, title: `${MONTHS[m-1]} ${y}`,
+      tick: mw >= 26 ? MONTHS[m-1].slice(0,3) : MONTHS[m-1][0], show: true,
+      x: split + GAP + (i+.5)*mw, w: mw })));
+  const at = e => +e.date.slice(0,4) < from ? e.date.slice(0,4) : e.date.slice(0,7);
+  const cap = (x, t) => `<text x="${x.toFixed(1)}" y="${yBot+30}" class="mx-tick ax-unit" text-anchor="middle">${t}</text>`;
+  const chrome = slots.filter(s => s.show).map(s =>
+      `<text x="${s.x.toFixed(1)}" y="${yBot+15}" class="mx-tick" text-anchor="middle">${s.tick}</text>`).join('')+
+    (years.length
+      ? `<line x1="${(split+GAP/2).toFixed(1)}" y1="${yTop}" x2="${(split+GAP/2).toFixed(1)}" y2="${yBot+32}" class="ax-break"/>`+
+        cap((x0+split)/2, 'by year')
+      : '')+
+    cap((split+GAP+x1)/2, `${from === y1 ? y1 : `${from} to ${y1}`}, by month`);
+  return { slots, at, chrome, from, y0, nYears: years.length };
+}
+
+/** One full-height hit target per slot, so a tooltip never depends on landing on a mark. */
+function slotHit(s, yTop, yBot, aut, col, open){
+  return `<rect class="pt-mark pt-hit" x="${(s.x-s.w/2).toFixed(1)}" y="${yTop}"`+
+    ` width="${s.w.toFixed(1)}" height="${(yBot-yTop).toFixed(1)}" tabindex="0" role="img"`+
+    ` data-title="${esc(s.title)}" data-aut="${esc(aut)}" data-autcol="${col}" data-open="${esc(open)}"`+
+    ` aria-label="${esc(`${s.title}: ${aut}. ${open}`)}"></rect>`;
+}
+
+// The page's centrepiece: how fast the registry is filling, and what with. Per month is the
+// default because it is the view that shows the turn; the running total is the toggle.
 function trendCard(){
-  const { span, series, per } = autoByYear();
-  const cum = {};
-  series.forEach(a => { let t = 0; cum[a] = per[a].map(v => (t += v)); });
-
-  const W = 940, H = 296, PADL = 46, PADR = 18, PADT = 18, PADB = 46;
+  // Drawn narrower on a phone rather than scaled down to a third of its size, where no label
+  // on it could be read. Safe to ask the viewport: nothing pre-renders this card.
+  const W = window.matchMedia('(max-width:640px)').matches ? 400 : 940;
+  const H = 322, PADL = 34, PADR = 6, PADT = 20, PADB = 40;
   const x0 = PADL, x1 = W - PADR, yTop = PADT, yBot = H - PADB;
-  const step = span.length > 1 ? (x1 - x0) / (span.length - 1) : 0;
-  const x = i => x0 + i * step;
-  const bw = (x1 - x0) / span.length;
+  const ax = paceAxis(x0, x1, yTop, yBot, 0.24), { slots } = ax;
+  const series = AUT_ORDER.filter(a => ALL.some(e => e.autonomy === a));
+  const per = {}, cum = {};
+  series.forEach(a => {
+    per[a] = slots.map(s => ALL.filter(e => e.autonomy === a && ax.at(e) === s.key).length);
+    let t = 0; cum[a] = per[a].map(v => (t += v));
+  });
+  const totals = src => slots.map((_,i) => series.reduce((s,a) => s + src[a][i], 0));
+  const totP = totals(per), totC = totals(cum);
+  const scale = tot => {
+    const ticks = niceTicks(Math.max(...tot, 1), 4), dom = tickTop(ticks);
+    return { ticks, y: v => yBot - v / dom * (yBot - yTop) };
+  };
+  const P = scale(totP), C = scale(totC);
 
-  const totalCum = span.map((_, i) => series.reduce((s,a) => s + cum[a][i], 0));
-  const totalPer = span.map((_, i) => series.reduce((s,a) => s + per[a][i], 0));
-  const tickC = niceTicks(Math.max(...totalCum, 1), 4), domC = tickTop(tickC);
-  const tickP = niceTicks(Math.max(...totalPer, 1), 4), domP = tickTop(tickP);
-  const yC = v => yBot - v / domC * (yBot - yTop);
-  const yP = v => yBot - v / domP * (yBot - yTop);
+  const hits = (src, tot, unit) => slots.map((s,i) => slotHit(s, yTop, yBot, `${tot[i]} ${unit}`, 'var(--accent)',
+    series.map(a => [AUT_LABEL[a]||a, src[a][i]]).filter(p => p[1] > 0)
+      .sort((p,q) => q[1] - p[1]).map(p => `${p[0]}: ${p[1]}`).join(' · ') || 'No findings')).join('');
 
-  // One hit target per year spanning the plot height, so the tooltip does not depend on
-  // landing on a band edge. Built per view because the two views report different numbers.
-  const hits = (counts, label) => span.map((y,i) => {
-    const parts = series.map(a => [AUT_LABEL[a]||a, counts[a][i]]).filter(p => p[1] > 0)
-      .sort((p,q) => q[1] - p[1]).map(p => `${p[0]}: ${p[1]}`).join(' · ');
-    const tot = series.reduce((s,a) => s + counts[a][i], 0);
-    return `<rect class="pt-mark pt-hit" x="${(x(i)-bw/2).toFixed(1)}" y="${yTop}"`+
-      ` width="${bw.toFixed(1)}" height="${(yBot-yTop).toFixed(1)}" tabindex="0" role="img"`+
-      ` data-title="${y}" data-aut="${esc(`${tot} ${label}`)}" data-autcol="var(--accent)"`+
-      ` data-open="${esc(parts || 'No findings this year')}"`+
-      ` aria-label="${esc(`${y}: ${tot} ${label}. ${parts}`)}"></rect>`;
-  }).join('');
-
-  // Stacked bands, drawn bottom up. The 1.5px panel-coloured stroke is the gap between
+  // Stacked, least AI-driven at the foot. The panel-coloured stroke is the gap between
   // fills rather than a border around them.
-  let base = span.map(() => 0);
-  const bands = series.map(a => {
-    const lower = base.slice(), upper = base.map((b,i) => b + cum[a][i]);
-    base = upper;
-    const top = upper.map((v,i) => `${x(i).toFixed(1)},${yC(v).toFixed(1)}`).join(' ');
-    const bot = lower.map((v,i) => `${x(i).toFixed(1)},${yC(v).toFixed(1)}`).reverse().join(' ');
-    return `<polygon class="ser" data-ser="${esc(a)}" points="${top} ${bot}"`+
-      ` fill="${AUT_VAR[a]}" stroke="var(--panel)" stroke-width="1.5"/>`;
-  }).join('');
-
-  let pbase = span.map(() => 0);
+  let base = slots.map(() => 0);
   const cols = series.map(a => {
-    const segs = span.map((_,i) => {
+    const segs = slots.map((s,i) => {
       const v = per[a][i];
       if (!v) return '';
-      const y = yP(pbase[i] + v), h = yP(pbase[i]) - yP(pbase[i] + v);
-      return `<rect x="${(x(i)-bw*0.34).toFixed(1)}" y="${y.toFixed(1)}"`+
-        ` width="${(bw*0.68).toFixed(1)}" height="${Math.max(h,1).toFixed(1)}"`+
-        ` fill="${AUT_VAR[a]}" stroke="var(--panel)" stroke-width="1.5"/>`;
+      const top = P.y(base[i] + v), h = P.y(base[i]) - top;
+      return `<rect x="${(s.x-s.w*0.4).toFixed(1)}" y="${top.toFixed(1)}" width="${(s.w*0.8).toFixed(1)}"`+
+        ` height="${Math.max(h,1).toFixed(1)}" fill="${AUT_VAR[a]}" stroke="var(--panel)" stroke-width="1"/>`;
     }).join('');
-    span.forEach((_,i) => { pbase[i] += per[a][i]; });
+    base = base.map((b,i) => b + per[a][i]);
     return `<g class="ser" data-ser="${esc(a)}">${segs}</g>`;
   }).join('');
+  const colTot = slots.map((s,i) => totP[i]
+    ? `<text x="${s.x.toFixed(1)}" y="${(P.y(totP[i])-5).toFixed(1)}" class="tr-n" text-anchor="middle">${totP[i]}</text>` : '').join('');
 
-  const xlabels = span.map((y,i) =>
-    `<text x="${x(i).toFixed(1)}" y="${H-PADB+16}" class="mx-tick" text-anchor="middle">'${String(y).slice(2)}</text>`
-  ).join('');
+  base = slots.map(() => 0);
+  const bands = series.map(a => {
+    const lower = base, upper = base.map((b,i) => b + cum[a][i]);
+    base = upper;
+    const pt = (v,i) => `${slots[i].x.toFixed(1)},${C.y(v).toFixed(1)}`;
+    return `<polygon class="ser" data-ser="${esc(a)}" points="${upper.map(pt).join(' ')} ${lower.map(pt).reverse().join(' ')}"`+
+      ` fill="${AUT_VAR[a]}" stroke="var(--panel)" stroke-width="1"/>`;
+  }).join('');
 
-  const total = ALL.length;
-  const lab = `Findings over time by autonomy. Cumulative total reaches ${total} by ${span[span.length-1]}. `+
-    series.map(a => `${AUT_LABEL[a]||a}: ${cum[a][cum[a].length-1]}`).join('; ') + '.';
+  // The two sentences the picture supports, derived so they cannot outlive it: how much of
+  // the registry is recent, and which kind of work changed its share the most.
+  const n = ALL.length, before = ALL.filter(e => +e.date.slice(0,4) < ax.from), recent = n - before.length;
+  const share = (list, a) => Math.round(list.filter(e => e.autonomy === a).length / list.length * 100);
+  let shift = '';
+  if (before.length && recent){
+    const after = ALL.filter(e => +e.date.slice(0,4) >= ax.from);
+    const [a, p, q] = series.map(a => [a, share(before,a), share(after,a)])
+      .sort((u,v) => Math.abs(v[2]-v[1]) - Math.abs(u[2]-u[1]))[0];
+    if (p !== q) shift = ` The biggest change in the mix: ${AUT_LABEL[a]||a} went from ${p}% of findings to ${q}%.`;
+  }
+  const lead = `<p class="qv-lead"><b>${recent}</b> of ${n} findings became public since January ${ax.from}`+
+    (before.length ? `; the ${ax.nYears} year${ax.nYears===1?'':'s'} before hold ${before.length}.` : '.')+ shift + `</p>`;
 
-  return `<div class="qv-card qv-hero" data-view="cum">`+
+  const lab = `Findings over time by autonomy, by year to ${ax.from - 1} and by month from January ${ax.from}. `+
+    slots.map((s,i) => `${s.title}: ${totP[i]}`).join('; ') + `. Total ${n}.`;
+
+  return `<div class="qv-card qv-hero" data-view="mo">`+
     `<div class="qv-head"><h3 class="qv-title">Findings over time, by autonomy</h3>`+
-    segHtml([['cum','Cumulative'],['yr','Per year']], 'cum')+`</div>`+
+    segHtml([['mo','New'],['cum','Running total']], 'mo')+`</div>`+ lead +
     legendHtml(series, a => AUT_LABEL[a]||a, a => AUT_VAR[a])+
     `<div class="sc-wrap">`+
-    `<svg class="sc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(lab)}" preserveAspectRatio="xMidYMid meet">`+
-    `<g class="v-cum">${yGrid(tickC, yC, x0, x1)}${bands}${hits(cum,'in total')}</g>`+
-    `<g class="v-yr">${yGrid(tickP, yP, x0, x1)}${cols}${hits(per,'that year')}</g>`+
-    xlabels+
-    `<text x="14" y="${((yTop+yBot)/2).toFixed(1)}" class="sc-axis" text-anchor="middle"`+
-    ` transform="rotate(-90 14 ${((yTop+yBot)/2).toFixed(1)})">Findings</text>`+
+    `<svg class="sc" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(lab)}" preserveAspectRatio="xMidYMid meet">`+
+    `<g class="v-mo">${yGrid(P.ticks, P.y, x0, x1)}${cols}${colTot}${hits(per, totP, 'new')}</g>`+
+    `<g class="v-cum">${yGrid(C.ticks, C.y, x0, x1)}${bands}${hits(cum, totC, 'in total')}</g>`+
+    ax.chrome +
     `</svg><div class="sc-tip" hidden aria-hidden="true"></div></div>`+
-    `<p class="qv-foot">Dated by when the result became public, not when it was added here. `+
-    `Cumulative reaches ${total}. Click a key to isolate one band.</p></div>`;
+    `<p class="qv-foot">Dated by when the result became public, not when it was added here. The registry `+
+    `follows new results as they appear and filled in the earlier years afterwards, so part of the step `+
+    `is coverage. Click a key to isolate one kind.</p></div>`;
 }
 
 // The composition shift is the one real trend in the data and a count chart hides it, because
@@ -957,7 +990,7 @@ function trendCard(){
 // footing; the caption carries the warning that the early years rest on very few entries.
 function mixCard(){
   const { span, series, per } = autoByYear();
-  const W = 470, H = 266, PADL = 34, PADR = 12, PADT = 14, PADB = 44;
+  const W = 470, H = 262, PADL = 34, PADR = 12, PADT = 14, PADB = 24;
   const x0 = PADL, x1 = W - PADR, yTop = PADT, yBot = H - PADB;
   const bw = (x1 - x0) / span.length;
   const tot = span.map((_,i) => series.reduce((s,a) => s + per[a][i], 0));
@@ -1016,56 +1049,44 @@ function mixCard(){
 // result and its entry here, which looked like a scatter but was not one: every entry was
 // added inside the same few weeks, so that delay was only the date axis restated.
 function checkedCard(){
-  const years = ALL.map(e => +e.date.slice(0,4));
-  const y0 = Math.min(...years), y1 = Math.max(...years), span = [];
-  for (let y = y0; y <= y1; y++) span.push(y);
+  const W = 470, H = 262, PADL = 34, PADR = 66, PADT = 14, PADB = 40;
+  const x0 = PADL, x1 = W - PADR, yTop = PADT, yBot = H - PADB;
+  const ax = paceAxis(x0, x1, yTop, yBot, 0.26), { slots } = ax;
   let a = 0, b = 0;
   const tot = [], chk = [];
-  span.forEach(y => {
-    const of = ALL.filter(e => +e.date.slice(0,4) === y);
+  slots.forEach(s => {
+    const of = ALL.filter(e => ax.at(e) === s.key);
     a += of.length;
     b += of.filter(e => (e.independent_checks||[]).length).length;
     tot.push(a); chk.push(b);
   });
-
-  const W = 470, H = 266, PADL = 34, PADR = 62, PADT = 16, PADB = 44;
-  const x0 = PADL, x1 = W - PADR, yTop = PADT, yBot = H - PADB;
   const ticks = niceTicks(Math.max(a, 1), 4), dom = tickTop(ticks);
-  const step = span.length > 1 ? (x1 - x0) / (span.length - 1) : 0;
-  const x = i => x0 + i * step, y = v => yBot - v / dom * (yBot - yTop);
-  const path = arr => arr.map((v,i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const y = v => yBot - v / dom * (yBot - yTop);
+  const pt = (v,i) => `${slots[i].x.toFixed(1)},${y(v).toFixed(1)}`;
 
   // The gap is the subject, so it is filled rather than left as empty space between lines.
-  const gap = `<polygon class="ck-gap" points="${path(tot)} ${chk.map((v,i) =>
-    `${x(i).toFixed(1)},${y(v).toFixed(1)}`).reverse().join(' ')}"/>`;
+  const gap = `<polygon class="ck-gap" points="${tot.map(pt).join(' ')} ${chk.map(pt).reverse().join(' ')}"/>`;
 
-  const hits = span.map((yr,i) => {
-    const pc = tot[i] ? Math.round(chk[i] / tot[i] * 100) : 0;
-    return `<rect class="pt-mark pt-hit" x="${(x(i)-(step||10)/2).toFixed(1)}" y="${yTop}"`+
-      ` width="${(step||10).toFixed(1)}" height="${(yBot-yTop).toFixed(1)}" tabindex="0" role="img"`+
-      ` data-title="${yr}" data-aut="${esc(`${chk[i]} of ${tot[i]} checked`)}"`+
-      ` data-autcol="var(--src-research)"`+
-      ` data-open="${esc(`${pc}% of the registry up to this point had an independent check`)}"`+
-      ` aria-label="${esc(`By ${yr}: ${chk[i]} of ${tot[i]} findings independently checked.`)}"></rect>`;
-  }).join('');
+  const hits = slots.map((s,i) => slotHit(s, yTop, yBot, `${chk[i]} of ${tot[i]} checked`, 'var(--src-research)',
+    `${tot[i] ? Math.round(chk[i] / tot[i] * 100) : 0}% of the results public by then have an independent check`)).join('');
 
   // Direct labels at the line ends rather than a legend box: two series, and the label sits
   // on the thing it names, so neither line is identified by its colour alone.
+  const endX = slots[slots.length-1].x + 7;
   const endLab = (v, cls, text) =>
-    `<text x="${x1+6}" y="${(y(v)+3.5).toFixed(1)}" class="ck-end ${cls}">${esc(text)}</text>`;
+    `<text x="${endX.toFixed(1)}" y="${(y(v)+3.5).toFixed(1)}" class="ck-end ${cls}">${esc(text)}</text>`;
 
   const pc = a ? Math.round(b / a * 100) : 0;
   return `<div class="qv-card">`+
     `<div class="qv-head"><h3 class="qv-title">Has the checking kept up?</h3></div>`+
     `<div class="sc-wrap">`+
-    `<svg class="sc" viewBox="0 0 ${W} ${H}" role="img"`+
-    ` aria-label="${esc(`Cumulative findings against cumulative independently checked findings, ${y0} to ${y1}. ${a} recorded, ${b} checked, ${pc} percent.`)}"`+
+    `<svg class="sc" viewBox="0 0 ${W} ${H}" role="group"`+
+    ` aria-label="${esc(`Cumulative findings against cumulative independently checked findings, from ${ax.y0}. ${a} recorded, ${b} checked, ${pc} percent.`)}"`+
     ` preserveAspectRatio="xMidYMid meet">`+
     yGrid(ticks, y, x0, x1) + gap +
-    `<polyline class="ck-line ck-tot" points="${path(tot)}"/>`+
-    `<polyline class="ck-line ck-chk" points="${path(chk)}"/>`+
-    endLab(a, 'ck-tot-t', `${a} recorded`) + endLab(b, 'ck-chk-t', `${b} checked`) + hits +
-    span.map((yr,i) => `<text x="${x(i).toFixed(1)}" y="${H-PADB+16}" class="mx-tick" text-anchor="middle">'${String(yr).slice(2)}</text>`).join('')+
+    `<polyline class="ck-line ck-tot" points="${tot.map(pt).join(' ')}"/>`+
+    `<polyline class="ck-line ck-chk" points="${chk.map(pt).join(' ')}"/>`+
+    endLab(a, 'ck-tot-t', `${a} recorded`) + endLab(b, 'ck-chk-t', `${b} checked`) + ax.chrome + hits +
     `</svg><div class="sc-tip" hidden aria-hidden="true"></div></div>`+
     `<p class="qv-foot">The shaded gap is what nobody outside the announcing lab has `+
     `confirmed: ${a-b} of ${a} entries. <a href="/review">Open the review queue</a>.</p></div>`;
@@ -1281,7 +1302,7 @@ function recordCard(cls){
     best = p.n;
   });
 
-  const W = 940, H = 296, PADL = 46, PADR = 18, PADT = 30, PADB = 46;
+  const W = 940, H = 280, PADL = 46, PADR = 18, PADT = 30, PADB = 26;
   const x0 = PADL, x1 = W - PADR, yTop = PADT, yBot = H - PADB;
   // One slot per entry in date order, not a calendar axis. Intake is far lumpier than the
   // calendar: most of these entries share a handful of recent months, and on a date axis
@@ -1445,7 +1466,7 @@ function wireOnePlotTip(wrap, tip){
   };
   const hide = () => { tip.hidden = true; tip.setAttribute('aria-hidden', 'true'); };
 
-  const MARK = '.mx-dot,.pt-mark';
+  const MARK = '.mx-cell[data-title],.pt-mark';
   wrap.addEventListener('pointerover', e => { const d = e.target.closest(MARK); if (d) show(d); });
   wrap.addEventListener('pointerout', e => { if (e.target.closest(MARK)) hide(); });
   wrap.addEventListener('focusin', e => { const d = e.target.closest(MARK); if (d) show(d); });
@@ -1989,7 +2010,8 @@ function bootData(data){
     const prerendered = !!statsEl.querySelector('.stat');
     if (!prerendered){
       statsEl.innerHTML =
-        stats.map(([n,l])=>`<div class="stat"><b data-target="${n}">0</b><span>${l}</span></div>`).join('');
+        stats.map(([n,l])=>`<div class="stat"><b data-target="${n}">0</b><span>${l}</span>`+
+          `<i class="stat-m" style="--w:${Math.round(n/ALL.length*100)}%"></i></div>`).join('');
       document.querySelectorAll('#stats .stat b').forEach(el=> countUp(el, +el.dataset.target));
     }
   }

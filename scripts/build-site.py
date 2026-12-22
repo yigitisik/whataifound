@@ -32,7 +32,6 @@ import math
 import os
 import re
 import sys
-from decimal import ROUND_HALF_UP, Decimal
 # No datetime import on purpose: every date written by this script comes from
 # data/entries.json. The output is committed and CI rebuilds it, so anything derived
 # from the clock would make the build non-reproducible and fail the drift check on a
@@ -993,16 +992,6 @@ VROW = {4: "Formal", 3: "Independent / peer", 2: "Author verified", 1: "Claimed"
         -1: "Already known", -2: "Disputed", -3: "Refuted"}
 
 
-def fixed1(x):
-    """JS Number.prototype.toFixed(1).
-
-    Not f"{x:.1f}": Python rounds halves to even, JS picks the larger n on a tie. Every
-    coordinate on this chart is positive, so ROUND_HALF_UP against the exact binary value
-    of the double reproduces toFixed. A half-pixel disagreement here is a parity failure.
-    """
-    return str(Decimal(x).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
-
-
 def matrix_card(entries):
     """The registry's two axes plotted against each other, as one <div class="qv-card">.
 
@@ -1029,114 +1018,77 @@ def matrix_card(entries):
     # dropped that column would hide it.
     ax_ranks = sorted(set(AUT_RANK.values()))
     vy_scores = sorted(set(VER_SCORE.values()))
-    ax_min, ax_max = min(ax_ranks), max(ax_ranks)
 
-    # Rows are positioned by their index in the score list, not by the score itself: the
-    # scale skips 0 (there is no neutral grade), so spacing by value would leave a gap
-    # twice the height of every other row straddling the zero line.
-    W, H, PADL, PADR, PADT, PADB = 470, 310, 108, 12, 10, 70
-    cw = (W - PADL - PADR) / (ax_max - ax_min + 1)
-    ch = (H - PADT - PADB) / len(vy_scores)
-
-    def cx(a):
-        return PADL + (a - ax_min + 0.5) * cw
-
-    def cy(v):
-        return H - PADB - (vy_scores.index(v) + 0.5) * ch
-
-    # Area-proportional radius: doubling the count doubles the ink, not the width.
+    # Best evidence at the top, in two bands: grades that support a claim, then grades that
+    # count against it.
+    rows_pos = [v for v in reversed(vy_scores) if v > 0]
+    rows_neg = [v for v in reversed(vy_scores) if v < 0]
     max_n = max(len(c["list"]) for c in cells.values())
-    r_max = min(cw, ch) / 2 - 3
-
-    def r_of(n):
-        return max(3.5, r_max * math.sqrt(n / max_n))
-
     by_rank = {r: slug for slug, r in AUT_RANK.items()}
 
-    # A single label per autonomy column, rotated: the full labels ("Search scaffold") do
-    # not fit horizontally in a half-width card.
-    label_y = H - PADB + 13
-    xlabels = "".join(
-        f'<text x="{fixed1(cx(a))}" y="{label_y}" class="mx-tick" text-anchor="end"'
-        f' transform="rotate(-35 {fixed1(cx(a))} {label_y})">'
-        f'{esc(AUT_LABEL.get(by_rank[a], by_rank[a]))}</text>'
-        for a in ax_ranks)
-
-    ylabels = "".join(
-        f'<text x="{PADL - 9}" y="{fixed1(cy(v) + 3.5)}" class="mx-tick" text-anchor="end">'
-        f'{esc(VROW.get(v, v))}</text>'
-        for v in vy_scores)
-
-    # Faint cell guides, plus the zero line: the boundary between evidence for a claim and
-    # evidence against it is the one line on this axis worth drawing heavier.
-    guides = "".join(
-        f'<line x1="{PADL}" y1="{fixed1(cy(v))}" x2="{W - PADR}" y2="{fixed1(cy(v))}"'
-        f' class="mx-guide"/>'
-        for v in vy_scores)
-    first_pos = next((i for i, v in enumerate(vy_scores) if v > 0), -1)
-    if first_pos > 0:
-        zero_y = H - PADB - first_pos * ch
-        guides += (
-            f'<line x1="{PADL}" y1="{fixed1(zero_y)}" x2="{W - PADR}" y2="{fixed1(zero_y)}"'
-            f' class="mx-zero"/>'
-            f'<text x="{W - PADR}" y="{fixed1(zero_y - 4)}" class="mx-zlab"'
-            f' text-anchor="end">supports the claim ↑</text>'
-            f'<text x="{W - PADR}" y="{fixed1(zero_y + 11)}" class="mx-zlab"'
-            f' text-anchor="end">counts against it ↓</text>')
-
-    dots = ""
-    for c in cells.values():
-        n = len(c["list"])
-        slug = by_rank[c["ax"]]
+    # A tile rather than a circle: see matrixCard() in app.js for why, and for the 52% cap.
+    def tile(a, v):
+        c = cells.get((a, v))
+        if not c:
+            return '<span class="mx-cell is-empty" aria-hidden="true"></span>'
+        n, slug = len(c["list"]), by_rank[a]
         col = AUT_COLOR.get(slug, "var(--muted)")
         names = " · ".join(x["title"] for x in c["list"][:4]) + (
             f" · +{n - 4} more" if n > 4 else "")
-        vlab, alab = VROW.get(c["vy"], c["vy"]), AUT_LABEL.get(slug)
-        s = "" if n == 1 else "s"
-        dots += (
-            f'<circle cx="{fixed1(cx(c["ax"]))}" cy="{fixed1(cy(c["vy"]))}"'
-            f' r="{fixed1(r_of(n))}"'
-            f' fill="{col}" class="mx-dot" tabindex="0" role="img"'
-            f' data-title="{esc(f"{alab} · {vlab}")}"'
-            f' data-aut="{esc(f"{n} finding{s}")}"'
-            f' data-autcol="{col}"'
-            f' data-open="{esc(names)}"'
-            f' aria-label="{esc(f"{alab}, {vlab}: {n} finding{s}.")}"></circle>')
-        if n >= 4:
-            dots += (f'<text x="{fixed1(cx(c["ax"]))}" y="{fixed1(cy(c["vy"]) + 3.5)}"'
-                     f' class="mx-n" text-anchor="middle">{n}</text>')
+        vlab, alab = VROW.get(v, v), AUT_LABEL.get(slug)
+        count = f"{n} finding{'' if n == 1 else 's'}"
+        return (f'<span class="mx-cell" tabindex="0" role="img"'
+                f' style="--c:{col};--p:{js_round(10 + 42 * math.sqrt(n / max_n))}%;'
+                f'--w:{js_round(n / max_n * 100)}%"'
+                f' data-title="{esc(f"{alab} · {vlab}")}" data-aut="{esc(count)}"'
+                f' data-autcol="{col}" data-open="{esc(names)}"'
+                f' aria-label="{esc(f"{alab}, {vlab}: {count}.")}">{n}</span>')
 
-    mid_y = (PADT + (H - PADB)) / 2
-    axis_titles = (
-        f'<text x="{(PADL + (W - PADR)) // 2}" y="{H - 4}" class="sc-axis"'
-        f' text-anchor="middle">More AI-driven →</text>'
-        f'<text x="10" y="{fixed1(mid_y)}" class="sc-axis" text-anchor="middle"'
-        f' transform="rotate(-90 10 {fixed1(mid_y)})">Better evidence →</text>')
+    def row(v):
+        total = sum(1 for e in pts if VER_SCORE[e["verification"]] == v)
+        return (f'<span class="mx-row">{esc(VROW.get(v, v))}</span>'
+                + "".join(tile(a, v) for a in ax_ranks)
+                + f'<span class="mx-sum">{total}</span>')
+
+    grid = (
+        '<span class="mx-axis">More AI-driven →</span><span class="mx-row"></span>'
+        + "".join(f'<span class="mx-col">{esc(AUT_LABEL.get(by_rank[a], by_rank[a]))}</span>'
+                  for a in ax_ranks)
+        + '<span class="mx-col">All</span>'
+        + "".join(row(v) for v in rows_pos)
+        + '<span class="mx-zero"><span>Supports the claim ↑</span>'
+          '<span>Counts against it ↓</span></span>'
+        + "".join(row(v) for v in rows_neg)
+        + '<span class="mx-row mx-foot">All</span>'
+        + "".join(f'<span class="mx-sum mx-foot">'
+                  f'{sum(1 for e in pts if AUT_RANK[e["autonomy"]] == a)}</span>'
+                  for a in ax_ranks)
+        + f'<span class="mx-sum mx-foot">{len(pts)}</span>')
 
     top = sorted(cells.values(), key=lambda c: len(c["list"]), reverse=True)[:3]
     summary = "; ".join(
         f'{AUT_LABEL.get(by_rank[c["ax"]])} and {VROW.get(c["vy"], c["vy"])}: {len(c["list"])}'
         for c in top)
     label = (f"Matrix of verification against autonomy for {len(pts)} findings. "
-             f"Circle area is the number of findings in each combination. "
+             f"Each tile is the number of findings in that combination. "
              f"Largest groups: {summary}.")
     note = (f'<p class="qv-foot">{missing} entr{"y" if missing == 1 else "ies"} not shown '
             f'(unrecognised grade).</p>') if missing else ""
 
-    return ('<div class="qv-card"><h3 class="qv-title">Evidence vs. autonomy</h3>'
+    return ('<div class="qv-card mx-card"><h3 class="qv-title">Evidence vs. autonomy</h3>'
             '<div class="sc-wrap">'
-            f'<svg class="sc" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(label)}"'
-            ' preserveAspectRatio="xMidYMid meet">'
-            + guides + xlabels + ylabels + axis_titles + dots + '</svg>'
+            f'<div class="mx" role="group" aria-label="{esc(label)}"'
+            f' style="--cols:{len(ax_ranks)};--pos:{len(rows_pos)};--neg:{len(rows_neg)}">'
+            + grid + '</div>'
             '<div class="sc-tip" hidden aria-hidden="true"></div>'
             '</div>'
-            f'<p class="qv-foot">Circle area = findings in that combination. '
-            f'All {len(pts)} entries carry both grades.</p>'
+            '<p class="qv-foot">Findings in each combination: the deeper the tile and the '
+            'longer its bar, the more there are.</p>'
             + note + '</div>')
 
 
 # ------------------------------------------------------- chart builders (ported)
-# Ports of hbarsHtml(), yearCard() and topicCard() in app.js, which owns the copies
+# Ports of hbarsHtml(), monthCard() and topicCard() in app.js, which owns the copies
 # /visuals mounts. Both implementations render the same two cards on two pages of the
 # same site, so verify-parity.py diffs them the way it already does for matrixCard().
 
@@ -1177,27 +1129,48 @@ def hbars_html(rows, name):
                 f' title="{esc(tt or f"{l}: {c}")}">'
                 f'<span class="hbar-label">{swatch}{esc(l)}</span>'
                 f'<span class="hbar-track"><span class="hbar-fill"'
-                f' style="width:{js_round(c / top * 100)}%"></span></span>'
+                f' style="width:{js_round(c / top * 100)}%{f";background:{sw}" if sw else ""}">'
+                f'</span></span>'
                 f'<span class="hbar-val">{c}</span></div>')
     return out + "</div>"
 
 
-def year_card(entries):
-    """Port of app.js yearCard(). Findings per year, empty years drawn not skipped."""
-    years = [int(e["date"][:4]) for e in entries]
-    by_year = [(y, years.count(y)) for y in range(min(years), max(years) + 1)]
-    ymax = max([c for _, c in by_year] + [1])
-    label = "Findings per year. " + "; ".join(f"{y}: {c}" for y, c in by_year)
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
+
+
+def month_card(entries):
+    """Port of app.js monthCard(): findings per month over the recent window.
+
+    The window is paceWindow() there. It opens on a January and is read from the newest
+    entry's date, not from a clock: the newest year, or the one before it while the newest
+    has fewer than six months in it.
+    """
+    last = max(e["date"][:7] for e in entries)
+    y1, m1 = int(last[:4]), int(last[5:7])
+    start = y1 if m1 >= 6 else y1 - 1
+    months = [(y, m) for y in range(start, y1 + 1)
+              for m in range(1, (m1 if y == y1 else 12) + 1)]
+    rows = [(f"{MONTHS[m - 1]} {y}", MONTHS[m - 1][0],
+             sum(1 for e in entries if e["date"][:7] == f"{y}-{m:02d}"))
+            for y, m in months]
+    top = max([c for _, _, c in rows] + [1])
+    recent = sum(c for _, _, c in rows)
+    before = len(entries) - recent
+    label = "Findings per month. " + "; ".join(f"{l}: {c}" for l, _, c in rows)
     bars = f'<div class="vbars" role="img" aria-label="{esc(label)}">'
-    for y, c in by_year:
-        bars += (f'<div class="vbar" title="{y}: {c} finding{"" if c == 1 else "s"}">'
-                 f'<span class="vbar-val">{c}</span>'
-                 f'<span class="vbar-fill"'
-                 f' style="height:{max(js_round(c / ymax * 72), 2)}px"></span>'
-                 f'<span class="vbar-x">\'{str(y)[2:]}</span></div>')
+    for l, x, c in rows:
+        bars += (f'<div class="vbar" title="{l}: {c} finding{"" if c == 1 else "s"}">'
+                 f'<span class="vbar-plot"><span class="vbar-val">{c}</span>'
+                 f'<span class="vbar-fill" style="--h:{js_round(c / top * 100)}"></span></span>'
+                 f'<span class="vbar-x">{x}</span></div>')
     bars += "</div>"
-    return ('<div class="qv-card"><h3 class="qv-title">Findings per year</h3>'
-            + bars + "</div>")
+    older = (f"The {before} before that go back to "
+             f"{min(int(e['date'][:4]) for e in entries)}. ") if before else ""
+    return ('<div class="qv-card"><h3 class="qv-title">Findings per month</h3>'
+            f'<p class="qv-lead"><b>{recent}</b> of {len(entries)} became public since '
+            f'January {start}.</p>' + bars
+            + f'<p class="qv-foot">{older}The newest month may still be filling.</p></div>')
 
 
 def topic_card(entries, cap=0, cls=""):
@@ -1259,7 +1232,8 @@ def evidence_card(entries):
                  f'<i class="sw" style="background:var(--src-{esc(k)})"></i>'
                  f'{esc(SRC_CHIP[k])}</span>'
                  f'<span class="hbar-track"><span class="hbar-fill"'
-                 f' style="width:{js_round(c / n * 100)}%"></span></span>'
+                 f' style="width:{js_round(c / n * 100)}%;background:var(--src-{esc(k)})">'
+                 f'</span></span>'
                  f'<span class="hbar-val">{c}</span></div>')
     bars += "</div>"
     no_challenge = n - per_kind.get("challenge", 0)
@@ -1461,71 +1435,6 @@ def citation_block(e, url):
             + '  </div>')
 
 
-def related(e, entries):
-    """Up to three other findings, ranked by shared tags then by field.
-
-    Every finding page was a dead end, with no route from one leaf page to another. These are
-    computed at build time from the data, so there is no list to maintain and no way for
-    them to point at an entry that no longer exists.
-    """
-    tags = set(e.get("tags") or [])
-    scored = []
-    for o in entries:
-        if o["id"] == e["id"]:
-            continue
-        shared = len(tags & set(o.get("tags") or []))
-        same_field = 1 if o.get("field") == e.get("field") else 0
-        if not shared and not same_field:
-            continue
-        # Sorted by shared tags, then same field, then recency, so the tie-break chain
-        # is total and the output is stable across rebuilds.
-        scored.append((-shared, -same_field, str(o.get("date", "")), o))
-    scored.sort(key=lambda t: (t[0], t[1], [-ord(c) for c in t[2]]))
-    return [t[3] for t in scored[:3]]
-
-
-def entry_nav(e, entries):
-    """Previous, next and related, rendered as one block at the foot of the page."""
-    i = next((n for n, o in enumerate(entries) if o["id"] == e["id"]), None)
-    if i is None:
-        return "", ""
-    # entries is newest-first, so the *next* one chronologically is the previous index.
-    newer = entries[i - 1] if i > 0 else None
-    older = entries[i + 1] if i + 1 < len(entries) else None
-
-    def step(o, label, arrow_left):
-        if not o:
-            return '<span class="pn-step pn-empty"></span>'
-        arrow = ('<span class="pn-arrow" aria-hidden="true">←</span>' if arrow_left else "")
-        after = ('<span class="pn-arrow" aria-hidden="true">→</span>' if not arrow_left else "")
-        return (f'<a class="pn-step" href="/finding/{esc(o["id"])}">'
-                f'<span class="pn-dir">{arrow}{esc(label)}{after}</span>'
-                f'<span class="pn-title">{esc(o["title"])}</span></a>')
-
-    rel = related(e, entries)
-    rel_html = ""
-    if rel:
-        cards = "".join(
-            f'<a class="rel-card" href="/finding/{esc(o["id"])}">'
-            f'<span class="rel-grade pill v v-{esc(o["verification"])}">'
-            f'{esc(VER_LABEL.get(o["verification"], o["verification"]))}</span>'
-            f'<span class="rel-title">{esc(o["title"])}</span>'
-            f'<span class="rel-meta">{esc(o.get("lab"))} · {esc(o.get("date"))}</span></a>'
-            for o in rel)
-        rel_html = (f'\n  <h2 class="lbl">Related findings</h2>\n'
-                    f'  <div class="relgrid">{cards}</div>')
-
-    nav = (f'\n  <nav class="pagenav-steps" aria-label="Nearby findings">'
-           f'{step(older, "Older", True)}{step(newer, "Newer", False)}</nav>')
-    # rel="prev"/"next" for crawlers, matching the visible links.
-    head = ""
-    if older:
-        head += f'\n<link rel="prev" href="{SITE}/finding/{older["id"]}">'
-    if newer:
-        head += f'\n<link rel="next" href="{SITE}/finding/{newer["id"]}">'
-    return rel_html + nav, head
-
-
 # ------------------------------------------------------------------ entry pages
 def signal_block(e):
     """The three one-click triage signals, pre-rendered but hidden until signals.js runs.
@@ -1571,7 +1480,6 @@ def entry_page(e, entries, updated):
     ver = VER_LABEL.get(e["verification"], e["verification"])
     aut = AUT_LABEL.get(e["autonomy"], e["autonomy"])
     n = years_open(e)
-    nav_html, nav_head = entry_nav(e, entries)
 
     # Challenging a grade should cost a reader one click, not a fork. The GitHub issue form
     # prefills from query parameters keyed on each field's id, so the entry and its current
@@ -1770,10 +1678,13 @@ def entry_page(e, entries, updated):
         videos = (f'\n  <h2 class="lbl">Video explainers</h2>\n  {video_rows(e, 4)}'
                   f'\n  <p class="vid-note">Nothing loads from YouTube until you press '
                   f'play.</p>')
-    # Same chips as the registry card, down beside the related grid rather than under the
-    # title: these are navigation into the rest of the registry, not evidence about this
-    # finding, and five of them under the h1 compete with the claim. They already decide
-    # what "Related findings" shows, so a reader can now see why those three are there.
+    # Same chips as the registry card, at the foot rather than under the title: these are
+    # navigation into the rest of the registry, not evidence about this finding, and five of
+    # them under the h1 compete with the claim. They are also the page's only route to
+    # similar findings, on purpose. A "Related findings" grid and Older / Newer links used to
+    # sit here, computed from the other entries, so adding one entry rewrote its neighbours'
+    # pages: 97 of the 135 finding pages in one pull request had changed for no other reason.
+    # Nothing on this page may be derived from another entry.
     findtags = ('\n  <div class="findtags">'
                 + "".join(f'<a class="tag-chip" href="/?tag={enc_uri_component(t)}">{esc(t)}</a>'
                           for t in e["tags"])
@@ -1818,7 +1729,7 @@ def entry_page(e, entries, updated):
 <link rel="mask-icon" href="/assets/brand/favicon.svg" color="#0b0d10">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/feed+json" href="/feed.json" title="whataifound.org (JSON Feed)">
-<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="whataifound.org (RSS)">{nav_head}
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="whataifound.org (RSS)">
 
 <script type="application/ld+json">
 {ld}
@@ -1888,7 +1799,6 @@ if(lt){{var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#
 
 {credit}
 {citation_block(e, url)}
-{nav_html}
 {findtags}
 
   <p class="finding-back"><a href="/topic/{esc(e.get("field"))}">← All {esc(FIELD_LABEL.get(e.get("field"), e.get("field")))
@@ -3281,18 +3191,16 @@ def build_hubs(entries, updated):
     return urls
 
 
-# How many feed rows the hero column holds. The chart beside it is a fixed 392px and the
-# two columns are height-matched, so this is a layout budget rather than an editorial
-# choice: raising it makes the feed scroll inside a hero that is meant to end above the
-# fold. Tune it against the rendered column, not in the abstract.
-ACTIVITY_ROWS = 7
+# How many feed rows the hero holds: two rows of three across its full width. A layout
+# budget rather than an editorial choice, so keep it a multiple of three.
+ACTIVITY_ROWS = 6
 
 # How many topic rows the home page's copy of that chart shows before the tail rolls up,
 # and how many entries the longest-standing card lists. Both are width budgets: these
 # cards are a quarter of a 1120px row here, against half a page on /visuals. Named
 # because verify-parity.py has to pass the same cap to app.js's topicCard().
-TOPIC_ROWS = 6
-STANDING_ROWS = 4
+TOPIC_ROWS = 9
+STANDING_ROWS = 3
 
 
 def home_cards():
@@ -3351,11 +3259,9 @@ def build_activity(entries):
             f'<time class="feed-date" datetime="{esc(date)}">{esc(date)}</time>'
             f'<span class="pill r r-{esc(kind)}">{esc(REV_CHIP.get(kind, kind))}</span>'
             f'</span>'
-            # Clipped by CSS beside the chart, where the feed has a column height to fit:
-            # one line each on a desktop, two wrapped lines on a phone where the chart is
-            # hidden and the feed has the width of the page. Either way the text can be
-            # cut, so the full string is carried on title=. The link text itself is
-            # complete, so a screen reader already reads all of it; this is for the pointer.
+            # Clipped by CSS to two lines (three on a phone), so the full string is carried
+            # on title= for the pointer. The link text itself is complete, so a screen
+            # reader already reads all of it.
             f'<a class="feed-title" href="/finding/{esc(e["id"])}"'
             f' title="{esc(e["title"])}">{esc(e["title"])}</a>'
             f'<span class="feed-note" title="{esc(note)}">{esc(note)}{link}</span>'
@@ -3388,7 +3294,7 @@ def build_reports(entries):
     page on /visuals, which passes its own.
     """
     return (evidence_card(entries), standing_card(entries, STANDING_ROWS),
-            year_card(entries), topic_card(entries, TOPIC_ROWS))
+            month_card(entries), topic_card(entries, TOPIC_ROWS))
 
 
 def build_review(entries):
@@ -3766,7 +3672,8 @@ def build_index(entries, updated):
     # Rendered with the final number already in place: app.js re-renders and counts
     # up from 0 on load, but a crawler that never runs it still reads the real figure.
     stats_html = "".join(
-        f'<div class="stat"><b data-target="{n}">{n}</b><span>{l}</span></div>'
+        f'<div class="stat"><b data-target="{n}">{n}</b><span>{l}</span>'
+        f'<i class="stat-m" style="--w:{js_round(n / len(entries) * 100)}%"></i></div>'
         for n, l in stats)
     src = inject(src, "<!--STATS:START-->", "<!--STATS:END-->", stats_html, "stats")
 
@@ -3775,20 +3682,18 @@ def build_index(entries, updated):
     src = inject(src, "<!--MATRIX:START-->", "<!--MATRIX:END-->",
                  matrix_card(entries), "hero matrix")
 
-    # The other half of the hero. It took the column the four count tiles and the review
-    # prompt used to share: a chart says what the registry holds, and this says what has
-    # moved in it, which is the pair a returning reader wants. The counts moved down into
-    # the reports strip; the review prompt is now this feed's footer.
+    # The foot of the hero. The chart says what the registry holds, and this says what has
+    # moved in it, which is the pair a returning reader wants.
     src = inject(src, "<!--ACTIVITY:START-->", "<!--ACTIVITY:END-->",
                  build_activity(entries), "activity feed")
 
     # Four small cards between the hero and the sticky toolbar, one per marker. No
     # newlines around the last two: verify-parity.py diffs those regions against
-    # yearCard() and topicCard() in app.js, the same way it does the hero matrix.
-    chain, standing, year, topic = build_reports(entries)
+    # monthCard() and topicCard() in app.js, the same way it does the hero matrix.
+    chain, standing, month, topic = build_reports(entries)
     for marker, payload, what in (("RCHAIN", chain, "evidence chain card"),
                                   ("RSTANDING", standing, "longest standing card"),
-                                  ("RYEAR", year, "findings per year card"),
+                                  ("RMONTH", month, "findings per month card"),
                                   ("RTOPIC", topic, "topic area card")):
         src = inject(src, f"<!--{marker}:START-->", f"<!--{marker}:END-->", payload, what)
     src = inject(src, "<!--TOPICHUB:START-->", "<!--TOPICHUB:END-->",

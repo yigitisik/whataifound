@@ -43,7 +43,7 @@ markup visibly changes the first time a visitor filters. `scripts/verify-parity.
 enforces that: it runs the real `app.js` functions under Node and diffs each against the
 pre-rendered markup, byte for byte.
 
-Seven surfaces are checked this way: `card()`, `matrixCard()`, `tableView()`, `yearCard()`,
+Seven surfaces are checked this way: `card()`, `matrixCard()`, `tableView()`, `monthCard()`,
 `topicCard()`, `evidenceCard()` and `standingCard()`. The last four were hoisted out of
 `renderCharts()` into module scope precisely so a parity check could call them, since a
 closure inside a function that writes to the DOM cannot be called from outside it.
@@ -202,8 +202,8 @@ through rather than treating as "table".
 
 ## The hero, and dates that do not rot
 
-The home page opens on the corpus chart beside **Latest activity**, which is what has changed,
-newest first. That feed exists because of editorial rule 2: the registry never deletes an
+The home page opens on the question and its headline counts beside the corpus chart, with
+**Latest activity** under both: what has changed, newest first. That feed exists because of editorial rule 2: the registry never deletes an
 entry, it downgrades and annotates it, and until the feed existed that promise was only
 observable by reading commit messages.
 
@@ -217,6 +217,17 @@ days ago" would rot the moment nobody touched the registry for a week. For the s
 sort carries an explicit tiebreak (date, then the entry's own date, then id): a backfill gives
 many entries the same `added` date, and an unstable order would fail CI on an unrelated pull
 request.
+
+## A finding page depends on its own entry and nothing else
+
+Finding pages used to end in a "Related findings" grid and Older / Newer links, computed from
+the rest of the registry. Every new entry therefore rewrote the pages of its neighbours, and
+because the output is committed, those rewrites landed in the pull request: 97 of the 135
+finding pages in one of them had changed only because the grid had. Both are gone. The tag chips
+and the topic link at the foot of the page lead to similar findings through live filters
+instead, so adding an entry adds one page and edits none.
+
+Keep it that way: nothing in `entry_page()` may be derived from another entry.
 
 ## Accounts, and why the CSP did not have to move
 
