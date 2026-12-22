@@ -14,26 +14,19 @@ record, marked as such.
 
 ## Quick start
 
-Python 3 runs the build. Node is needed to build output you intend to commit, and for the
-`api/` tests.
+Python 3 runs the build. Node is needed to typeset a new formula, for the parity check and for
+the `api/` tests. There is nothing to install.
 
 ```bash
 git clone https://github.com/yigitisik/whataifound.git
 cd whataifound
-npm ci                            # before build.py: see below
 python3 scripts/build.py          # regenerate the site from data/entries.json
 python3 scripts/serve.py          # http://localhost:8000  (--lan for phone testing)
 npm test                          # the api/ unit tests
 ```
 
-**Run `npm ci` before a build you mean to commit.** Two of `build.py`'s steps degrade
-instead of failing when Node or terser is missing, and one of them drifts: `build-js.mjs`
-reuses the committed `js/*.js` and says so, while `build-site.py` has already written a
-per-entry table into `js/contribute.src.js`, so the source ends up ahead of the minified
-copy pages actually load. The build still reports success and every local verifier passes,
-because none of them reads `js/*.js`; CI then rebuilds and fails on the drift. This has
-happened (PR #39). `build-math.mjs` degrades more safely, reusing the committed
-`data/math.json`, which is only wrong if a formula changed.
+Without Node, `build.py` reuses the committed `data/math.json`, which is only wrong if a formula
+changed, and reports the parity check as skipped.
 
 `serve.py` reproduces the clean URLs and 404 page Vercel serves in production. The static site has
 no tests, because it has no build to get wrong: `build.py` regenerates it and CI fails on any
@@ -59,9 +52,8 @@ Derived pages keep no list by hand: `/review` is every entry with no `independen
 contributor roll comes from the `reviewers` and `contributors` fields plus `CITATION.cff`, and a
 lab needs `HUB_MIN_ENTRIES` (3) entries before it gets a hub.
 
-`build.py` typesets the formulas first (`build-math.mjs`, when Node is present), then runs five
-generators (`build-site.py`, `build-css.py`, `build-js.mjs`, `build-feed.py`,
-`build-schema.py`) and four verifiers (`verify-parity.py`, `verify-doors.py`,
+`build.py` typesets the formulas first (`build-math.mjs`, when Node is present), then runs three
+generators (`build-site.py`, `build-feed.py`, `build-schema.py`) and four verifiers (`verify-parity.py`, `verify-doors.py`,
 `check-integrity.py`, `check-mobile.py`). A failing step stops the run, so a bad entry never
 reaches a commit. Validation rejects a missing required field, an unknown grade or source
 `kind`, a malformed date, a duplicate or non-URL-safe `id`, a bad `youtube_id`, a
@@ -89,7 +81,7 @@ accounts and UI contributions stay off git's critical path: [docs/ARCHITECTURE.m
 ### Generated files: never hand-edit
 
 `finding/`, `topic/`, `lab/`, `llms.txt`, `sitemap.xml`, `feed.xml`, `feed.json`,
-`entry.schema.json`, `openapi.json`, `styles.css`, `js/*.js` (but not `js/*.src.js`), `data/math.json`, `api/_lib/registry.js`, `api/_lib/shell.js`, and anything between
+`entry.schema.json`, `openapi.json`, `data/math.json`, `api/_lib/registry.js`, `api/_lib/shell.js`, the marked tables in `js/app.js` and `js/contribute.js`, and anything between
 `<!--…:START-->` / `<!--…:END-->` markers in `index.html`, `review.html`, `contributors.html`,
 `methodology.html`, `visuals.html`, `contribute.html`, `developers.html`, `contact.html` or the
 GitHub issue templates. That includes
@@ -104,10 +96,8 @@ whataifound/
 ├── *.html                  # methodology · review · contributors · visuals · registries
 │                           # developers · contact · account · signin · contribute
 │                           # admin · privacy · 404 (self-contained)
-├── styles.src.css          # all styles; edit this one
-├── styles.css              # GENERATED from styles.src.css (minified); what every page links
-├── js/                     # browser scripts, nothing bundled: edit <name>.src.js;
-│                           # <name>.js beside it is GENERATED (minified) and what pages link
+├── styles.css              # all styles, served as written
+├── js/                     # browser scripts, served as written, nothing bundled
 ├── api/                    # Vercel functions. Server-side only, never sent to a browser
 │   ├── _lib/               #   session, handles, db, http, roles, github, proposal rules
 │   │                       #   registry.js and shell.js in here are GENERATED
