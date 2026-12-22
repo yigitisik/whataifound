@@ -40,18 +40,11 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: '20'
-          cache: 'npm'
 
       # Runs first and on the committed bytes: a payload in a fully generated file
       # would be erased by the rebuild below and never show up in a diff.
       - name: Check committed files for smuggled markup
         run: python3 scripts/check-integrity.py
-
-      # Before the rebuild: build-js.mjs minifies js/*.src.js with terser from
-      # devDependencies, and without it the rebuild would reuse the committed js/*.js and
-      # the drift check below could not see a source change that was never rebuilt.
-      - name: Install build tools
-        run: npm ci
 
       - name: Rebuild from data/entries.json
         run: python3 scripts/build.py
@@ -59,7 +52,8 @@ jobs:
       # The functions under api/ hold the session, the handle rules and the registry
       # block the schema is checked against. They are the only code here the static
       # build cannot verify by rebuilding, so they carry unit tests. Runs after the
-      # rebuild because registry.test.js reads the generated api/_lib/registry.js.
+      # rebuild because registry.test.js reads the generated api/_lib/registry.js. No
+      # `npm ci`: neither the build nor these tests import a package.
       - name: Test the Vercel functions
         run: npm test
 

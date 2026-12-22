@@ -38,7 +38,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Rather than emulate a DOM, take just the pure rendering regions and evaluate those in
 # isolation. Each slice runs from a declaration to the start of the next thing that needs
 # a browser, so the cut points are function boundaries rather than line numbers.
-src = open(os.path.join(ROOT, "js", "app.src.js")).read()
+src = open(os.path.join(ROOT, "js", "app.js")).read()
 
 
 def region(start, end):
@@ -102,9 +102,9 @@ STANDING_ROWS = cap("STANDING_ROWS")
 # The home page pre-renders only the first screen of cards: LIST_CAP.cards in app.js,
 # which build-site.py's home_cards() reads the same way. The table stays whole.
 _m = re.search(r"^const LIST_CAP = \{ cards: (\d+),",
-               open(os.path.join(ROOT, "js", "app.src.js")).read(), re.M)
+               open(os.path.join(ROOT, "js", "app.js")).read(), re.M)
 if not _m:
-    sys.exit("verify-parity: could not find LIST_CAP.cards in js/app.src.js")
+    sys.exit("verify-parity: could not find LIST_CAP.cards in js/app.js")
 HOME_CARDS = int(_m.group(1))
 
 # The typeset formulas card() splices in through prose(). Read from the same committed

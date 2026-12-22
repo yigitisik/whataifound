@@ -461,7 +461,7 @@ def page_nav(current):
 # elements a newline renders as a space and moves the layout. The interior of any <p> is
 # where this bites, and those are left whole on purpose.
 #
-# Checked against styles.src.css: .eyebrow flex, .brand inline-flex, .pagenav inline-flex,
+# Checked against styles.css: .eyebrow flex, .brand inline-flex, .pagenav inline-flex,
 # .eyebrow-right flex, .doors inline-flex, .theme-seg inline-flex, .about-grid grid,
 # .about-links flex, footer, .about-col and .about-fine block.
 NL = "\n"
@@ -1579,7 +1579,7 @@ def entry_page(e, entries, updated):
     # The strip is four cells wide and the four required fields fill it exactly. Human
     # collaborators and a posed year are optional, so the row can also be five or six, and
     # an auto-fitting grid left the leftovers sitting beside two or three empty cells.
-    # styles.src.css widens the last row to close that, and needs the count to do it.
+    # styles.css widens the last row to close that, and needs the count to do it.
     facts_cls = f"finding-facts n{len(shown)}"
 
     def section(title, body):
@@ -2025,10 +2025,10 @@ def build_app_js():
 
     app.js is served to the browser unbundled, so it cannot read the vocabulary at
     load time. Generating the two tables here keeps its copy from drifting from the
-    Python one without introducing a module loader. This writes into js/app.src.js;
-    build-js.mjs then minifies it into the served js/app.js.
+    Python one without introducing a module loader. This writes into js/app.js,
+    between its markers; the rest of that file is written by hand.
     """
-    path = os.path.join(ROOT, "js", "app.src.js")
+    path = os.path.join(ROOT, "js", "app.js")
     with open(path) as f:
         src = f.read()
 
@@ -2066,7 +2066,7 @@ def build_app_js():
                + named("REG_NAME", REGISTRY) + "\n"
                + f"const REG_ORDER = {json.dumps(list(REGISTRY))};\n")
     src = inject(src, "/*VOCAB:START*/", "/*VOCAB:END*/", payload,
-                 "vocabulary tables", "js/app.src.js")
+                 "vocabulary tables", "js/app.js")
 
     with open(path, "w") as f:
         f.write(src)
@@ -2117,7 +2117,7 @@ def build_contribute(entries):
 
     # The JavaScript side: labels and definitions for the two grade axes, plus the
     # current grades per entry so the challenge form can show what it is arguing against.
-    js_path = os.path.join(ROOT, "js", "contribute.src.js")
+    js_path = os.path.join(ROOT, "js", "contribute.js")
     with open(js_path) as f:
         js = f.read()
 
@@ -2144,7 +2144,7 @@ def build_contribute(entries):
                f"const ID_BY_TITLE = {{{ids}\n}};\n"
                f"const TITLE_BY_ID = {{{titles}\n}};\n")
     js = inject(js, "/*VOCAB:START*/", "/*VOCAB:END*/", payload,
-                "vocabulary tables", "js/contribute.src.js")
+                "vocabulary tables", "js/contribute.js")
     with open(js_path, "w") as f:
         f.write(js)
 
@@ -3004,7 +3004,7 @@ def hub_page(title, lede, entries, url, back):
     for e in entries:
         gm[e["verification"]] = gm.get(e["verification"], 0) + 1
     # VER is in display order, strongest first. The colour variable matches the pill's,
-    # with the one abbreviation styles.src.css uses for it.
+    # with the one abbreviation styles.css uses for it.
     rows = [(v["label"], gm[v["slug"]],
              f"var(--{'peer' if v['slug'] == 'peer-reviewed' else v['slug']})")
             for v in VER if gm.get(v["slug"])]
@@ -3213,10 +3213,10 @@ def home_cards():
     table under the cards is pre-rendered whole and links each one, and every finding has
     its own pre-rendered page. render() in app.js appends the remaining cards on load.
     verify-parity.py reads the same number."""
-    with open(os.path.join(ROOT, "js", "app.src.js")) as f:
+    with open(os.path.join(ROOT, "js", "app.js")) as f:
         m = re.search(r"^const LIST_CAP = \{ cards: (\d+),", f.read(), re.M)
     if not m:
-        sys.exit("build-site: could not find LIST_CAP.cards in js/app.src.js")
+        sys.exit("build-site: could not find LIST_CAP.cards in js/app.js")
     return int(m.group(1))
 
 
@@ -3793,7 +3793,7 @@ def validate_vocab():
     """Check data/vocab.json is complete and that every grade can actually render.
 
     Adding a grade is a code change, not an entry change: a verification slug also
-    needs a .v-<slug> pill colour in styles.src.css. Without one the pill renders unstyled
+    needs a .v-<slug> pill colour in styles.css. Without one the pill renders unstyled
     and the omission is invisible until someone looks at that grade on the page, so it
     is caught here instead.
     """
@@ -3881,7 +3881,7 @@ def validate_vocab():
     # Every value in every vocabulary needs a colour rule, or it renders as an unstyled pill or
     # a colourless dot -- invisible until someone happens to look at that value on the page.
     # Autonomy went years rendering one flat accent for all six because nothing checked it.
-    css_path = os.path.join(ROOT, "styles.src.css")
+    css_path = os.path.join(ROOT, "styles.css")
     if os.path.exists(css_path):
         css = open(css_path).read()
         for axis, items, prefix, what in (
@@ -3893,7 +3893,7 @@ def validate_vocab():
                 if f".{prefix}-{item['slug']}" not in css:
                     problems.append(
                         f"vocab.json: {axis} '{item['slug']}' has no .{prefix}-{item['slug']} rule "
-                        f"in styles.src.css, so its {what} would render unstyled")
+                        f"in styles.css, so its {what} would render unstyled")
 
     if problems:
         print(f"data/vocab.json has {len(problems)} problem(s):", file=sys.stderr)

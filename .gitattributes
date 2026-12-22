@@ -18,10 +18,6 @@ sitemap.xml                linguist-generated=true
 llms.txt                   linguist-generated=true
 entry.schema.json          linguist-generated=true
 openapi.json               linguist-generated=true
-styles.css                 linguist-generated=true
-js/*.js                    linguist-generated=true
-# The sources sit beside them and match the line above; they are written by hand.
-js/*.src.js                linguist-generated=false
 
 # Deliberately absent from the list above:
 #
@@ -29,6 +25,9 @@ js/*.src.js                linguist-generated=false
 #   About a quarter of index.html sits outside the <!--...:START/END--> markers and is
 #   never regenerated, which is exactly the region a smuggled payload would live in.
 #   Collapsing it by default would hide the half that most needs reading.
+#
+#   js/app.js and js/contribute.js, for the same reason: the build writes tables between
+#   markers in both, and everything else in them is written by hand.
 #
 #   api/_lib/registry.js and api/_lib/shell.js, which are generated but short, and carry
 #   the shared chrome that /u/<handle> renders at request time.

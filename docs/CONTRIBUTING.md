@@ -12,7 +12,6 @@ Either way, nothing goes live until a maintainer merges a pull request.
 
 ```bash
 git clone https://github.com/yigitisik/whataifound.git && cd whataifound
-npm ci                         # needed so the build can minify scripts
 # edit data/entries.json (field definitions: docs/SCHEMA.md)
 python3 scripts/build.py       # validates, then regenerates the site
 python3 scripts/serve.py       # preview at http://localhost:8000
@@ -32,13 +31,13 @@ Never delete an entry. If it turns out wrong or already known, downgrade it and 
 
 ## Change code
 
-Edit the source files (`js/*.src.js`, `styles.src.css`, `scripts/`), run `python3 scripts/build.py`,
+Edit the source files (`js/`, `styles.css`, `scripts/`), run `python3 scripts/build.py`,
 and run `npm test` if you touched `api/`. Never hand-edit generated files; the list is in the
 [README](../README.md). The build enforces the rest, including:
 
 - no em dashes anywhere, commit messages included;
 - no requests to outside servers, no inline event handlers, no `action` on a form;
-- changes to `card()` and the other renderers made in both `js/app.src.js` and `scripts/build-site.py`.
+- changes to `card()` and the other renderers made in both `js/app.js` and `scripts/build-site.py`.
 
 Do not commit AI-tool working files (configs, transcripts, caches).
 
