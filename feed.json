@@ -9,6 +9,205 @@
   "favicon": "https://whataifound.org/assets/brand/favicon.svg",
   "items": [
     {
+      "id": "https://whataifound.org/finding/2026-12-21-hamiltonian-chiral-lattice-gauge-gpt-ada",
+      "url": "https://whataifound.org/finding/2026-12-21-hamiltonian-chiral-lattice-gauge-gpt-ada",
+      "title": "Hamiltonian lattice formulation of chiral SU(5) gauge theory with gapped mirror fermions, developed with GPT-Ada",
+      "content_text": "Nathaniel Craig presents a Hamiltonian lattice formulation of chiral gauge theories in 3 + 1 dimensions whose mirror fermions are gapped by a pairing field that preserves the gauge symmetry, realized for three generations of SU(5) fermions coupled to dynamical SU(5) gauge fields, and discloses that the results were obtained with extensive assistance from OpenAI's GPT-Ada; OpenAI says GPT-Ada produced the proof of principle.  On a lattice, the simplest discretization of a left-handed fermion brings a right-handed partner with it, and the weak force treats the two differently, which has kept the Standard Model off the lattice in a form that evolves in real time. Craig's earlier paper, recorded here as 2026-10-06-lattice-chiral-standard-model, built a gauge-invariant measure on a Euclidean spacetime lattice, which by the new paper's account does not yield a unitary real-time theory, because reflection positivity fails for overlap fermions at finite lattice spacing. The new 224-page preprint keeps time continuous and gaps the mirror fermions with a pairing field that preserves the gauge symmetry, in two realizations, one offered as a rigorous proof of principle and one as a plausible starting point for simulation; the same matter interaction admits the Standard Model gauge group. Its AI Use Disclosure says the results were obtained with the extensive assistance of GPT-Ada, the first model in OpenAI's Voyager program, and validated through analytic and numerical work, and that the main text is primarily human-written and AI-edited while the supplement is primarily AI-written and human-edited.  Lab: UC Santa Barbara, with OpenAI. Model: GPT-Ada (OpenAI). Verification: Claimed. Autonomy: Collaborative.",
+      "date_published": "2026-12-21T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "quantum-field-theory",
+        "gauge-theory",
+        "lattice",
+        "mathematical-physics",
+        "argument"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-20-bprl-fully-automated-insulin-delivery",
+      "url": "https://whataifound.org/finding/2026-12-20-bprl-fully-automated-insulin-delivery",
+      "title": "Home feasibility study of fully automated insulin delivery with a reinforcement-learning bolus module in 15 adults with type 1 diabetes",
+      "content_text": "A University of Virginia pilot study in 15 adults with type 1 diabetes found that adding a reinforcement-learning bolus-priming module to a neural-network automated insulin delivery system, so that meals need not be announced, kept time in range non-inferior in a supervised hotel phase (85.7% against 86.5%), and that time in range at home rose from 71.7% to 77.0% in the week the module was active, without more hypoglycaemia.  Most automated insulin delivery systems are hybrid: the user counts carbohydrates and announces meals before eating. The study added bolus priming using reinforcement learning (BPRL) to the group's earlier neural-network system, so that the pump doses for meals without being told about them. Participants used the system for a week at home without BPRL, then two days in a hotel with standardized meals, with BPRL switched on at random on the first or the second day, then a second week at home with BPRL active. The primary endpoint was non-inferiority of time in range, 3.9 to 10.0 mmol/L, with against without BPRL in the hotel; the home comparison of the second week against the first was secondary (p = 0.02).  Lab: University of Virginia Center for Diabetes Technology. Model: BPRL reinforcement-learning bolus module on a neural-network automated insulin delivery system. Verification: Peer reviewed. Autonomy: AI-led.",
+      "date_published": "2026-12-20T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "diabetes",
+        "endocrinology",
+        "automated-insulin-delivery",
+        "reinforcement-learning",
+        "prospective"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-19-bsd-rank-conjecture-openai",
+      "url": "https://whataifound.org/finding/2026-12-19-bsd-rank-conjecture-openai",
+      "title": "Rank part of the Birch and Swinnerton-Dyer conjecture claimed proved by OpenAI, with Lean proofs checked outside the company",
+      "content_text": "Four manuscripts released by OpenAI and credited to an unreleased internal model claim that the rank of every elliptic curve over ℚ equals the order of vanishing of its L-function at s = 1, that Tate-Shafarevich groups of abelian varieties over number fields are finite, the Riemann hypothesis for elliptic curves over ℚ and their symmetric powers, and the Tate conjecture for divisors in positive characteristic; Andrew Sutherland's independent checks accept Lean proofs of all of it except the symmetric powers and the higher-dimensional Tate case, with the rank statement matching Formal Conjectures word for word.  The 896-page manuscript 'On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q' proves rank E(ℚ) = ord_(s = 1)L(E, s) for every elliptic curve, the equality Wiles stated as the Millennium Prize problem, and says it does not determine the leading coefficient in general; the release's October paper on low Selmer corank gives the full formula in coranks zero and one. The 606-page companion proves that the Tate-Shafarevich group of every abelian variety over every number field is finite, by bounding the orders of its elements through a packing argument. The 988-page manuscript puts every zero of the completed L-function of SymᵐE on the line Re(s) = (m + 1)/2 for every m ≥ 1, through an arithmetic analogue of intersecting Frobenius graphs over finite fields. The 79-page manuscript proves the Tate conjecture for divisors on smooth proper varieties over finitely generated fields of characteristic p, integrally over finite fields, from the case of surfaces over finite fields, and deduces the full Birch and Swinnerton-Dyer formula and finite Tate-Shafarevich groups for abelian varieties over global function fields. Sutherland's checks at commit 25d68c07 covered 19,775 modules and 2,937,788 lines; comparator, both compare-mode checks and four further kernels accepted all five of OpenAI's challenges and a sixth, the elliptic-curve Riemann hypothesis, which Sutherland extracted from the rank proof, 48 checks in all.  Lab: OpenAI. Model: Unreleased internal OpenAI model, not named in the release. Verification: Formally verified. Autonomy: AI-led.",
+      "date_published": "2026-12-19T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "number-theory",
+        "elliptic-curves",
+        "arithmetic-geometry",
+        "bsd-conjecture",
+        "lean",
+        "argument",
+        "openai-math-release"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-18-m-theory-de-sitter-frontier-model",
+      "url": "https://whataifound.org/finding/2026-12-18-m-theory-de-sitter-frontier-model",
+      "title": "Explicit metastable de Sitter model in M theory constructed with a frontier OpenAI model",
+      "content_text": "G. Bruno De Luca, Eva Silverstein and Gonzalo Torroba present an explicit metastable de Sitter vacuum in M theory with cosmological constant Λ/M₄² ≃ 7 × 10⁻³⁵, stabilized by OM5 planes, a negatively curved twisted torus, flux, Casimir energy and E₈ wall magnetic energy, and write that an OpenAI model first proposed the construction by combining ingredients from the literature and derived its stability under standard effective-field-theory assumptions using strategies the authors supplied.  Whether string theory or M theory has metastable de Sitter vacua, the kind of accelerating expansion seen in our universe, has been argued over since the KKLT construction of 2003. In the 121-page paper the stabilization is two-tiered: the negative tension of OM5 planes nearly cancels the energy of a negatively curved twisted torus and the flux their charge requires, and additional flux, negative Casimir energy and E₈ wall magnetic energy compete with the remainder, giving a minimum at large radius where curvatures and field strengths are weak outside the OM5 cores. Section 1.2 says the authors prompted for a controlled de Sitter vacuum, suggesting their own earlier Casimir mechanism, and that among the responses was a variant of this construction combining it with a dual of the Giddings-Kachru-Polchinski flux square and a Hořava-Witten boundary. The model's stability argument was conditional and hard to parse, so the authors contributed specific strategies, after which further runs produced a simpler construction and a stability derivation that a second internal model checked independently. The authors then developed a more direct Hessian bound, quantified sensitivity to higher-dimension operators, and used AI to write numerical code and Lean proofs of flux quantization on the wall cycles.  Lab: Stanford University, LAPTh Annecy and Centro Atómico Bariloche, with OpenAI. Model: GPT-Ada (OpenAI), with other OpenAI models including GPT-6 Astra. Verification: Author verified. Autonomy: Collaborative.",
+      "date_published": "2026-12-18T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "string-theory",
+        "cosmology",
+        "de-sitter",
+        "mathematical-physics",
+        "construction"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-18-ai-scribe-nursing-telehealth-crossover",
+      "url": "https://whataifound.org/finding/2026-12-18-ai-scribe-nursing-telehealth-crossover",
+      "title": "Randomised crossover trial of an AI scribe for nurses in telephone and chat primary care in Finland",
+      "content_text": "In an eight-week open-label randomised crossover trial among 29 nurses in Finnish telephone and chat primary care, periods with Tandem Health's ambient AI scribe raised contacts per working day by 0.77 (95% CI 0.02 to 1.53), an effect seen in telephone consultations (1.60 more) but not in chat.  All nurses in the county's telephone and chat consultations were allocated to one of two opposing sequences of four two-week periods, alternating AI-assisted documentation with usual practice; according to the trial registration, the scribe transcribes the contact and drafts a note that the nurse reviews, edits and approves. The primary outcome was contacts per working day, estimated with mixed-effects models adjusted for sequence and calendar date over 806 working days. In telephone work the scribe also cut mean idle time between contacts by 1.69 minutes, and the effect varied widely between nurses, with a standard deviation of 1.38 contacts per day.  Lab: Kanta-Häme wellbeing services county and Helsinki University Hospital, with Tandem Health. Model: Tandem Health ambient AI scribe. Verification: Claimed. Autonomy: AI-assisted.",
+      "date_published": "2026-12-18T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "ambient-scribe",
+        "documentation",
+        "nursing",
+        "primary-care",
+        "rct",
+        "prospective"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-18-cvd-risk-incomplete-data-model",
+      "url": "https://whataifound.org/finding/2026-12-18-cvd-risk-incomplete-data-model",
+      "title": "AI model predicting five-year cardiovascular risk from incomplete records, developed in UK Biobank and validated in a Korean cohort",
+      "content_text": "A team from Sungkyunkwan University reports a model that predicts five-year cardiovascular disease incidence directly from incomplete records, encoding missing values as a token rather than imputing them, with an area under the ROC curve of 0.776 in UK Biobank and 0.702 in an external Korean cohort.  Standard cardiovascular risk calculators need every input, which records often lack. The model was trained on 475,781 UK Biobank participants and tested on 4,553 participants of the Korean Genome and Epidemiology Study, and it reports an uncertainty for each prediction; the authors say its risk scores stratified incidence up to ten years and that the uncertainty estimates picked out participants whose predictions were more reliable. It outperformed existing models in internal validation; the abstract makes no such claim for the external cohort. The model is publicly available.  Lab: Sungkyunkwan University. Model: Unnamed deep-learning risk model with missing-value tokens. Verification: Claimed. Autonomy: AI-assisted.",
+      "date_published": "2026-12-18T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "cardiology",
+        "risk-prediction",
+        "missing-data",
+        "retrospective",
+        "external-validation"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-15-ecdlp-subexponential-codex",
+      "url": "https://whataifound.org/finding/2026-12-15-ecdlp-subexponential-codex",
+      "title": "Subexponential elliptic curve discrete logarithms claimed in a preprint written mainly by OpenAI Codex, with a Lean existence proof",
+      "content_text": "A preprint by Kaiyi Zhang, which its provenance statement says is primarily AI-generated by OpenAI Codex with no part yet both checked and understood by a human, claims a deterministic classical algorithm for discrete logarithms on every elliptic curve over every finite field 𝔽_q in time L_q[1/2, √12], and gives a Lean proof that some algorithm runs in time L_q[1/2, c] for an unspecified constant c > 0.  Elliptic curves are used in cryptography because no classical algorithm was known to beat the generic square-root cost of Pollard's rho method on a general curve. The preprint builds, from elliptic nets, a weight that is nonzero only at the logarithm, evaluates sums of it through a link between elliptic nets, theta functions and Gaussian sums over lattices, and recovers the logarithm digit by digit. Its Theorem 1.1 is the Lean result: in release ec-dlog-lean-v1 of kzoacn/math, ECSolve.elliptic_discrete_logarithm states that a fixed deterministic single-tape machine returns the least j with jP = Q or reports that none exists, for any explicit finite field, smooth Weierstrass curve and points, within L_q[1/2, c] steps for some c > 0; the release reports a build of 522 modules and acceptance of the exported proofs by nanoda and con-leche. Theorem 1.2, the explicit constant √12, concerns a different algorithm and is proved on paper only.  Lab: Tsinghua University. Model: OpenAI Codex, model version not stated in the Hexagon record. Verification: Claimed. Autonomy: AI-led.",
+      "date_published": "2026-12-15T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "cryptography",
+        "algorithms",
+        "elliptic-curves",
+        "number-theory",
+        "lean",
+        "argument"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-11-ai-physiotherapy-low-back-pain-rct",
+      "url": "https://whataifound.org/finding/2026-12-11-ai-physiotherapy-low-back-pain-rct",
+      "title": "Randomised trial adding an AI-assisted app to physiotherapy for low back pain finds no clear benefit",
+      "content_text": "In a randomised trial of 60 patients with subacute or chronic nonspecific low back pain in Basel, adding an AI-assisted home physiotherapy app to in-person physiotherapy did not significantly improve disability at 12 weeks, a between-group difference of −4.1 points on the Oswestry Disability Index (95% CI −9.1 to 0.9), or pain.  Participants were randomised to in-person physiotherapy alone, nine sessions on the usual Swiss prescription, or the same plus the app, which supports home exercise and remote monitoring. Outcomes were measured at baseline and at weeks 4, 8 and 12, and 48 of 60 participants completed the study. Disability fell by 8.3 points with the app and 4.0 without, but the difference was not significant (p = 0.11), and neither was the difference in pain (p = 0.12). The authors conclude that there was no clear evidence of additional benefit, while describing a potentially clinically relevant improvement in disability that warrants further study.  Lab: University Hospital Basel. Model: Akina Cloud app (AI-assisted physiotherapy program). Verification: Peer reviewed. Autonomy: AI-assisted.",
+      "date_published": "2026-12-11T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "physiotherapy",
+        "low-back-pain",
+        "digital-health",
+        "rct",
+        "prospective",
+        "negative-result"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-10-tumor-genomics-patient-similarity",
+      "url": "https://whataifound.org/finding/2026-12-10-tumor-genomics-patient-similarity",
+      "title": "Patient-similarity model built on tumour genomics at Dana-Farber recovers known and proposes new therapy associations",
+      "content_text": "Dana-Farber researchers report in Cell a deep-learning framework that embeds tumour genomic profiles from real-world clinicogenomic data, groups patients into neighbourhoods and links them to treatment outcomes, recovering known biomarker-drug associations and proposing new ones, such as poorer durable response to cytotoxic chemotherapy in a neighbourhood defined by CDKN2A deletion across lung, pancreatic and unknown-primary cancers.  The framework was built on breast cancer and pan-cancer cohorts from Dana-Farber's Profile project, which holds tumour sequencing and clinical data from consenting patients over about a decade. It measures similarity between patients by their embedded tumour profiles rather than by cancer type, associates subgroups with shared therapeutic outcomes, and builds patient-specific neighbourhoods meant to inform treatment choices, including for patients without actionable biomarkers and those with cancer of unknown primary. In simulated retraining at successive dates the neighbourhoods shifted in ways that matched known changes in treatment, according to the institute's release.  Lab: Dana-Farber Cancer Institute. Model: Unnamed deep-learning patient-similarity embedding. Verification: Peer reviewed. Autonomy: Search scaffold.",
+      "date_published": "2026-12-10T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "oncology",
+        "precision-oncology",
+        "genomics",
+        "real-world-data",
+        "retrospective"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-09-genai-vs-group-intervention-distress-rct",
+      "url": "https://whataifound.org/finding/2026-12-09-genai-vs-group-intervention-distress-rct",
+      "title": "Three-arm randomised trial comparing a generative AI intervention with group intervention for emotional distress in young adults",
+      "content_text": "In a three-arm randomised trial of 68 young adults in China, group intervention reduced depressive and generalized anxiety symptoms and loneliness more than a generative AI intervention, while the AI intervention reduced social anxiety and insomnia more and improved self-concept clarity at some time points, with a waiting list as control.  The trial compared a generative AI intervention, delivered individually, with a traditional group intervention and a waiting-list control, and examined what mediated each effect. Loneliness mediated the group intervention's effect on depressive and anxiety symptoms, whereas the indirect effect of the AI intervention on depression through self-concept clarity was not significant. The authors conclude that the two approaches have complementary strengths. The authors are from Beijing Normal University, Minnan Normal University, the Central University of Finance and Economics and Peking University, and declare no competing interests.  Lab: Beijing Normal University. Model: Generative AI intervention, model not named in the abstract. Verification: Peer reviewed. Autonomy: AI-assisted.",
+      "date_published": "2026-12-09T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "mental-health",
+        "conversational-ai",
+        "young-adults",
+        "rct",
+        "prospective"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-02-cohen-lenstra-average-5-torsion",
+      "url": "https://whataifound.org/finding/2026-12-02-cohen-lenstra-average-5-torsion",
+      "title": "Average 5-torsion of imaginary quadratic class groups equals 2, the Cohen-Lenstra prediction, by Carlo Pagano with Google's Cogentic harness",
+      "content_text": "Carlo Pagano's paper, whose results it says were obtained semi-autonomously by Google's Cogentic harness on Gemini 4 under his steering, proves that the average size of the 5-torsion subgroup of the class group of an imaginary quadratic field is exactly 2, as Cohen and Lenstra predicted in 1984, the first prime beyond 3 for which the average is known; the harness also produced a Lean formalization.  For an odd prime ℓ the Cohen-Lenstra heuristics predict that the average of #Cl(K)[ℓ] over imaginary quadratic fields ordered by discriminant is 2; for ℓ = 3 this is Davenport and Heilbronn's 1971 theorem, and for ℓ = 5 the best bound for the sum up to X had been Soundararajan's X^(5/4 + ε). The 191-page paper parametrizes 5-torsion by an index-5 sublattice of ℤ², giving a seven-dimensional variety built from two Bhargava cubes, computes the main term from local densities, and controls the error with incomplete Eisenstein series, exponential sums and a measure-rigidity theorem from homogeneous dynamics. A corollary counts D₅ quintic fields unramified over an imaginary quadratic subfield, with asymptotic 3/(4π²) ⋅ Y^(1/2). Section 1.5 says the harness made three breakthroughs, a bound of O((log X)^C), then O(1), then the asymptotic through ergodic theory after Pagano pushed for one, and that Pagano then reformulated its method as relation lattices and sent it to reprove Davenport and Heilbronn and to bound the second moment of 3-torsion. The README says the harness also produced a Mathlib-only Lean 4 package of 4,534 files proving Theorem 1.1 with only the standard axioms.  Lab: Google DeepMind. Model: Internal version of Gemini 4 inside the Cogentic harness, with the Aletheia 2 harness. Verification: Author verified. Autonomy: AI-led.",
+      "date_published": "2026-12-02T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "number-theory",
+        "class-groups",
+        "cohen-lenstra",
+        "arithmetic-statistics",
+        "lean",
+        "argument"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-11-23-cogentic-fictitious-play-slow-convergence",
+      "url": "https://whataifound.org/finding/2026-11-23-cogentic-fictitious-play-slow-convergence",
+      "title": "Slow convergence of fictitious play in quadratic-size games from Google's Cogentic harness, a result already on arXiv",
+      "content_text": "A paper produced by Google's Cogentic harness on Gemini 4 constructs, for every d ≥ 1, a skew-symmetric zero-sum game of size 4d² + 14d − 10 on which tie-free simultaneous fictitious play has duality gap of order at least T^(−1/(d + 1)), an exponent of order N^(−1/2) in the game size N; Abernethy, Lazarsfeld and Wibisono had posted games of the same quadratic size with the same exponent on arXiv on 6 October 2026.  Karlin conjectured in 1959 that fictitious play converges at rate O(T^(−1/2)) in every zero-sum game. Daskalakis and Pan refuted the strong form with adversarial tie-breaking in 2014, and Wang refuted the weak form in 2025 with a 10 × 10 game coupling three copies of rock-paper-scissors at rate T^(−1/3); the open question was how the exponent scales with game size without ties, since iterating that construction needs games of exponential size. The 32-page paper embeds a single copy of each level inside the next with 4ℓ + 5 helper strategies, a run-and-reset gadget, so that play from the origin under lexicographic tie-breaking is strictly tie-free from the second round and the gap stays above κ_dT^(−1/(d + 1)). Its footnote says the main result 'was entirely obtained by Cogentic'.  Lab: Google Research. Model: Gemini 4 inside the Cogentic multi-agent harness. Verification: Already known. Autonomy: AI-led.",
+      "date_published": "2026-11-23T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "game-theory",
+        "fictitious-play",
+        "learning-dynamics",
+        "construction"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-11-18-cogentic-sample-compression-polynomial",
+      "url": "https://whataifound.org/finding/2026-11-18-cogentic-sample-compression-polynomial",
+      "title": "Sample compression schemes of size O(d² log² d) for every VC class, from Google's Cogentic harness with Shay Moran and Manfred Warmuth",
+      "content_text": "A paper by the seven builders of Google's Cogentic harness with Shay Moran and Manfred Warmuth, which says the proof was obtained autonomously by the harness on Gemini 4 Carbon, constructs a sample compression scheme of size O(d²log² d) for every binary concept class of VC dimension d, proving the polynomial form of the Floyd-Warmuth conjecture; the best bound depending only on d had been exponential.  Littlestone and Warmuth introduced sample compression in 1986, and Floyd and Warmuth conjectured in 1995 that every class of VC dimension d has a scheme of size O(d); Moran and Yehudayoff gave the first bound depending only on d in 2016, exponential in d. The 30-page paper proves the weaker conjecture, which asks only for size polynomial in d. Its AI Disclosure says the harness was prompted to resolve the conjecture with no hints, with targets in three tiers from a full resolution down to a subexponential bound, and that it found schemes of size about d¹⁶, then d⁶ and d³, then d²log³ d and finally d²log² d, at a cost of about 344 dollars at Gemini API prices; the authors then simplified the proof, improved the exposition and connected it to prior work, and take responsibility for its correctness.  Lab: Google Research. Model: Gemini 4 Carbon inside the Cogentic multi-agent harness. Verification: Author verified. Autonomy: AI-led.",
+      "date_published": "2026-11-18T00:00:00+00:00",
+      "date_modified": "2026-12-21T00:00:00+00:00",
+      "tags": [
+        "learning-theory",
+        "vc-dimension",
+        "sample-compression",
+        "argument"
+      ]
+    },
+    {
       "id": "https://whataifound.org/finding/2026-12-18-cas12f-synthetic-anti-crisprs",
       "url": "https://whataifound.org/finding/2026-12-18-cas12f-synthetic-anti-crisprs",
       "title": "De novo designed binders inhibit three Cas12f gene-editing nucleases in a bioRxiv preprint",
@@ -737,7 +936,7 @@
       "id": "https://whataifound.org/finding/2026-11-25-cogentic-deterministic-factoring",
       "url": "https://whataifound.org/finding/2026-11-25-cogentic-deterministic-factoring",
       "title": "Deterministic subexponential integer factoring claimed by Google's Cogentic harness",
-      "content_text": "A paper produced by Google's Cogentic agent harness on Gemini 4, with no human author, claims a deterministic algorithm that factors every composite N in time exp(3(ln N)^(3/4)) without randomness or unproven hypotheses, and a deterministic construction of a quadratic nonresidue modulo a prime p in time exp(O((ln p)^(1/2)ln ln p)), which would beat the Burgess barrier.  Without randomness, factoring has been exponential: Pollard and Strassen reached N^(1/4 + o(1)), and after nearly five decades Hittmeir reached N^(2/9 + o(1)) and Harvey N^(1/5 + o(1)). The 59-page paper claims exp(3(ln N)^(3/4)) = L_N[3/4, o(1)] unconditionally and deterministically. Its second result constructs a quadratic nonresidue modulo an odd prime p deterministically in subexponential time, against the unconditional Õ(p^(1/(4√e))) of Burgess and Vinogradov; under the generalized Riemann hypothesis this is easy, so the claim is that the hypothesis is not needed. The method pulls a quadratic character back into many quadratic fields and their biquadratic composita and walks short principal ideals with weighted lattice reduction. Every paper in the batch carries the same footnote: it 'was entirely obtained by Cogentic, an agentic framework for mathematical discovery, using Gemini 4 as the base model', with 'no human interaction other than the initial prompt for Cogentic to generate a full proof', and the harness was built by Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas and Di Wang. The harness paper (arXiv:2609.40324) describes an orchestrator that allocates independent provers across proof directions and passes their output through adversarial verifier agents before admitting it to a persistent ledger.  Lab: Google Research. Model: Gemini 4 inside the Cogentic multi-agent harness. Verification: Claimed. Autonomy: AI-led.",
+      "content_text": "A paper produced by Google's Cogentic agent harness on Gemini 4, with no human author, claims a deterministic algorithm that factors every composite N in time exp(3(ln N)^(3/4)) without randomness or unproven hypotheses, and a deterministic construction of a quadratic nonresidue modulo a prime p in time exp(O((ln p)^(1/2)ln ln p)), which would beat the Burgess barrier.  Without randomness, factoring has been exponential in the refereed literature: Pollard and Strassen reached N^(1/4 + o(1)), and after nearly five decades Hittmeir reached N^(2/9 + o(1)) and Harvey N^(1/5 + o(1)). The 59-page paper claims exp(3(ln N)^(3/4)) = L_N[3/4, o(1)] unconditionally and deterministically. Its second result constructs a quadratic nonresidue modulo an odd prime p deterministically in subexponential time, against the unconditional Õ(p^(1/(4√e))) of Burgess and Vinogradov; under the generalized Riemann hypothesis this is easy, so the claim is that the hypothesis is not needed. The method pulls a quadratic character back into many quadratic fields and their biquadratic composita and walks short principal ideals with weighted lattice reduction. Every paper in the batch carries the same footnote: it 'was entirely obtained by Cogentic, an agentic framework for mathematical discovery, using Gemini 4 as the base model', with 'no human interaction other than the initial prompt for Cogentic to generate a full proof', and the harness was built by Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas and Di Wang. The harness paper (arXiv:2609.40324) describes an orchestrator that allocates independent provers across proof directions and passes their output through adversarial verifier agents before admitting it to a persistent ledger.  Lab: Google Research. Model: Gemini 4 inside the Cogentic multi-agent harness. Verification: Claimed. Autonomy: AI-led.",
       "date_published": "2026-11-25T00:00:00+00:00",
       "date_modified": "2026-12-03T00:00:00+00:00",
       "tags": [
@@ -3492,7 +3691,7 @@
       "id": "https://whataifound.org/finding/2026-10-06-openai-math-collection",
       "url": "https://whataifound.org/finding/2026-10-06-openai-math-collection",
       "title": "719 manuscripts in 372 result families from an unreleased OpenAI model",
-      "content_text": "OpenAI published 722 manuscripts, 719 after three were withdrawn the next day, grouped into 372 claimed results across number theory, algebraic geometry, analysis, combinatorics, theoretical computer science and mathematical physics, all produced by an unreleased internal model, with Lean formalizations initially attached to 235 of the families; this entry's 2026-10-07 assessment recorded no outside checks, and later external checker reports are described below.  The repository's README says the model was posed about 4,000 open problems during an evaluation, that each result used on average three hours of ChatGPT Pro thinking compute, and that the output was aggregated into families and filtered for significance; a family groups a principal result with companions, consequences or alternative proofs. The families claimed include the full Birch-Swinnerton-Dyer formula in Selmer corank at most one, the quasi-Riemann hypothesis, a negative answer to Hilbert's tenth problem over the rationals, the Unique Games Conjecture, L = RL = BPL, matrix multiplication with exponent at most 9/4, Kakeya in three and four dimensions, nonamenability of Thompson's group F, isomorphism of the free group factors and Kadison's similarity conjecture, alongside dozens of counterexamples to named conjectures. Lean 4 formalizations are linked from 235 families; the formalization catalogue lists 162 papers whose main result is formalized and Comparator challenge files for checking the statements against permitted axioms. Ten families also come with abridged summaries of the model's reasoning. The README names two exceptions to the fixed procedure, the work on a zero-free region for the Riemann zeta function and the Hodge conjecture for CM abelian varieties, and says the write-up of the ℜs > 11/12 zero-free region was edited by humans for readability. On 2026-10-07 OpenAI withdrew three manuscripts after a sign error in 'Algebraicity of Weil classes on split abelian eightfolds' invalidated a cancellation argument used by two dependent papers, 'Algebraicity of Kuga-Satake Correspondences for K3 Surfaces' and 'The rational Hodge conjecture for products of K3 surfaces'; revised 14 others with proof repairs and corrected statements; and added formalizations, bringing the share of top-line results formalized, by its own count, to 300 of 719. At commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb the manuscript map links Lean from 242 families. External reports now include MathVet's model-assisted, pre-referee statement readings and Comparator records, and Carlos Toledo's cert-machine kernel checks and family-level statement readings. For example, for family 049, MathVet reports Comparator acceptance of AbhyankarSathaye on 2026-10-08 at OpenAI commit adc7f1241b42e322a6451854ab7e4b4c146bf78a; cert-machine reports Lean and nanoda acceptance on 2026-10-10 at fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb. These are reports about that individual challenge, not kernel verdicts on the whole paper or collection. The release has grown since: history.md records two manuscripts added on 26 October (local smoothing for the wave equation, and the refutation of the Exponential Time Hypothesis), one on 23 November (VP and VNP are different) and nine on 24 November in two new families, 379 on Euclidean tensor geometry and 380 on strongly polynomial linear programming. Entries split from these are 2026-10-26-local-smoothing-all-dimensions, 2026-10-26-eth-refuted-openai, 2026-11-24-strongly-polynomial-linear-programming, 2026-11-24-polynomial-hirsch-conjecture-disproof, 2026-11-24-erdos-rado-sunflower-conjecture and 2026-11-24-matmul-exponent-lower-bound. Later additions: six manuscripts on 4 December in family 381 on exotic four-spheres, twelve on 12 December in families 382 on periods and transcendence, 383 on Diophantine problems and 384 on the extended Riemann hypothesis, and four on 14 December in family 385 on Beal's conjecture; entries split from these are 2026-12-04-smooth-poincare-four-dimensional, 2026-12-12-schanuel-conjecture-openai, 2026-12-12-abc-vojta-openai, 2026-12-12-erh-every-number-field-openai and 2026-12-14-beal-conjecture-openai, and Andrew Sutherland's independent checks of the Lean for families 382 to 385 are recorded there.  Lab: OpenAI. Model: Unreleased internal OpenAI model, not named in the release. Verification: Claimed. Autonomy: AI-led.",
+      "content_text": "OpenAI published 722 manuscripts, 719 after three were withdrawn the next day, grouped into 372 claimed results across number theory, algebraic geometry, analysis, combinatorics, theoretical computer science and mathematical physics, all produced by an unreleased internal model, with Lean formalizations initially attached to 235 of the families; this entry's 2026-10-07 assessment recorded no outside checks, and later external checker reports are described below.  The repository's README says the model was posed about 4,000 open problems during an evaluation, that each result used on average three hours of ChatGPT Pro thinking compute, and that the output was aggregated into families and filtered for significance; a family groups a principal result with companions, consequences or alternative proofs. The families claimed include the full Birch-Swinnerton-Dyer formula in Selmer corank at most one, the quasi-Riemann hypothesis, a negative answer to Hilbert's tenth problem over the rationals, the Unique Games Conjecture, L = RL = BPL, matrix multiplication with exponent at most 9/4, Kakeya in three and four dimensions, nonamenability of Thompson's group F, isomorphism of the free group factors and Kadison's similarity conjecture, alongside dozens of counterexamples to named conjectures. Lean 4 formalizations are linked from 235 families; the formalization catalogue lists 162 papers whose main result is formalized and Comparator challenge files for checking the statements against permitted axioms. Ten families also come with abridged summaries of the model's reasoning. The README names two exceptions to the fixed procedure, the work on a zero-free region for the Riemann zeta function and the Hodge conjecture for CM abelian varieties, and says the write-up of the ℜs > 11/12 zero-free region was edited by humans for readability. On 2026-10-07 OpenAI withdrew three manuscripts after a sign error in 'Algebraicity of Weil classes on split abelian eightfolds' invalidated a cancellation argument used by two dependent papers, 'Algebraicity of Kuga-Satake Correspondences for K3 Surfaces' and 'The rational Hodge conjecture for products of K3 surfaces'; revised 14 others with proof repairs and corrected statements; and added formalizations, bringing the share of top-line results formalized, by its own count, to 300 of 719. At commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb the manuscript map links Lean from 242 families. External reports now include MathVet's model-assisted, pre-referee statement readings and Comparator records, and Carlos Toledo's cert-machine kernel checks and family-level statement readings. For example, for family 049, MathVet reports Comparator acceptance of AbhyankarSathaye on 2026-10-08 at OpenAI commit adc7f1241b42e322a6451854ab7e4b4c146bf78a; cert-machine reports Lean and nanoda acceptance on 2026-10-10 at fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb. These are reports about that individual challenge, not kernel verdicts on the whole paper or collection. The release has grown since: history.md records two manuscripts added on 26 October (local smoothing for the wave equation, and the refutation of the Exponential Time Hypothesis), one on 23 November (VP and VNP are different) and nine on 24 November in two new families, 379 on Euclidean tensor geometry and 380 on strongly polynomial linear programming. Entries split from these are 2026-10-26-local-smoothing-all-dimensions, 2026-10-26-eth-refuted-openai, 2026-11-24-strongly-polynomial-linear-programming, 2026-11-24-polynomial-hirsch-conjecture-disproof, 2026-11-24-erdos-rado-sunflower-conjecture and 2026-11-24-matmul-exponent-lower-bound. Later additions: six manuscripts on 4 December in family 381 on exotic four-spheres, twelve on 12 December in families 382 on periods and transcendence, 383 on Diophantine problems and 384 on the extended Riemann hypothesis, four on 14 December in family 385 on Beal's conjecture, and four on 19 December in family 386 on the Birch and Swinnerton-Dyer rank conjecture and Tate-Shafarevich groups; entries split from these are 2026-12-04-smooth-poincare-four-dimensional, 2026-12-12-schanuel-conjecture-openai, 2026-12-12-abc-vojta-openai, 2026-12-12-erh-every-number-field-openai, 2026-12-14-beal-conjecture-openai and 2026-12-19-bsd-rank-conjecture-openai, and Andrew Sutherland's independent checks of the Lean for families 382 to 386 are recorded there.  Lab: OpenAI. Model: Unreleased internal OpenAI model, not named in the release. Verification: Claimed. Autonomy: AI-led.",
       "date_published": "2026-10-06T00:00:00+00:00",
       "date_modified": "2026-10-07T00:00:00+00:00",
       "tags": [
