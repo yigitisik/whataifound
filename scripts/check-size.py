@@ -12,6 +12,7 @@ Reads only. Standard library only.
 import gzip
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,11 +32,11 @@ def read(path):
         return f.read()
 
 
-def dataset_rows(src):
-    """The ENTRIES array out of dataset.js, which build-site.py writes as plain JSON."""
-    start, end = "export const ENTRIES = Object.freeze(", ".map(Object.freeze));"
-    i = src.index(start) + len(start)
-    return json.loads(src[i:src.index(end, i)])
+def dataset_rows(src, entries):
+    """The records /api/dataset serves, using the field list build-site.py writes there."""
+    fields = json.loads(re.search(r"^export const FIELDS_SERVED = (.*);$", src, re.M).group(1))
+    return [{k: e[k] for k in fields if e.get(k) not in (None, "", [])}
+            | {"url": f"https://whataifound.org/finding/{e['id']}"} for e in entries]
 
 
 def show(n):
@@ -45,9 +46,10 @@ def show(n):
 def main():
     try:
         raw = read(ENTRIES)
-        count = len(json.loads(raw))
-        rows = dataset_rows(read(DATASET).decode("utf-8"))
-    except (OSError, ValueError) as e:
+        entries = json.loads(raw)
+        count = len(entries)
+        rows = dataset_rows(read(DATASET).decode("utf-8"), entries)
+    except (OSError, ValueError, AttributeError) as e:
         sys.exit(f"check-size: could not measure the registry: {e}")
 
     # Compact, because that is how api/_lib/http.js serialises a response.

@@ -3,7 +3,7 @@
 What to do when one JSON file stops being enough, and how to tell. For maintainers.
 
 `data/entries.json` holds the entries and `data/vocab.json` holds the grades.
-`api/_lib/dataset.js` and `api/_lib/registry.js` are generated copies.
+The API and the contribution form read `data/entries.json` directly, so neither holds a copy.
 
 **A database is the last step here, not the first.** The number growing fastest is the size of
 the home page's data download, and splitting that file fixes it without one.

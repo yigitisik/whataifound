@@ -59,9 +59,6 @@ jobs:
 
       - name: Fail if the committed site is out of date
         run: |
-          # feed.xml's lastBuildDate is a timestamp that changes on every run; it
-          # carries no registry content, so it is excluded from the drift check.
-          git checkout -- feed.xml
           if ! git diff --quiet; then
             echo "::error::Generated files differ from data/entries.json."
             echo "Run 'python3 scripts/build.py' and commit the result."

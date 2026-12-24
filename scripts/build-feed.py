@@ -64,7 +64,11 @@ def summary(e):
     return "  ".join(p for p in parts if p)
 
 
-now = datetime.now(timezone.utc)
+# The latest date in the data, not a clock. A clock rewrote feed.xml on every build, so CI
+# had to leave the file out of its drift check.
+updated = max([e.get("added") or "" for e in entries]
+              + [r.get("date") or "" for e in entries for r in (e.get("revisions") or [])],
+              default="")
 feed_url_json = f"{SITE}/feed.json"
 feed_url_xml = f"{SITE}/feed.xml"
 
@@ -126,7 +130,7 @@ rss = (
     "<description>New and updated entries in the whataifound.org registry of AI "
     "contributions to science and mathematics, graded on verification and autonomy.</description>\n"
     "<language>en</language>\n"
-    f"<lastBuildDate>{format_datetime(now)}</lastBuildDate>\n"
+    f"<lastBuildDate>{format_datetime(dt(updated))}</lastBuildDate>\n"
     f"<image><url>{SITE}/assets/brand/og.png</url><title>whataifound.org</title>"
     f"<link>{SITE}/</link></image>\n"
     + "\n".join(items_xml)

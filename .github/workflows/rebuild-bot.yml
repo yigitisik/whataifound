@@ -92,9 +92,6 @@ jobs:
       - name: Commit the regenerated site
         run: |
           set -euo pipefail
-          # feed.xml's lastBuildDate changes on every run and carries no registry
-          # content. Committing it would put a meaningless diff on every submission.
-          git checkout -- feed.xml
           if git diff --quiet; then
             echo "Nothing to regenerate."
             exit 0
@@ -115,7 +112,6 @@ jobs:
         run: |
           python3 scripts/check-integrity.py
           python3 scripts/build.py
-          git checkout -- feed.xml
           if ! git diff --quiet; then
             echo "::error::The build is not deterministic on this branch."
             git diff --stat

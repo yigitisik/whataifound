@@ -15,7 +15,7 @@
 //
 // Deliberately has no database and reads no environment. The static site works with the
 // API absent, and this endpoint has to keep working when Postgres is gone: it serves
-// generated data, not account data. Nothing here is per-session, which is why it is the
+// registry data, not account data. Nothing here is per-session, which is why it is the
 // one endpoint that overrides the blanket no-store (see the header block in vercel.json,
 // which must stay ahead of the /api/(.*) rule or that rule wins).
 import { json, methodNotAllowed } from "./_lib/http.js";
@@ -91,8 +91,8 @@ export default async function handler(req, res) {
     rows = rows.filter((e) => (e.added || "") >= since);
   }
 
-  // Newest first, matching the site. The generated module is sorted by id so that it
-  // diffs cleanly; the reading order is applied here.
+  // Newest first, matching the site. ENTRIES is sorted by id; the reading order is
+  // applied here.
   rows = [...rows].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 
   const total = rows.length;
@@ -118,8 +118,8 @@ export default async function handler(req, res) {
 
   rows = rows.slice(from, from + count);
 
-  // Cacheable, unlike every other endpoint here: this is generated data that changes
-  // only when the site is rebuilt, so the shared no-store default in json() is wrong for
+  // Cacheable, unlike every other endpoint here: this is registry data that changes
+  // only when the site is deployed, so the shared no-store default in json() is wrong for
   // it. Passed as an override rather than by changing that default, which is correct for
   // the per-session endpoints it was written for.
   return json(

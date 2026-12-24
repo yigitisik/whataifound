@@ -4,6 +4,11 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "ignoreCommand": "bash scripts/vercel-ignore-build.sh",
+  "functions": {
+    "api/**/*.js": {
+      "includeFiles": "data/entries.json"
+    }
+  },
   "rewrites": [
     {
       "source": "/u/:handle",

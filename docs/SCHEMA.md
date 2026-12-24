@@ -340,8 +340,8 @@ Common macros: `\mathbb{R}`, `\mathbb{Z}`, `\mathbb{E}`, `\log`, `\exp`, `\le`, 
 `\to`, `\infty`, `\varepsilon`, `\mathrm{SOP}_2` for a named class.
 
 Where there is no markup, the formula is rewritten as readable Unicode rather than dropped: a
-search snippet, a social card, JSON-LD and the feeds show `G(T) ≫ log T log₂ T`. `llms.txt`
-and the API return the TeX source, which a language model or a script reads directly.
+search snippet, a social card, JSON-LD and the feeds show `G(T) ≫ log T log₂ T`. The API
+returns the TeX source, which a language model or a script reads directly.
 
 ## Method tags
 
@@ -394,9 +394,9 @@ absent rather than sent as `null`. `data/entries.json` may gain fields at any ti
 appearing here; removing one from this list is a `version` bump.
 
 The endpoint reads no database and no environment, so it keeps working when Postgres is gone. It
-is generated into `api/_lib/dataset.js` by `build_api_dataset()` at build time, for the same
-reason `registry.js` is: a function that opens a data file at request time depends on that file
-being traced into the bundle, which fails quietly and only in production.
+reads `data/entries.json` from its own deployment, through `api/_lib/entries.js`. The
+`functions.includeFiles` line in `vercel.json` is what puts the file there; without it every
+endpoint that needs the registry answers 500.
 
 ## Adding an entry
 
