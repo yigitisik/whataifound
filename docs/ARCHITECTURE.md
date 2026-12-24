@@ -4,6 +4,9 @@ Decisions that are not obvious from the code, and that someone would otherwise r
 The code itself is commented where it is surprising; this file covers the choices that span
 more than one file.
 
+When the registry should stop being one JSON file, and what replaces it, is in
+[SCALING.md](SCALING.md).
+
 ## Why the site is pre-rendered
 
 The AI crawlers `robots.txt` invites (GPTBot, ClaudeBot, PerplexityBot, CCBot) largely do not

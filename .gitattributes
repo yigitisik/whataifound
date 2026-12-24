@@ -29,8 +29,9 @@ openapi.json               linguist-generated=true
 #   js/app.js and js/contribute.js, for the same reason: the build writes tables between
 #   markers in both, and everything else in them is written by hand.
 #
-#   api/_lib/registry.js and api/_lib/shell.js, which are generated but short, and carry
-#   the shared chrome that /u/<handle> renders at request time.
+#   api/_lib/registry.js and api/_lib/dataset.js, for the same reason again.
+#
+#   api/_lib/shell.js, which is generated but short, and carries the shared chrome that /u/<handle> renders at request time.
 
 # Normalise line endings so a contributor on Windows cannot rewrite every generated file
 # by opening it. The build writes LF and CI diffs the bytes.

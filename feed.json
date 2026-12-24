@@ -9,6 +9,115 @@
   "favicon": "https://whataifound.org/assets/brand/favicon.svg",
   "items": [
     {
+      "id": "https://whataifound.org/finding/2026-12-23-ai-guided-histology-training",
+      "url": "https://whataifound.org/finding/2026-12-23-ai-guided-histology-training",
+      "title": "Controlled study of AI-guided histology training for pathology residents finds small, inconsistent gains",
+      "content_text": "Among 121 first-year pathology residents, training guided by neural-network models of human vision raised immediate test accuracy on prostate biopsies by 5.4 points but not on breast biopsies, and two to three weeks later the pattern reversed, with a 5.6-point gain on breast and none established on prostate.  The models predicted how hard each image would be for a person, which set the order of practice, and visually enhanced the features that carry the diagnosis; the comparison group practised unassisted. Adjusted differences were 5.4 points for prostate (98.75% CI 0.8 to 10.0) and 2.3 for breast (-2.7 to 7.2) straight after training, then 2.9 for prostate (-2.2 to 8.0) and 5.6 for breast (0.5 to 10.6) at the delayed test. Prostate training was also faster, at 8.6 minutes against 10.6. A separate experiment with 446 lay participants found that ordering by difficulty mainly helped on easier cases and enhancement on harder ones.  Lab: Harvard Medical School and MIT, with Brigham and Women's Hospital and Boston Children's Hospital. Model: Artificial neural network models of human visual recognition. Verification: Peer reviewed. Autonomy: AI-assisted.",
+      "date_published": "2026-12-23T00:00:00+00:00",
+      "date_modified": "2026-12-24T00:00:00+00:00",
+      "tags": [
+        "pathology",
+        "medical-education",
+        "perceptual-learning",
+        "prospective"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-23-femoco-response-compression-agents",
+      "url": "https://whataifound.org/finding/2026-12-23-femoco-response-compression-agents",
+      "title": "Lower variational energy bound for the FeMoCo nitrogenase model, from an orbital basis devised by AI agents",
+      "content_text": "A team of Claude agents devised a way of choosing orbitals, called response compression, that let researchers lower the best published variational upper bound on the ground-state energy of a standard 76-orbital model of nitrogenase's iron-molybdenum cofactor by 3.333 millihartree, using half the bond dimension of the previous record.  FeMoCo is where nitrogenase turns atmospheric nitrogen into ammonia, and its electronic structure is a benchmark for comparing classical methods with quantum computers. Any trial wavefunction gives an upper bound on the true energy, so a lower value is a better one. Two teams of four agents, without web access, had 23.5 hours on four GPUs each to invent a method. The winning team used a small density matrix renormalization group (DMRG) calculation to pick a reference state, then coupled-cluster amplitudes to rotate and order the orbitals so that less entanglement has to be carried. The search itself ended 6.2 millihartree above the record; the authors kept the agents' orbitals and ran larger calculations to bond dimension D = 9,000, reaching −22140.399466 hartree against the earlier −22140.396133 at D = 18,000.  Lab: University of Toronto and Vector Institute, with Shanghai Jiao Tong University and Shanghai Innovation Institute. Model: Claude Fable 5.2 and Claude Opus 5.5, with GPT-6 Pro consulted. Verification: Author verified. Autonomy: AI-led.",
+      "date_published": "2026-12-23T00:00:00+00:00",
+      "date_modified": "2026-12-24T00:00:00+00:00",
+      "tags": [
+        "quantum-chemistry",
+        "nitrogenase",
+        "dmrg",
+        "llm-agents",
+        "algorithms",
+        "computation"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-22-is-man-robotic-ultrasound-crossover",
+      "url": "https://whataifound.org/finding/2026-12-22-is-man-robotic-ultrasound-crossover",
+      "title": "Supervised robotic ultrasound run by language-model agents, tested in a two-centre randomised crossover study",
+      "content_text": "IS-MAN, a robot that plans, performs and reports ultrasound examinations using large language model agents under supervision, completed 91.7% of scans in a prospective randomised crossover study of 301 participants at two centres, with more complete scans and better image quality than junior radiologists.  The system pairs a motion module, which holds the probe with adaptive force control and visual servoing, with a cognitive module in which language model agents handle triage, scan planning, image interpretation, the report and a management recommendation. The images it acquired supported thyroid nodule risk stratification with an area under the curve of 0.849, a figure the authors describe as acquisition-dependent. Of the participants, 98.7% perceived the examination as safe.  Lab: The First Affiliated Hospital of Sun Yat-sen University and Northwestern Polytechnical University, with collaborators including Lanwon Technology. Model: IS-MAN (the underlying language model is not named in the abstract). Verification: Peer reviewed. Autonomy: AI-led.",
+      "date_published": "2026-12-22T00:00:00+00:00",
+      "date_modified": "2026-12-24T00:00:00+00:00",
+      "tags": [
+        "ultrasound",
+        "robotics",
+        "thyroid",
+        "llm-agents",
+        "rct",
+        "prospective"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-22-madevolve-twist-bao-reconstruction",
+      "url": "https://whataifound.org/finding/2026-12-22-madevolve-twist-bao-reconstruction",
+      "title": "Baryon acoustic oscillation reconstruction algorithm found by language-model search and applied to DESI data",
+      "content_text": "MadEvolve, an evolutionary search driven by language models, found a modified algorithm for sharpening the baryon acoustic oscillation signal in galaxy surveys that cut the uncertainty on the main distance measure by 8 to 11% on independent simulations, and by 8, 2 and 12% in three redshift bins of real DESI data.  Reconstruction partly undoes the motion of galaxies since the early universe, so that a fixed length scale imprinted then can be measured more precisely. Starting from the standard method, 101 generations of model-proposed code changes, scored on simulated surveys, led to TWIST, which changes the smoothing filter and the treatment of the survey's selection function, adds a second-order tidal term and solves for the displacement twice. Two changes account for 94% of the gain, and the search took 9.2 hours on one GPU and about $48 of model queries. Used with microwave background and supernova data, the new measurements lower the preference for evolving dark energy from 2.5–3.8σ to 2.0–3.3σ, depending on the supernova sample.  Lab: University of Wisconsin-Madison, with MIT, the Center for Astrophysics and Perimeter Institute. Model: MadEvolve with Claude Opus 5, GPT-5.5 and Gemini 3 Flash Preview. Verification: Claimed. Autonomy: Search scaffold.",
+      "date_published": "2026-12-22T00:00:00+00:00",
+      "date_modified": "2026-12-24T00:00:00+00:00",
+      "tags": [
+        "cosmology",
+        "dark-energy",
+        "galaxy-surveys",
+        "evolutionary-search",
+        "algorithms"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-21-echofocus-measure-pediatric-echo",
+      "url": "https://whataifound.org/finding/2026-12-21-echofocus-measure-pediatric-echo",
+      "title": "EchoFocus-Measure automates measurements from pediatric and congenital heart ultrasound",
+      "content_text": "A model from Boston Children's Hospital reads full pediatric echocardiograms and estimates left ventricular ejection fraction with a median absolute error of 2.8 percentage points on the hospital's own studies, 3.8 on studies referred from outside and 6.7 on a public dataset from elsewhere.  The model extracts 18 measurements and 10 qualitative assessments from a whole study, adding a transformer that weighs the most informative views to the existing PanEcho architecture. It was developed and internally tested on 217,435 echocardiograms from 75,337 patients, split 80 to 20, and also run on 3,096 referral studies and the EchoNet-Peds dataset. It outperformed a fine-tuned PanEcho. When ejection fraction was adjudicated in studies with above-median error, the model's error of 2.4 points was within the 3.7 points by which human readers differed. Qualitative assessments were weaker on referral studies, with areas under the curve of 0.77 to 0.92 against 0.88 to 0.95 internally.  Lab: Boston Children's Hospital / Harvard Medical School. Model: EchoFocus-Measure. Verification: Peer reviewed. Autonomy: AI-assisted.",
+      "date_published": "2026-12-21T00:00:00+00:00",
+      "date_modified": "2026-12-24T00:00:00+00:00",
+      "tags": [
+        "cardiology",
+        "echocardiography",
+        "pediatrics",
+        "congenital-heart-disease",
+        "retrospective",
+        "external-validation"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-05-09-dulce-ecg-liver-clinician-engagement",
+      "url": "https://whataifound.org/finding/2026-05-09-dulce-ecg-liver-clinician-engagement",
+      "title": "AI-ECG screening for liver disease had a higher diagnostic yield among clinicians who engaged with its alerts",
+      "content_text": "In a post hoc analysis of the AI arm of the DULCE trial at Mayo Clinic, 10.6% of patients flagged by an ECG model were newly diagnosed with advanced chronic liver disease when their clinician was in the top quarter for responding to alerts, against 2.9% for the other clinicians, whose overall detection of advanced disease did not differ significantly from usual care.  DULCE randomised 98 primary care teams to receive the model's alerts or not. Across 15,596 adults having routine ECGs, new diagnoses of advanced chronic liver disease rose from 0.5% to 1.0% (odds ratio 2.09, 95% CI 1.22 to 3.55). This follow-up covers the 110 clinicians who received at least one alert, for 1,385 flagged patients. Engagement meant ordering the recommended test or recording a reason not to; it averaged 29.8%, and was 89.1% of alerts in the top quarter (27 clinicians) against 15.2% among the rest (83). Among flagged patients the odds ratio for advanced disease was 2.99 (1.73 to 5.16), from 29 diagnoses in 274 patients against 32 in 1,111. Against the control arm, detection of advanced disease was higher for high-engagement clinicians (3.88, 2.04 to 7.39) but not significantly so for the rest (1.42, 0.82 to 2.46), although the rest still found more fibrosis of any stage (1.90, 1.12 to 3.23). Among patients the model did not flag, the two groups tested and diagnosed at similar rates.  Lab: Mayo Clinic. Model: ECG-based machine-learning model for advanced chronic liver disease (ECG-ML). Verification: Peer reviewed. Autonomy: AI-assisted.",
+      "date_published": "2026-05-09T00:00:00+00:00",
+      "date_modified": "2026-12-24T00:00:00+00:00",
+      "tags": [
+        "hepatology",
+        "ecg",
+        "screening",
+        "primary-care",
+        "implementation",
+        "post-hoc"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2025-12-17-dulce-ai-ecg-advanced-liver-disease",
+      "url": "https://whataifound.org/finding/2025-12-17-dulce-ai-ecg-advanced-liver-disease",
+      "title": "Pragmatic randomised trial of an AI-ECG for undiagnosed advanced liver disease in primary care (DULCE)",
+      "content_text": "Alerting primary care clinicians when a machine-learning model read signs of advanced liver disease in a routine ECG raised new diagnoses of chronic liver disease with advanced fibrosis within 180 days from 0.5% to 1.0% of 15,596 adults, in a cluster-randomised trial across 98 Mayo Clinic care teams.  Care teams in Minnesota and Wisconsin were randomised to receive the model's alerts (8,034 patients) or to usual care (7,562). The model ran on ECGs already taken for other reasons, and a positive result came with a recommendation for staged fibrosis testing. The primary outcome was met by 78 patients in the alert arm and 35 in usual care (odds ratio 2.09, 95% CI 1.22 to 3.55). Among patients the model flagged, the rates were 4.4% and 1.1% (4.37, 1.94 to 9.88). Diagnoses of any fibrosis rose from 0.5% to 1.7% (3.17, 1.86 to 5.40). In its published development study the model separated patients with chronic liver disease from matched controls with an area under the curve of 0.858.  Lab: Mayo Clinic. Model: ECG-based machine-learning model for advanced chronic liver disease (ECG-ML). Verification: Peer reviewed. Autonomy: AI-assisted.",
+      "date_published": "2025-12-17T00:00:00+00:00",
+      "date_modified": "2026-12-24T00:00:00+00:00",
+      "tags": [
+        "hepatology",
+        "ecg",
+        "screening",
+        "primary-care",
+        "rct",
+        "prospective"
+      ]
+    },
+    {
       "id": "https://whataifound.org/finding/2026-12-21-hamiltonian-chiral-lattice-gauge-gpt-ada",
       "url": "https://whataifound.org/finding/2026-12-21-hamiltonian-chiral-lattice-gauge-gpt-ada",
       "title": "Hamiltonian lattice formulation of chiral SU(5) gauge theory with gapped mirror fermions, developed with GPT-Ada",

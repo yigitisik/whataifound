@@ -81,7 +81,8 @@ accounts and UI contributions stay off git's critical path: [docs/ARCHITECTURE.m
 ### Generated files: never hand-edit
 
 `finding/`, `topic/`, `lab/`, `llms.txt`, `sitemap.xml`, `feed.xml`, `feed.json`,
-`entry.schema.json`, `openapi.json`, `data/math.json`, `api/_lib/registry.js`, `api/_lib/shell.js`, the marked tables in `js/app.js` and `js/contribute.js`, and anything between
+`entry.schema.json`, `openapi.json`, `data/math.json`, `api/_lib/shell.js`, the marked tables in `js/app.js`, `js/contribute.js`,
+`api/_lib/registry.js` and `api/_lib/dataset.js`, and anything between
 `<!--…:START-->` / `<!--…:END-->` markers in `index.html`, `review.html`, `contributors.html`,
 `methodology.html`, `visuals.html`, `contribute.html`, `developers.html`, `contact.html` or the
 GitHub issue templates. That includes
@@ -100,7 +101,8 @@ whataifound/
 ├── js/                     # browser scripts, served as written, nothing bundled
 ├── api/                    # Vercel functions. Server-side only, never sent to a browser
 │   ├── _lib/               #   session, handles, db, http, roles, github, proposal rules
-│   │                       #   registry.js and shell.js in here are GENERATED
+│   │                       #   shell.js is GENERATED, as are the marked lists in
+│   │                       #   registry.js and dataset.js; entries.js reads the data
 │   ├── auth/               #   Google OIDC: start, callback, signout
 │   └── u|me|signals|proposals|account|admin
 ├── db/                     # run in number order against Postgres; each is idempotent
@@ -185,7 +187,7 @@ fork's PR gets one only once a maintainer authorises it ([docs/SETUP.md](docs/SE
   content one. The `SearchAction` target `/?q=` is allowed back in by a longer, and therefore
   winning, rule.
 - `llms.txt` gives LLM crawlers a markdown map: what the registry is, when to reach for it, both
-  grading scales, the data files, and every finding with its grades.
+  grading scales, the data files, and the topic and lab pages that list every finding.
 - `openapi.json` describes `/api/dataset` and `/api/health` in OpenAPI 3.1, generated from the same
   vocabulary tables the endpoint validates against, so the spec cannot promise a grade the API
   rejects. `entry.schema.json` is served from the root because that is the `$id` it declares.

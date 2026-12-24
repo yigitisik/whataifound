@@ -176,15 +176,6 @@ REG_ROLE_HEADING = {
     "registry": "Also recorded at",
 }
 REG_ROLE_ORDER = list(REG_ROLE_HEADING)
-# The short form for llms.txt, where the line has no room for a heading. Same roles, and
-# validate_vocab() pins both tables to the vocabulary so neither can fall behind it.
-REG_ROLE_SHORT = {
-    "verification": "machine-checked record",
-    "trial": "trial registration",
-    "regulatory": "regulatory record",
-    "problem": "open-problem record",
-    "registry": "also listed at",
-}
 
 # What each source link is: the original work, the claim about it, or the case against.
 # Not a grade - see the note in vocab.json. Array order is display order, and it is the
@@ -1822,12 +1813,14 @@ def build_llms_txt(entries):
     """A markdown map of the registry, at the root, for LLM crawlers.
 
     Answer engines ingest this far more reliably than they render a JS app. It states
-    what the registry is, what the grades mean, and links every entry, so a model
-    that never runs app.js can still cite an individual finding accurately.
+    what the registry is, what the grades mean, and where the findings are listed.
+
+    It links the topic and lab pages rather than every finding. Those pages are
+    pre-rendered and carry each finding with its grades, so a crawler that never runs
+    app.js still reaches all of them, and this stays a map: listing every entry made it
+    270 KB and rewrote it on every entry change. No entry counts here for the same reason.
     """
-    by_field = {}
-    for e in entries:
-        by_field.setdefault(e.get("field", "other"), []).append(e)
+    fields = {e.get("field", "other") for e in entries}
 
     lines = [
         "# whataifound.org",
@@ -1838,7 +1831,7 @@ def build_llms_txt(entries):
         "> press release. Negative results (already known, disputed, refuted) stay on the",
         "> record rather than being deleted.",
         "",
-        f"Maintained as an independent editorial project. {len(entries)} entries on record. "
+        "Maintained as an independent editorial project. "
         "Data is CC BY 4.0; cite as whataifound.org.",
         "",
         "## When to use this registry",
@@ -1902,52 +1895,21 @@ def build_llms_txt(entries):
         f"- [RSS]({SITE}/feed.xml) · [JSON Feed]({SITE}/feed.json): new and updated entries",
         "",
     ]
-    # The lab hubs, which the per-field listing below cannot reach: it groups by field, so
-    # an organisation working across three of them had no URL here at all while every topic
-    # had one. Same purpose as the "All N in one page" line under each field heading.
+    lines += ["## Findings by topic", "",
+              "Every finding in the registry is on exactly one of these pages, with its claim, "
+              "its grades and a link to its own page.", ""]
+    lines += [f"- [{FIELD_LABEL.get(f, f)}]({SITE}/topic/{f})"
+              for f in sorted(fields, key=lambda k: FIELD_LABEL.get(k, k))]
+    lines.append("")
+    # An organisation working across several fields has no single topic page.
     groups = lab_groups(entries)
     hubbed = sorted((o for o in groups if lab_hub_url(groups, o)),
-                    key=lambda o: (-len(groups[o]), o))
+                    key=str.lower)
     if hubbed:
-        lines += ["## By lab", "",
+        lines += ["## Findings by lab", "",
                   "Every finding credited to one organisation, on one page.", ""]
-        lines += [f"- [{o}]({SITE}/lab/{slugify(o)}): {len(groups[o])} findings"
+        lines += [f"- [{o}]({SITE}/lab/{slugify(o)})"
                   for o in hubbed]
-        lines.append("")
-    lines += ["## Findings", ""]
-    for field in sorted(by_field, key=lambda k: FIELD_LABEL.get(k, k)):
-        lines.append(f"### {FIELD_LABEL.get(field, field)}")
-        lines.append("")
-        # The index page for this field, so a crawler that wants the group rather than
-        # the individual results has a URL to cite for it.
-        lines.append(f"All {len(by_field[field])} in one page: {SITE}/topic/{field}")
-        lines.append("")
-        for e in sorted(by_field[field], key=lambda x: x.get("date", ""), reverse=True):
-            ver = VER_LABEL.get(e["verification"], e["verification"])
-            aut = AUT_LABEL.get(e["autonomy"], e["autonomy"])
-            # Where else the result is recorded, named inline rather than left to the
-            # finding page. This is the line a model quoting us reads, and "formally
-            # verified" with a citable record id behind it is a different claim from the
-            # same words alone.
-            #
-            # Labelled per role, not with one phrase for all of them. This said
-            # "machine-checked record" for every registration, which was true while
-            # Palomar was the only one and became false the moment a problem tracker was
-            # added: a model would have read "machine-checked" off a record that checks
-            # nothing mechanically.
-            reg_by_role = {}
-            for r in (e.get("registrations") or []):
-                meta = REGISTRY.get(r.get("registry")) or {}
-                reg_by_role.setdefault(meta.get("role"), []).append(
-                    f"{meta.get('name', r.get('registry'))} {r.get('id')}")
-            reg = "; ".join(
-                f"{REG_ROLE_SHORT[role]}: {', '.join(reg_by_role[role])}"
-                for role in REG_ROLE_ORDER if reg_by_role.get(role))
-            lines.append(
-                f"- [{e['title']}]({SITE}/finding/{e['id']}): {e['claim']} "
-                f"({e.get('lab', '')}, {e.get('model', '')}, {e.get('date', '')}; "
-                f"verification: {ver}; autonomy: {aut}"
-                + (f"; {reg}" if reg else "") + ")")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
@@ -2072,8 +2034,8 @@ def build_app_js():
         f.write(src)
 
 
-def build_contribute(entries):
-    """Fill /contribute's selects and its entry picker from the vocabulary and the data.
+def build_contribute():
+    """Fill /contribute's selects from the vocabulary.
 
     Pre-rendered rather than built by contribute.js, for the same reason every other list
     on this site is: the options are a property of the registry, not of the session, and
@@ -2083,6 +2045,10 @@ def build_contribute(entries):
     contribute.js still needs the two grade vocabularies in JavaScript, because the
     challenge form swaps one select for the other when the axis changes. That block is
     generated too, into the same marker pattern app.js uses.
+
+    The entry picker is the exception. contribute.js fills it from data/entries.json,
+    because rendering it here put every title in contribute.html and three more tables in
+    contribute.js, and rewrote both files on every entry.
     """
     def options(items, value=lambda i: i["slug"], label=lambda i: i["label"],
                 title=lambda i: i.get("short", "")):
@@ -2104,19 +2070,10 @@ def build_contribute(entries):
                          for slug, label in sorted(FIELD_LABEL.items(), key=lambda kv: kv[1])),
                  "field options", "contribute.html")
 
-    # The option's *value* is the title, not the id, because that is the string a
-    # datalist filters on. Chrome also matches the label text, but Firefox matches the
-    # value alone, so an id-valued list would silently stop autocompleting there.
-    # contribute.js maps the chosen title back to an id before submitting.
-    src = inject(src, "<!--ENTRYLIST:START-->", "<!--ENTRYLIST:END-->",
-                 "".join(f'<option value="{attr(e["title"])}"></option>'
-                         for e in sorted(entries, key=lambda e: e["title"])),
-                 "entry picker", "contribute.html")
     with open(path, "w") as f:
         f.write(src)
 
-    # The JavaScript side: labels and definitions for the two grade axes, plus the
-    # current grades per entry so the challenge form can show what it is arguing against.
+    # The JavaScript side: labels and definitions for the two grade axes.
     js_path = os.path.join(ROOT, "js", "contribute.js")
     with open(js_path) as f:
         js = f.read()
@@ -2127,22 +2084,10 @@ def build_contribute(entries):
                   f'short:{json.dumps(i.get("short", ""))}' + "}"
             for i in items) + "]"
 
-    by_id = sorted(entries, key=lambda e: e["id"])
-    grades = ",".join(
-        f'\n  {json.dumps(e["id"])}:[{json.dumps(e["verification"])},{json.dumps(e["autonomy"])}]'
-        for e in by_id)
-    # Title to id, for the picker. Lowercased keys so a pasted title with different
-    # capitalisation still resolves rather than being treated as an unknown entry.
-    ids = ",".join(f'\n  {json.dumps(e["title"].lower())}:{json.dumps(e["id"])}'
-                   for e in by_id)
-    titles = ",".join(f'\n  {json.dumps(e["id"])}:{json.dumps(e["title"])}' for e in by_id)
     payload = ("\n"
                f"const VER = {table(VER)};\n"
                f"const AUT = {table(AUT)};\n"
-               f"const SRC_KINDS = {table(SRC)};\n"
-               f"const GRADES = {{{grades}\n}};\n"
-               f"const ID_BY_TITLE = {{{ids}\n}};\n"
-               f"const TITLE_BY_ID = {{{titles}\n}};\n")
+               f"const SRC_KINDS = {table(SRC)};\n")
     js = inject(js, "/*VOCAB:START*/", "/*VOCAB:END*/", payload,
                 "vocabulary tables", "js/contribute.js")
     with open(js_path, "w") as f:
@@ -2262,48 +2207,22 @@ def build_api_shell(updated):
         f.write(src)
 
 
-def build_api_registry(entries):
-    """Write the entry ids and the vocabulary into api/_lib/registry.js.
+def build_api_registry():
+    """Write the vocabularies into api/_lib/registry.js.
 
-    Same problem as app.js, different runtime. A Vercel function validating a signal or
-    a proposal has to know which entry ids exist and which grades are real, and reading
-    data/entries.json at request time would make the API depend on that file being
-    traced into the deployment bundle - a detail that fails silently and only in
-    production.
-
-    Generating it means the check is an allowlist rather than a pattern: a signal filed
-    against an id nobody can navigate to would be counted but never displayed, which is
-    worse than an error because nothing surfaces it.
+    Same problem as app.js, different runtime: a Vercel function validating a signal or a
+    proposal has to know which grades, source kinds and fields are real. The entry ids are
+    not written here. registry.js reads those from data/entries.json, so an entry change
+    leaves this file alone.
     """
     path = os.path.join(ROOT, "api", "_lib", "registry.js")
     with open(path) as f:
         src = f.read()
 
-    # Sorted, so the generated file is a function of the data and not of the order
-    # entries happen to sit in. A reordered data file must not produce a diff here.
-    ids = sorted(e["id"] for e in entries)
-    lines = ",".join(f"\n  {json.dumps(i)}" for i in ids)
-
     def arr(name, values):
         return f"export const {name} = {json.dumps(values)};"
 
-    # The two grades per entry, so a grade challenge proposing the grade the entry
-    # already carries is refused at the point of typing rather than by a maintainer.
-    # Only these two fields: this is a validation table, not a copy of the registry.
-    by_id = {e["id"]: [e["verification"], e["autonomy"]] for e in entries}
-    grades = ",".join(f"\n  {json.dumps(i)}: {json.dumps(by_id[i])}" for i in ids)
-
-    # Titles, so a contribution can be named on /account and on a public profile without
-    # either page loading the whole 137 KB registry to look one up. This is display data
-    # rather than validation data, which is why it is a separate table: nothing in the
-    # API branches on a title.
-    titles = {e["id"]: e["title"] for e in entries}
-    title_rows = ",".join(f"\n  {json.dumps(i)}: {json.dumps(titles[i])}" for i in ids)
-
     payload = ("\n"
-               f"export const ENTRY_IDS = new Set([{lines}\n]);\n"
-               f"export const ENTRY_GRADES = {{{grades}\n}};\n"
-               f"export const ENTRY_TITLES = {{{title_rows}\n}};\n"
                + arr("VERIFICATION", [v["slug"] for v in VER]) + "\n"
                + arr("AUTONOMY", [a["slug"] for a in AUT]) + "\n"
                + arr("SOURCE_KINDS", SRC_ORDER) + "\n"
@@ -2333,40 +2252,19 @@ DATASET_FIELDS = [
 ]
 
 
-def build_api_dataset(entries, updated):
-    """Write the registry projection into api/_lib/dataset.js.
+def build_api_dataset():
+    """Write the promised field list into api/_lib/dataset.js.
 
-    Sorted by id, so the generated file is a function of the data rather than of the
-    order entries happen to sit in: a reordered data file must not produce a diff here.
-    The handler sorts into date order itself, which is cheap and keeps this file stable.
-
-    Optional fields are omitted rather than emitted as null. A consumer testing
-    `if (entry.year_posed)` gets the same answer either way, and omission keeps the
-    generated file honest about the fact that only 14 of 56 entries carry one.
-
-    GENERATED is the same data-derived stamp the footer shows, not a clock: this script
-    imports no time module on purpose (see the note at the top), so a rebuild that
-    changes no data produces no diff here either.
+    Only the list. dataset.js reads the entries themselves from data/entries.json, so an
+    entry change leaves this file alone; openapi_spec() publishes the same list.
     """
     path = os.path.join(ROOT, "api", "_lib", "dataset.js")
     with open(path) as f:
         src = f.read()
 
-    rows = []
-    for e in sorted(entries, key=lambda x: x["id"]):
-        rec = {k: e[k] for k in DATASET_FIELDS if e.get(k) not in (None, "", [])}
-        # The one derived field: a consumer should not have to know how we build a URL.
-        rec["url"] = f"{SITE}/finding/{e['id']}"
-        rows.append("  " + json.dumps(rec, ensure_ascii=False))
-
-    payload = ("\n"
-               f"export const GENERATED = {json.dumps(updated)};\n"
-               "export const ENTRIES = Object.freeze([\n"
-               + ",\n".join(rows) + "\n"
-               "].map(Object.freeze));\n"
-               f"export const FIELDS_SERVED = {json.dumps(DATASET_FIELDS + ['url'])};\n")
-    src = inject(src, "/*DATASET:START*/", "/*DATASET:END*/", payload,
-                 "dataset projection", "api/_lib/dataset.js")
+    src = inject(src, "/*DATASET:START*/", "/*DATASET:END*/",
+                 f"\nexport const FIELDS_SERVED = {json.dumps(DATASET_FIELDS + ['url'])};\n",
+                 "dataset field list", "api/_lib/dataset.js")
 
     with open(path, "w") as f:
         f.write(src)
@@ -2510,7 +2408,7 @@ def dataset_constants():
     return out
 
 
-def openapi_spec(entries, updated):
+def openapi_spec(entries):
     """The public API as an OpenAPI 3.1 document, generated from the same tables the
     endpoint validates against.
 
@@ -2625,8 +2523,8 @@ def openapi_spec(entries, updated):
                 "Data is CC BY 4.0; cite as whataifound.org.\n\n"
                 "The complete registry is also downloadable in one request as "
                 f"[{SITE}/data/entries.json]({SITE}/data/entries.json). Take that when you "
-                "want everything; use this endpoint when you want a filtered slice.\n\n"
-                f"Content last generated {updated}."
+                "want everything; use this endpoint when you want a filtered slice. "
+                "`generated` in the reply is the latest date in the data."
             ),
             "license": {"name": "CC BY 4.0",
                         "url": "https://creativecommons.org/licenses/by/4.0/"},
@@ -2831,9 +2729,9 @@ def openapi_spec(entries, updated):
     }
 
 
-def build_openapi(entries, updated):
+def build_openapi(entries):
     """Serialise openapi_spec() to openapi.json at the site root."""
-    return json.dumps(openapi_spec(entries, updated), indent=2, ensure_ascii=False) + "\n"
+    return json.dumps(openapi_spec(entries), indent=2, ensure_ascii=False) + "\n"
 
 
 def hub_org(lab):
@@ -3845,19 +3743,14 @@ def validate_vocab():
         for key in ("name", "home", "certifies", "operator", "scope"):
             if not str(item.get(key, "")).strip():
                 problems.append(f"{where}: missing '{key}'")
-        # The role picks the heading a registration renders under and the words llms.txt
-        # uses for it. An unknown role would print a block with no heading, or describe a
-        # problem tracker as a machine check, so both tables are pinned here rather than
-        # defaulted at render time.
+        # The role picks the heading a registration renders under. An unknown role would
+        # print a block with no heading, so the table is pinned here rather than defaulted
+        # at render time.
         role = item.get("role")
         if role not in REG_ROLE_HEADING:
             problems.append(f"{where}: role {role!r} is not one of "
                             f"{', '.join(REG_ROLE_HEADING)}. A new role also needs a "
-                            "heading in REG_ROLE_HEADING and a short form in "
-                            f"REG_ROLE_SHORT in {os.path.basename(__file__)}.")
-        elif role not in REG_ROLE_SHORT:
-            problems.append(f"{where}: role {role!r} has a heading but no REG_ROLE_SHORT "
-                            "entry, so llms.txt could not name it")
+                            f"heading in REG_ROLE_HEADING in {os.path.basename(__file__)}.")
         if item.get("home") and not str(item["home"]).startswith(SAFE_SCHEMES):
             problems.append(f"{where}: 'home' is not an http(s) link")
 
@@ -4099,14 +3992,14 @@ def main():
     # Vocabulary-derived files first: card() output depends on the labels, so app.js
     # must be current before verify-parity.py diffs it against the pre-rendered cards.
     build_app_js()
-    build_api_registry(entries)
-    build_api_dataset(entries, updated)
+    build_api_registry()
+    build_api_dataset()
     build_api_shell(updated)
     build_methodology()
     build_registries()
     queued = build_review(entries)
     build_contributors(entries)
-    build_contribute(entries)
+    build_contribute()
     build_signin()
     build_issue_templates()
     # After the page builders, so every shell has been written before the shared header
@@ -4132,7 +4025,7 @@ def main():
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write(build_sitemap(entries, updated, hubs))
     with open(os.path.join(ROOT, "openapi.json"), "w") as f:
-        f.write(build_openapi(entries, updated))
+        f.write(build_openapi(entries))
 
     print(f"Pre-rendered {len(entries)} entries into index.html")
     print(f"Wrote finding/ ({len(entries)} pages), topic/ and lab/ ({len(hubs)} hub "
