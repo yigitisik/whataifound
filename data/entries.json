@@ -21955,5 +21955,279 @@
       "retrospective"
     ],
     "added": "2026-12-21"
+  },
+  {
+    "id": "2026-12-22-is-man-robotic-ultrasound-crossover",
+    "title": "Supervised robotic ultrasound run by language-model agents, tested in a two-centre randomised crossover study",
+    "claim": "IS-MAN, a robot that plans, performs and reports ultrasound examinations using large language model agents under supervision, completed 91.7% of scans in a prospective randomised crossover study of 301 participants at two centres, with more complete scans and better image quality than junior radiologists.",
+    "field": "medicine",
+    "date": "2026-12-22",
+    "lab": "The First Affiliated Hospital of Sun Yat-sen University and Northwestern Polytechnical University, with collaborators including Lanwon Technology",
+    "model": "IS-MAN (the underlying language model is not named in the abstract)",
+    "humans": [
+      "Ming-De Li",
+      "Qing-Hua Huang",
+      "Hui-Xiong Xu",
+      "Ming Kuang",
+      "Wei Wang"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-led",
+    "detail": "The system pairs a motion module, which holds the probe with adaptive force control and visual servoing, with a cognitive module in which language model agents handle triage, scan planning, image interpretation, the report and a management recommendation. The images it acquired supported thyroid nodule risk stratification with an area under the curve of 0.849, a figure the authors describe as acquisition-dependent. Of the participants, 98.7% perceived the examination as safe.",
+    "novelty_check": "Searched this registry for robotic and ultrasound on 2026-12-24: the ultrasound entries concern AI guidance or reading for human operators, and none has a robot acquiring the images. Europe PMC, searched for robotic ultrasound with thyroid and with large language model, shows that autonomous robotic thyroid scanning is not new: Su and colleagues reported a fully autonomous system in Nature Communications in 2024 (doi:10.1038/s41467-024-48421-y), and a pilot of 21 participants with another appeared in July 2026 (doi:10.1007/s10396-026-01667-z). What is new is the language-model workflow and the size and design of the study. ClinicalTrials.gov returned no matching registration; the Chinese trial registry was not searched.",
+    "caveats": "Only the abstract and publisher metadata were read; the article is paywalled. The comparator is junior radiologists, not experienced ones, and the abstract gives no figures for the gains in completeness and image quality. The endpoints are surrogates: scan success, image quality and an accuracy score, with no patient outcome. The developers ran the study, at two centres, and no outside group has tested the system. The authors declare no competing interests, although two of them, Jiang Chen and Yan-De Zhang, are affiliated with Lanwon Technology, a Shenzhen company. Listed funders are Chinese public research bodies. Graded ai-led rather than autonomous because the abstract describes the autonomy as supervised; how often a supervisor stepped in is not stated there.",
+    "sources": [
+      {
+        "label": "Nature Biomedical Engineering: Large-scale clinical validation of a large language model-driven embodied intelligence system for autonomous robotic ultrasound",
+        "url": "https://doi.org/10.1038/s41551-026-01856-8",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "ultrasound",
+      "robotics",
+      "thyroid",
+      "llm-agents",
+      "rct",
+      "prospective"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "2026-12-21-echofocus-measure-pediatric-echo",
+    "title": "EchoFocus-Measure automates measurements from pediatric and congenital heart ultrasound",
+    "claim": "A model from Boston Children's Hospital reads full pediatric echocardiograms and estimates left ventricular ejection fraction with a median absolute error of 2.8 percentage points on the hospital's own studies, 3.8 on studies referred from outside and 6.7 on a public dataset from elsewhere.",
+    "field": "medicine",
+    "date": "2026-12-21",
+    "lab": "Boston Children's Hospital / Harvard Medical School",
+    "model": "EchoFocus-Measure",
+    "humans": [
+      "Platon Lukyanenko",
+      "Sunil Ghelani",
+      "Yuting Yang",
+      "Bohan Jiang",
+      "Timothy Miller",
+      "Peter Higgins",
+      "Manouk Kirakosian",
+      "Kaitlyn Tracy",
+      "Janet Kane",
+      "David Harrild",
+      "John Triedman",
+      "Andrew J. Powell",
+      "Tal Geva",
+      "William G. La Cava",
+      "Joshua Mayourian"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "The model extracts 18 measurements and 10 qualitative assessments from a whole study, adding a transformer that weighs the most informative views to the existing PanEcho architecture. It was developed and internally tested on 217,435 echocardiograms from 75,337 patients, split 80 to 20, and also run on 3,096 referral studies and the EchoNet-Peds dataset. It outperformed a fine-tuned PanEcho. When ejection fraction was adjudicated in studies with above-median error, the model's error of 2.4 points was within the 3.7 points by which human readers differed. Qualitative assessments were weaker on referral studies, with areas under the curve of 0.77 to 0.92 against 0.88 to 0.95 internally.",
+    "novelty_check": "Searched this registry for echocardiography and pediatric on 2026-12-24: no entry on automated echocardiographic measurement. Europe PMC, searched for pediatric echocardiography with deep learning, returned 14 records, mostly on single structures, views or lesions, including a multicentre study of right ventricular assessment (doi:10.1038/s41746-025-02123-x). The same group published a companion model that detects congenital heart disease in Circulation in March 2026 (doi:10.1161/circulationaha.126.079781). This result was first public as a medRxiv preprint on 9 February 2026.",
+    "caveats": "Retrospective: the model was scored on past studies and has not been tested in care, and the endpoint is measurement error, a surrogate. All the analysis is the developers' own. The error on EchoNet-Peds, the dataset least connected to the hospital, is more than twice the internal figure. The preprint called the referral cohort external validation and the published abstract does not; some counts also changed between the two, including patients (60,269 to 75,337) and referral videos (289,613 to 149,668), and the published article, which is paywalled, was not read for the reason. The preprint says accuracy on measurements other than ejection fraction was more variable. Funding was from the Kostin Innovation Fund, the Thrasher Research Fund and the NIH; the preprint discloses that Joshua Mayourian sits on the board of One Heart Health and Timothy Miller advises lavita.ai, neither with a role in the study. The model and code are offered for non-commercial research use, while the hospital's data are available only on request.",
+    "sources": [
+      {
+        "label": "NEJM AI: Deep Learning-Based Automated Echocardiographic Measurements in Pediatric and Congenital Heart Disease",
+        "url": "https://doi.org/10.1056/aioa2600228",
+        "kind": "research"
+      },
+      {
+        "label": "medRxiv: preprint of the study, 9 February 2026",
+        "url": "https://www.medrxiv.org/content/10.64898/2026.02.06.26345782v1",
+        "kind": "research"
+      },
+      {
+        "label": "EchoFocus: model and source code for non-commercial research",
+        "url": "https://echofocus.org",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "cardiology",
+      "echocardiography",
+      "pediatrics",
+      "congenital-heart-disease",
+      "retrospective",
+      "external-validation"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "2026-12-23-ai-guided-histology-training",
+    "title": "Controlled study of AI-guided histology training for pathology residents finds small, inconsistent gains",
+    "claim": "Among 121 first-year pathology residents, training guided by neural-network models of human vision raised immediate test accuracy on prostate biopsies by 5.4 points but not on breast biopsies, and two to three weeks later the pattern reversed, with a 5.6-point gain on breast and none established on prostate.",
+    "field": "medicine",
+    "date": "2026-12-23",
+    "lab": "Harvard Medical School and MIT, with Brigham and Women's Hospital and Boston Children's Hospital",
+    "model": "Artificial neural network models of human visual recognition",
+    "humans": [
+      "Morgan B. Talbot",
+      "Anurag Vaidya",
+      "Kenneth Chian",
+      "Marina Muratova",
+      "Richard N. Mitchell",
+      "Guy Gaziv",
+      "Gabriel Kreiman"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "The models predicted how hard each image would be for a person, which set the order of practice, and visually enhanced the features that carry the diagnosis; the comparison group practised unassisted. Adjusted differences were 5.4 points for prostate (98.75% CI 0.8 to 10.0) and 2.3 for breast (-2.7 to 7.2) straight after training, then 2.9 for prostate (-2.2 to 8.0) and 5.6 for breast (0.5 to 10.6) at the delayed test. Prostate training was also faster, at 8.6 minutes against 10.6. A separate experiment with 446 lay participants found that ordering by difficulty mainly helped on easier cases and enhancement on harder ones.",
+    "novelty_check": "Searched this registry for pathology training, perceptual learning and education on 2026-12-24: no entry on AI used to train clinicians' own perception. Europe PMC, searched for perceptual learning with histology or pathology and AI, returned only this paper, and a second search for controlled studies of AI in histology training returned the same one. The authors call it, to their knowledge, the first demonstration of AI-guided perceptual learning in an applied educational setting.",
+    "caveats": "Only the abstract and publisher metadata were read; the article is paywalled. This tests a teaching tool, not a system used in care: the endpoint is accuracy on training images, and no effect on diagnosis of patients was measured. Allocation was quasi-randomised, which protects less against bias than full randomisation. The gain appeared on one tissue at each time point and not the same one, and the lower confidence limits of both positive results are close to zero. Delayed accuracy on breast images was 58.6% with guidance against 53.2% without, so absolute performance stayed low. The developers ran the study; funding included a Harvard Medical School Dean's Innovation Award for the use of AI. ClinicalTrials.gov returned no matching registration.",
+    "sources": [
+      {
+        "label": "NEJM AI: Visual AI Models Guide Human Learning in Medical Image Interpretation, A Prospective Controlled Study",
+        "url": "https://doi.org/10.1056/aioa2600421",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "pathology",
+      "medical-education",
+      "perceptual-learning",
+      "prospective"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "2026-12-23-femoco-response-compression-agents",
+    "title": "Lower variational energy bound for the FeMoCo nitrogenase model, from an orbital basis devised by AI agents",
+    "claim": "A team of Claude agents devised a way of choosing orbitals, called response compression, that let researchers lower the best published variational upper bound on the ground-state energy of a standard 76-orbital model of nitrogenase's iron-molybdenum cofactor by 3.333 millihartree, using half the bond dimension of the previous record.",
+    "field": "chemistry",
+    "date": "2026-12-23",
+    "lab": "University of Toronto and Vector Institute, with Shanghai Jiao Tong University and Shanghai Innovation Institute",
+    "model": "Claude Fable 5.2 and Claude Opus 5.5, with GPT-6 Pro consulted",
+    "humans": [
+      "Shang Li",
+      "Muheng Li",
+      "Mohan Jiang",
+      "Dequan Wang",
+      "Wenlong Mou"
+    ],
+    "verification": "author-verified",
+    "autonomy": "ai-led",
+    "detail": "FeMoCo is where nitrogenase turns atmospheric nitrogen into ammonia, and its electronic structure is a benchmark for comparing classical methods with quantum computers. Any trial wavefunction gives an upper bound on the true energy, so a lower value is a better one. Two teams of four agents, without web access, had 23.5 hours on four GPUs each to invent a method. The winning team used a small density matrix renormalization group (DMRG) calculation to pick a reference state, then coupled-cluster amplitudes to rotate and order the orbitals so that less entanglement has to be carried. The search itself ended 6.2 millihartree above the record; the authors kept the agents' orbitals and ran larger calculations to bond dimension \\(D = 9{,}000\\), reaching \\(-22140.399466\\) hartree against the earlier \\(-22140.396133\\) at \\(D = 18{,}000\\).",
+    "novelty_check": "Searched this registry for FeMoCo, nitrogenase and DMRG on 2026-12-24: no entry. arXiv, searched for FeMoCo with DMRG and with language model or agents, returned no other AI-devised method for this model. The previous bound is that of Zhai and colleagues, as cited in the paper. Choosing and ordering orbitals to reduce entanglement is an established idea, and the repository's README says the first and last of the method's six steps adapt known techniques; the claimed novelty is scoring rotations with coupled-cluster amplitudes from a DMRG-selected reference.",
+    "caveats": "Graded author-verified: the authors recomputed the energies from the saved states in double precision and published states, orbitals and code, but no one outside the team is on record as having rerun them, and the preprint is not peer-reviewed. The README reports the values without a bound on rounding error. This is a better bound, not the answer: the exact energy is unknown, and the new value is still 10.6 millihartree above a published extrapolation, several times chemical accuracy. It concerns a simplified active-space model rather than the enzyme, and says nothing new about how nitrogenase works. Autonomy is ai-led because the agents chose and developed the method, and the organisers report intervening once, over GPU access; the humans posed the problem, supplied the target and designed the larger runs that set the record.",
+    "sources": [
+      {
+        "label": "arXiv: New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis (arXiv:2612.39749)",
+        "url": "https://arxiv.org/abs/2612.39749",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: LlIishang/femoco-rc, the wavefunctions, orbitals and code",
+        "url": "https://github.com/LlIishang/femoco-rc",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "quantum-chemistry",
+      "nitrogenase",
+      "dmrg",
+      "llm-agents",
+      "algorithms",
+      "computation"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "2026-12-22-madevolve-twist-bao-reconstruction",
+    "title": "Baryon acoustic oscillation reconstruction algorithm found by language-model search and applied to DESI data",
+    "claim": "MadEvolve, an evolutionary search driven by language models, found a modified algorithm for sharpening the baryon acoustic oscillation signal in galaxy surveys that cut the uncertainty on the main distance measure by 8 to 11% on independent simulations, and by 8, 2 and 12% in three redshift bins of real DESI data.",
+    "field": "astronomy",
+    "date": "2026-12-22",
+    "lab": "University of Wisconsin-Madison, with MIT, the Center for Astrophysics and Perimeter Institute",
+    "model": "MadEvolve with Claude Opus 5, GPT-5.5 and Gemini 3 Flash Preview",
+    "humans": [
+      "Shihui Zang",
+      "Adrian E. Bayer",
+      "Moritz Münchmeyer"
+    ],
+    "verification": "claimed",
+    "autonomy": "search-scaffold",
+    "detail": "Reconstruction partly undoes the motion of galaxies since the early universe, so that a fixed length scale imprinted then can be measured more precisely. Starting from the standard method, 101 generations of model-proposed code changes, scored on simulated surveys, led to TWIST, which changes the smoothing filter and the treatment of the survey's selection function, adds a second-order tidal term and solves for the displacement twice. Two changes account for 94% of the gain, and the search took 9.2 hours on one GPU and about $48 of model queries. Used with microwave background and supernova data, the new measurements lower the preference for evolving dark energy from \\(2.5\\)–\\(3.8\\sigma\\) to \\(2.0\\)–\\(3.3\\sigma\\), depending on the supernova sample.",
+    "novelty_check": "Searched this registry for baryon acoustic, DESI and MadEvolve on 2026-12-24: no entry. arXiv shows the MadEvolve framework was introduced in February 2026 (arXiv:2602.15951), where it had already improved this kind of reconstruction on idealised periodic simulations; what is new is the search on realistic survey geometry and the use on real data. The authors say the ideas behind the changes have precedents and that the search's contribution was an effective combination of them. They claim the first cosmological parameter constraints from AI-based reconstruction; a neural reconstruction of the same DESI sample was posted in September 2026 (arXiv:2609.14862).",
+    "caveats": "Claimed: a preprint, not peer-reviewed, with no outside check on record. The gain on real data is uneven: the uncertainty on the second distance parameter fell by 2% and 15% in two bins and rose by 2% in the third, which the authors find consistent with scatter among their 25 simulated surveys. The neural method LiFT gives tighter constraints in two of the three bins. The lower preference for evolving dark energy comes mostly from shifts in the central values rather than from smaller errors, and is not a detection or a refutation. This is an analysis of public DESI data by three authors, not a result of the DESI collaboration. Autonomy is search-scaffold: people chose the problem, the starting algorithm and the scoring, and the models proposed code inside that loop.",
+    "sources": [
+      {
+        "label": "arXiv: MadEvolve, LLM-Optimized BAO Reconstruction and Cosmological Constraints from DESI DR1 (arXiv:2612.36655)",
+        "url": "https://arxiv.org/abs/2612.36655",
+        "kind": "research"
+      },
+      {
+        "label": "MadEvolve: the search framework's public code",
+        "url": "https://madevolve.org",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "cosmology",
+      "dark-energy",
+      "galaxy-surveys",
+      "evolutionary-search",
+      "algorithms"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "2026-05-09-dulce-ecg-liver-clinician-engagement",
+    "title": "AI-ECG screening for liver disease had a higher diagnostic yield among clinicians who engaged with its alerts",
+    "claim": "In a post hoc analysis of the AI arm of the DULCE trial at Mayo Clinic, 10.6% of patients flagged by an ECG model were newly diagnosed with advanced chronic liver disease when their clinician was in the top quarter for responding to alerts, against 2.9% for the other clinicians, whose overall detection of advanced disease did not differ significantly from usual care.",
+    "field": "medicine",
+    "date": "2026-05-09",
+    "lab": "Mayo Clinic",
+    "model": "ECG-based machine-learning model for advanced chronic liver disease (ECG-ML)",
+    "humans": [
+      "Alberto Calleri",
+      "David Rushlow",
+      "Douglas A. Simonetto"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "DULCE randomised 98 primary care teams to receive the model's alerts or not. Across 15,596 adults having routine ECGs, new diagnoses of advanced chronic liver disease rose from 0.5% to 1.0% (odds ratio 2.09, 95% CI 1.22 to 3.55). This follow-up covers the 110 clinicians who received at least one alert, for 1,385 flagged patients. Engagement meant ordering the recommended test or recording a reason not to; it averaged 29.8%, and was 89.1% of alerts in the top quarter (27 clinicians) against 15.2% among the rest (83). Among flagged patients the odds ratio for advanced disease was 2.99 (1.73 to 5.16), from 29 diagnoses in 274 patients against 32 in 1,111. Against the control arm, detection of advanced disease was higher for high-engagement clinicians (3.88, 2.04 to 7.39) but not significantly so for the rest (1.42, 0.82 to 2.46), although the rest still found more fibrosis of any stage (1.90, 1.12 to 3.23). Among patients the model did not flag, the two groups tested and diagnosed at similar rates.",
+    "novelty_check": "Searched this registry for DULCE, cirrhosis, liver disease and engagement on 2026-12-24: no entry on this trial or on AI-ECG for liver disease. Europe PMC, titles (engagement OR adherence OR responsiveness OR adoption) AND (clinician OR physician OR provider), with AI or machine learning and ECG in the title or abstract, before 9 May 2026: one hit, a 2022 Mayo Clinic Proceedings paper that made the same kind of high and low adopter comparison for an AI-ECG alert for low ejection fraction. The question and design are therefore not new; the application to liver disease screening is.",
+    "caveats": "Only the trial's access to alerts was randomised. Engagement was not, so the comparison between clinician groups is observational and cannot show that engagement caused the extra diagnoses. The measure is also partly circular: ordering the follow-up test counts as engagement, and the disease is found by testing. Engagement was higher at urban Rochester sites, and highly engaged clinicians more often reported consulting hepatology, so access to specialists may explain part of the gap. The cut at the top quarter is a choice, though treating engagement as continuous gave the same direction. The outcome is a diagnosis within six months, not better health. Patients came from one health system in Minnesota and Wisconsin, and 98.1% of those flagged were White. Mayo Clinic licensed the model to Anumana, and eight of the authors may benefit financially; the algorithm is proprietary and the patient data are not public. A commentary published on 21 December 2026 argues that uneven engagement may reflect workflow and alert burden more than individual clinicians; it contains no new data, and the authors' reply largely agrees.",
+    "registrations": [
+      {
+        "registry": "clinicaltrials-gov",
+        "id": "NCT05782283",
+        "url": "https://clinicaltrials.gov/study/NCT05782283"
+      }
+    ],
+    "sources": [
+      {
+        "label": "npj Digital Medicine: Clinician engagement shapes the impact of AI-based ECG screening for chronic liver disease in primary care",
+        "url": "https://doi.org/10.1038/s41746-026-02718-y",
+        "kind": "research"
+      },
+      {
+        "label": "Nature Medicine: Detection of undiagnosed liver cirrhosis via AI-enabled electrocardiogram, a pragmatic, cluster-randomized clinical trial (the parent trial)",
+        "url": "https://doi.org/10.1038/s41591-025-04058-y",
+        "kind": "research"
+      },
+      {
+        "label": "npj Digital Medicine: Clinician engagement modifies effectiveness of AI-enabled ECG screening (Matters Arising)",
+        "url": "https://doi.org/10.1038/s41746-026-03271-4",
+        "kind": "commentary"
+      },
+      {
+        "label": "npj Digital Medicine: Reply to the Matters Arising",
+        "url": "https://doi.org/10.1038/s41746-026-03096-1",
+        "kind": "commentary"
+      },
+      {
+        "label": "Mayo Clinic Proceedings: Clinician Adoption of an Artificial Intelligence Algorithm to Detect Left Ventricular Systolic Dysfunction in Primary Care (2022 precedent)",
+        "url": "https://doi.org/10.1016/j.mayocp.2022.04.008",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "hepatology",
+      "ecg",
+      "screening",
+      "primary-care",
+      "implementation",
+      "post-hoc"
+    ],
+    "added": "2026-12-24"
   }
 ]

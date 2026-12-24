@@ -18,6 +18,8 @@ No HTML is ever edited by hand. This runs, in order:
     check-mobile.py     asserts the site still behaves on a phone: hover states that
                         do not stick to a tap, 44px touch targets, safe areas, and
                         nothing that overflows a 375px screen
+    check-size.py       reports how close the registry is to the size triggers in
+                        docs/SCALING.md; reaching one warns and does not fail
 
 Any step failing stops the run, so a bad entry never reaches a commit. verify-parity
 needs Node; if it is missing the build still succeeds and the check is reported as
@@ -43,6 +45,8 @@ STEPS = [
     # Last, and on the same footing as the other two verifiers: a mobile regression is
     # invisible to whoever introduces it, because the site is written on a desktop.
     ("check-mobile.py", "check mobile ergonomics", False),
+    # Warns rather than fails: see docs/SCALING.md for what each trigger asks for.
+    ("check-size.py", "report registry size", False),
 ]
 
 

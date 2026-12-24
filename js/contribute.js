@@ -81,6 +81,7 @@ const GRADES = {
   "2026-04-13-einsteinarena-kissing-d11":["formal","search-scaffold"],
   "2026-04-23-synthecin":["peer-reviewed","search-scaffold"],
   "2026-04-28-ghz-monochromatic-quantum-graph-no-go":["formal","search-scaffold"],
+  "2026-05-09-dulce-ecg-liver-clinician-engagement":["peer-reviewed","ai-assisted"],
   "2026-05-18-pevac-ps-sarbecovirus":["peer-reviewed","ai-assisted"],
   "2026-05-21-alphaproof-nexus":["formal","search-scaffold"],
   "2026-05-erdos-unit-distance":["independent","ai-led"],
@@ -405,7 +406,12 @@ const GRADES = {
   "2026-12-18-m-theory-de-sitter-frontier-model":["author-verified","collaborative"],
   "2026-12-19-bsd-rank-conjecture-openai":["formal","ai-led"],
   "2026-12-20-bprl-fully-automated-insulin-delivery":["peer-reviewed","ai-led"],
-  "2026-12-21-hamiltonian-chiral-lattice-gauge-gpt-ada":["claimed","collaborative"]
+  "2026-12-21-echofocus-measure-pediatric-echo":["peer-reviewed","ai-assisted"],
+  "2026-12-21-hamiltonian-chiral-lattice-gauge-gpt-ada":["claimed","collaborative"],
+  "2026-12-22-is-man-robotic-ultrasound-crossover":["peer-reviewed","ai-led"],
+  "2026-12-22-madevolve-twist-bao-reconstruction":["claimed","search-scaffold"],
+  "2026-12-23-ai-guided-histology-training":["peer-reviewed","ai-assisted"],
+  "2026-12-23-femoco-response-compression-agents":["author-verified","ai-led"]
 };
 const ID_BY_TITLE = {
   "an eighth planet around kepler-90 found by a neural network":"2017-12-14-kepler-90i",
@@ -473,6 +479,7 @@ const ID_BY_TITLE = {
   "lower bound of 604 for the 11-dimensional kissing number":"2026-04-13-einsteinarena-kissing-d11",
   "an antibiotic designed by reinforcement learning clears an mrsa infection in mice":"2026-04-23-synthecin",
   "no-go theorem for high-dimensional photonic ghz states from pair sources, proof found by alphaproof nexus":"2026-04-28-ghz-monochromatic-quantum-graph-no-go",
+  "ai-ecg screening for liver disease had a higher diagnostic yield among clinicians who engaged with its alerts":"2026-05-09-dulce-ecg-liver-clinician-engagement",
   "phase 1 trial of a computationally designed pan-sarbecovirus vaccine":"2026-05-18-pevac-ps-sarbecovirus",
   "nine erd\u0151s problems and 44 oeis conjectures proved with machine-checked proofs":"2026-05-21-alphaproof-nexus",
   "disproof of the erd\u0151s unit-distance conjecture":"2026-05-erdos-unit-distance",
@@ -797,7 +804,12 @@ const ID_BY_TITLE = {
   "explicit metastable de sitter model in m theory constructed with a frontier openai model":"2026-12-18-m-theory-de-sitter-frontier-model",
   "rank part of the birch and swinnerton-dyer conjecture claimed proved by openai, with lean proofs checked outside the company":"2026-12-19-bsd-rank-conjecture-openai",
   "home feasibility study of fully automated insulin delivery with a reinforcement-learning bolus module in 15 adults with type 1 diabetes":"2026-12-20-bprl-fully-automated-insulin-delivery",
-  "hamiltonian lattice formulation of chiral su(5) gauge theory with gapped mirror fermions, developed with gpt-ada":"2026-12-21-hamiltonian-chiral-lattice-gauge-gpt-ada"
+  "echofocus-measure automates measurements from pediatric and congenital heart ultrasound":"2026-12-21-echofocus-measure-pediatric-echo",
+  "hamiltonian lattice formulation of chiral su(5) gauge theory with gapped mirror fermions, developed with gpt-ada":"2026-12-21-hamiltonian-chiral-lattice-gauge-gpt-ada",
+  "supervised robotic ultrasound run by language-model agents, tested in a two-centre randomised crossover study":"2026-12-22-is-man-robotic-ultrasound-crossover",
+  "baryon acoustic oscillation reconstruction algorithm found by language-model search and applied to desi data":"2026-12-22-madevolve-twist-bao-reconstruction",
+  "controlled study of ai-guided histology training for pathology residents finds small, inconsistent gains":"2026-12-23-ai-guided-histology-training",
+  "lower variational energy bound for the femoco nitrogenase model, from an orbital basis devised by ai agents":"2026-12-23-femoco-response-compression-agents"
 };
 const TITLE_BY_ID = {
   "2017-12-14-kepler-90i":"An eighth planet around Kepler-90 found by a neural network",
@@ -865,6 +877,7 @@ const TITLE_BY_ID = {
   "2026-04-13-einsteinarena-kissing-d11":"Lower bound of 604 for the 11-dimensional kissing number",
   "2026-04-23-synthecin":"An antibiotic designed by reinforcement learning clears an MRSA infection in mice",
   "2026-04-28-ghz-monochromatic-quantum-graph-no-go":"No-go theorem for high-dimensional photonic GHZ states from pair sources, proof found by AlphaProof Nexus",
+  "2026-05-09-dulce-ecg-liver-clinician-engagement":"AI-ECG screening for liver disease had a higher diagnostic yield among clinicians who engaged with its alerts",
   "2026-05-18-pevac-ps-sarbecovirus":"Phase 1 trial of a computationally designed pan-sarbecovirus vaccine",
   "2026-05-21-alphaproof-nexus":"Nine Erd\u0151s problems and 44 OEIS conjectures proved with machine-checked proofs",
   "2026-05-erdos-unit-distance":"Disproof of the Erd\u0151s unit-distance conjecture",
@@ -1189,7 +1202,12 @@ const TITLE_BY_ID = {
   "2026-12-18-m-theory-de-sitter-frontier-model":"Explicit metastable de Sitter model in M theory constructed with a frontier OpenAI model",
   "2026-12-19-bsd-rank-conjecture-openai":"Rank part of the Birch and Swinnerton-Dyer conjecture claimed proved by OpenAI, with Lean proofs checked outside the company",
   "2026-12-20-bprl-fully-automated-insulin-delivery":"Home feasibility study of fully automated insulin delivery with a reinforcement-learning bolus module in 15 adults with type 1 diabetes",
-  "2026-12-21-hamiltonian-chiral-lattice-gauge-gpt-ada":"Hamiltonian lattice formulation of chiral SU(5) gauge theory with gapped mirror fermions, developed with GPT-Ada"
+  "2026-12-21-echofocus-measure-pediatric-echo":"EchoFocus-Measure automates measurements from pediatric and congenital heart ultrasound",
+  "2026-12-21-hamiltonian-chiral-lattice-gauge-gpt-ada":"Hamiltonian lattice formulation of chiral SU(5) gauge theory with gapped mirror fermions, developed with GPT-Ada",
+  "2026-12-22-is-man-robotic-ultrasound-crossover":"Supervised robotic ultrasound run by language-model agents, tested in a two-centre randomised crossover study",
+  "2026-12-22-madevolve-twist-bao-reconstruction":"Baryon acoustic oscillation reconstruction algorithm found by language-model search and applied to DESI data",
+  "2026-12-23-ai-guided-histology-training":"Controlled study of AI-guided histology training for pathology residents finds small, inconsistent gains",
+  "2026-12-23-femoco-response-compression-agents":"Lower variational energy bound for the FeMoCo nitrogenase model, from an orbital basis devised by AI agents"
 };
 /*VOCAB:END*/
 
