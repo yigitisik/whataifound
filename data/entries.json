@@ -22229,5 +22229,67 @@
       "post-hoc"
     ],
     "added": "2026-12-24"
+  },
+  {
+    "id": "2025-12-17-dulce-ai-ecg-advanced-liver-disease",
+    "title": "Pragmatic randomised trial of an AI-ECG for undiagnosed advanced liver disease in primary care (DULCE)",
+    "claim": "Alerting primary care clinicians when a machine-learning model read signs of advanced liver disease in a routine ECG raised new diagnoses of chronic liver disease with advanced fibrosis within 180 days from 0.5% to 1.0% of 15,596 adults, in a cluster-randomised trial across 98 Mayo Clinic care teams.",
+    "field": "medicine",
+    "date": "2025-12-17",
+    "lab": "Mayo Clinic",
+    "model": "ECG-based machine-learning model for advanced chronic liver disease (ECG-ML)",
+    "humans": [
+      "Douglas A. Simonetto",
+      "David Rushlow",
+      "Vijay H. Shah"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-assisted",
+    "detail": "Care teams in Minnesota and Wisconsin were randomised to receive the model's alerts (8,034 patients) or to usual care (7,562). The model ran on ECGs already taken for other reasons, and a positive result came with a recommendation for staged fibrosis testing. The primary outcome was met by 78 patients in the alert arm and 35 in usual care (odds ratio 2.09, 95% CI 1.22 to 3.55). Among patients the model flagged, the rates were 4.4% and 1.1% (4.37, 1.94 to 9.88). Diagnoses of any fibrosis rose from 0.5% to 1.7% (3.17, 1.86 to 5.40). In its published development study the model separated patients with chronic liver disease from matched controls with an area under the curve of 0.858.",
+    "novelty_check": "Searched this registry for DULCE, cirrhosis and liver disease on 2026-12-24: the only related entry is the later analysis of clinician engagement within this trial. Europe PMC, titles (AI, machine learning or deep learning) AND (ECG or electrocardiogram) AND (liver, cirrhosis or hepatic), before 17 December 2025: seven hits, comprising model development and validation studies, a systematic review, a study in transplant candidates and this trial's own design paper. A second search for randomised trials of AI in cirrhosis, liver disease or liver fibrosis returned only the design paper. No earlier randomised trial of an AI-ECG for liver disease was found.",
+    "caveats": "The trial article is paywalled: only its abstract and metadata were read, with further detail from the ClinicalTrials.gov results, the open engagement analysis and an independent commentary. An author correction was published on 10 February 2026 and its text could not be read; the patient counts posted on ClinicalTrials.gov in October 2026 agree with the abstract's main result. The trial was open label and the outcome is a diagnosis that depends on testing, so part of the gain comes from testing more people; liver complications and survival are not among its registered outcomes. About one in 23 flagged patients in the alert arm was newly diagnosed with advanced disease, and only about a fifth of flagged patients had follow-up testing ordered, so the figures do not show how accurate the model was in this setting. One health system built the model and ran the trial, and 98.1% of flagged patients in the alert arm were White. Mayo Clinic licensed the model to Anumana, and eight authors may benefit financially. The algorithm is proprietary. Autonomy is graded ai-assisted, as for the EAGLE trial of an AI-ECG for low ejection fraction, because a clinician had to act on the alert and a separate test had to confirm the disease.",
+    "registrations": [
+      {
+        "registry": "clinicaltrials-gov",
+        "id": "NCT05782283",
+        "url": "https://clinicaltrials.gov/study/NCT05782283"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Nature Medicine: Detection of undiagnosed liver cirrhosis via AI-enabled electrocardiogram, a pragmatic, cluster-randomized clinical trial",
+        "url": "https://doi.org/10.1038/s41591-025-04058-y",
+        "kind": "research"
+      },
+      {
+        "label": "Nature Medicine: Author Correction (February 2026)",
+        "url": "https://doi.org/10.1038/s41591-026-04261-5",
+        "kind": "research"
+      },
+      {
+        "label": "American Journal of Gastroenterology: Training and performance of an ECG-enabled machine learning model for detection of advanced chronic liver disease (the model)",
+        "url": "https://doi.org/10.14309/ajg.0000000000003433",
+        "kind": "research"
+      },
+      {
+        "label": "npj Digital Medicine: Clinician engagement shapes the impact of AI-based ECG screening for chronic liver disease in primary care (later analysis of the alert arm)",
+        "url": "https://doi.org/10.1038/s41746-026-02718-y",
+        "kind": "research"
+      },
+      {
+        "label": "HepatoBiliary Surgery and Nutrition: commentary by clinicians at the Medical University of South Carolina",
+        "url": "https://doi.org/10.21037/hbsn-2026-0332",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "hepatology",
+      "ecg",
+      "screening",
+      "primary-care",
+      "rct",
+      "prospective"
+    ],
+    "added": "2026-12-24"
   }
 ]
