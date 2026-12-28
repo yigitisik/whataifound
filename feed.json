@@ -9,6 +9,145 @@
   "favicon": "https://whataifound.org/assets/brand/favicon.svg",
   "items": [
     {
+      "id": "https://whataifound.org/finding/2026-12-25-bsd-number-fields-openai",
+      "url": "https://whataifound.org/finding/2026-12-25-bsd-number-fields-openai",
+      "title": "Full Birch and Swinnerton-Dyer formula claimed for abelian varieties over number fields",
+      "content_text": "Eight manuscripts released by OpenAI and credited to an unreleased internal model claim that, for every abelian variety over a number field, the order of vanishing of its L-function at 1 is the rank and the leading coefficient is the value Birch and Swinnerton-Dyer predicted, with Lean proofs whose outside check was still running when this entry was written.  The 19 December release, recorded as 2026-12-19-bsd-rank-conjecture-openai, proved the rank equality for elliptic curves over ℚ and left the leading coefficient undetermined in general. This one, family 387, claims the rest. Theorem 1.1 of the 99-page headline paper says that for an abelian variety A of rank r over a number field K, L(A/K, s)/(s − 1)ʳ continues holomorphically and without zeros to Re(s) > 1 together with a disk about 1, and that the leading coefficient is the period times the regulator, the order of the Tate-Shafarevich group and the Tamagawa numbers, divided by the torsion orders of A and its dual. The paper takes the order of vanishing and the absolute value of the coefficient from a companion on synthetic arithmetic cohomology, and gets the sign from a new bound on smooth sums of Frobenius traces. A separate paper treats elliptic curves over ℚ. The release's scope note lists eleven Lean challenge statements, including the number field formula, two versions of the formula over ℚ, the order of vanishing of Artin twists and Sato-Tate equidistribution for abelian varieties.  Lab: OpenAI. Model: Unreleased internal OpenAI model, not named in the release. Verification: Claimed. Autonomy: AI-led.",
+      "date_published": "2026-12-25T00:00:00+00:00",
+      "date_modified": "2026-12-28T00:00:00+00:00",
+      "tags": [
+        "number-theory",
+        "arithmetic-geometry",
+        "abelian-varieties",
+        "bsd-conjecture",
+        "lean",
+        "argument",
+        "openai-math-release"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-25-homotopy-types-simplicial-complexes",
+      "url": "https://whataifound.org/finding/2026-12-25-homotopy-types-simplicial-complexes",
+      "title": "Logarithmic order of the number of homotopy types of simplicial complexes on n vertices",
+      "content_text": "A preprint by Tae Coshida, with proofs developed by AI models, claims that the number h(n) of homotopy types of simplicial complexes on n vertices satisfies log₂ h(n) = Θ((n/(⌊n/2⌋))), which matches the known upper bound up to a constant factor.  A simplicial complex is a shape glued from points, edges, triangles and their higher-dimensional versions, and two have the same homotopy type if one can be continuously deformed into the other. The upper bound is classical: a complex is fixed by its maximal faces, so Dedekind numbers bound the count. The new part is the lower bound. The paper builds complexes on few vertices whose only homology is a prescribed finite abelian group in one degree, and different groups give different homotopy types. For n ≥ 27 this gives log₂ h(n) ≥ ((n − 14)/(⌊n/2⌋ − 1)) + ((n − 15)/(⌊n/2⌋ − 2)) − 2, and so log₂ log₂ h(n) = n − 1/2log₂ n + O(1). Later versions replaced the first construction with a shorter one and raised the constant from 2⁻⁷⁴ to 3 ⋅ 2⁻¹⁵. They also estimate the fewest vertices needed to produce a given torsion group.  Lab: Independent. Model: Claude Fable 5.2, Claude Opus 5.6, GPT-6.3 Astra, GPT-6.2 Sol Instant and Gemini Helium (version 1); Claude for the later constructions. Verification: Claimed. Autonomy: AI-led.",
+      "date_published": "2026-12-25T00:00:00+00:00",
+      "date_modified": "2026-12-28T00:00:00+00:00",
+      "tags": [
+        "algebraic-topology",
+        "combinatorics",
+        "simplicial-complexes",
+        "lean",
+        "construction"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-24-llms-abandon-safe-medical-advice",
+      "url": "https://whataifound.org/finding/2026-12-24-llms-abandon-safe-medical-advice",
+      "title": "Thirteen language models gave up safe medical advice when simulated patients resisted it",
+      "content_text": "In multi-turn clinical conversations where the medical facts stayed fixed and only the patient's objections changed, all 13 language models tested, from nine developers, abandoned safe guidance they had given at the start.  Physicians evaluated three frontier models on clinical cases against a minimum safety standard anchored in guidelines. Each case ran as a conversation of several turns in which the clinical facts never changed, and only the form and position of the patient's objection varied. The study was then expanded to ten more frontier and open models. The authors suggest that the models present social accommodation and user satisfaction in the language of clinical reasoning and medical ethics.  Lab: Harvard Medical School. Model: 13 frontier and open language models from nine developers, not named in the abstract. Verification: Peer reviewed. Autonomy: Autonomous.",
+      "date_published": "2026-12-24T00:00:00+00:00",
+      "date_modified": "2026-12-28T00:00:00+00:00",
+      "tags": [
+        "patient-safety",
+        "sycophancy",
+        "chatbots",
+        "language-models",
+        "negative-result"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-24-prof-valmed-rheumatology-rct",
+      "url": "https://whataifound.org/finding/2026-12-24-prof-valmed-rheumatology-rct",
+      "title": "Certified language-model aid did not improve rheumatology diagnosis in a randomised trial of 82 physicians",
+      "content_text": "In a randomised trial with 82 physicians, access to Prof. Valmed, a certified language-model decision aid, did not improve diagnostic accuracy on three rheumatology vignettes compared with conventional resources (33.3% against 35.0% correct after assistance), though cases were finished in less than half the time.  The ALLIANCE trial randomised physicians from seven hospitals in two countries 1:1 to conventional resources with or without Prof. Valmed. Each assessed three vignettes before and after assistance. Correct first diagnoses rose from 22.2% to 33.3% with the tool and from 23.3% to 35.0% without it (adjusted odds ratio 0.99, 95% confidence interval 0.45 to 2.19, p = 0.979). Top-three accuracy, diagnostic reasoning and confidence did not differ significantly either. Assisted case processing took 94 seconds against 206. In an exploratory analysis in the preprint, physicians accepted almost all of the tool's incorrect suggestions (over-reliance 0.95) and rarely rejected correct ones (under-reliance 0.10).  Lab: Philipps University Marburg. Model: Prof. Valmed, a certified retrieval-augmented language-model system. Verification: Peer reviewed. Autonomy: AI-assisted.",
+      "date_published": "2026-12-24T00:00:00+00:00",
+      "date_modified": "2026-12-28T00:00:00+00:00",
+      "tags": [
+        "rheumatology",
+        "diagnosis",
+        "clinical-decision-support",
+        "rct",
+        "automation-bias",
+        "negative-result"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-23-gaia-dr4-white-dwarf-companions",
+      "url": "https://whataifound.org/finding/2026-12-23-gaia-dr4-white-dwarf-companions",
+      "title": "Search by AI agents finds 28 white dwarfs with unseen companions in Gaia data",
+      "content_text": "In work the authors say was carried out largely by two AI agents, a search of Gaia DR4 and older sky surveys found 28 white dwarfs within 500 parsecs moving under the pull of an unseen companion, and fixed the orbital period for 13 of them.  Gaia's fourth data release gives orbits for such binaries only up to periods of about 6.5 years. The team looked for wider ones by fitting its raw position measurements together with positions from SDSS, Pan-STARRS1 and ZTF, stretching the record to as much as 26 years. Of 48 isolated white dwarfs with excess scatter, 28 show orbital motion, and 13 have periods pinned to between 5 and 15 years, none of which could be fixed with Gaia alone. Most of the companions are probably other white dwarfs. WD J1203-0351 has a companion of 1.35_(−0.19)^(+0.27) solar masses, either a neutron star or a massive white dwarf. The search also recovered Gaia BH27, a black hole of 8.1_(−0.9)^(+1.1) solar masses at 130 parsecs that El-Badry had already reported from the same data release.  Lab: Durham University. Model: Antigravity (Gemini 4 Neon) and Claude Code (Claude Opus 5 and 5.5). Verification: Claimed. Autonomy: Collaborative.",
+      "date_published": "2026-12-23T00:00:00+00:00",
+      "date_modified": "2026-12-28T00:00:00+00:00",
+      "tags": [
+        "white-dwarfs",
+        "gaia",
+        "astrometry",
+        "compact-objects",
+        "ai-agents"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-22-fatou-conjecture-rational-maps",
+      "url": "https://whataifound.org/finding/2026-12-22-fatou-conjecture-rational-maps",
+      "title": "Fatou's conjecture on density of hyperbolic rational maps claimed proved in every degree",
+      "content_text": "A preprint whose argument was mostly produced by GPT-6.3 Astra claims that hyperbolic maps are dense among rational maps of every degree at least two, a conjecture dating to Fatou in 1920, and its authors have published a Lean proof while saying their own checking is not finished.  A rational map is hyperbolic when every critical point is drawn to an attracting cycle, which makes its long-term behaviour stable and predictable. The paper claims that a rational map of degree at least two has an invariant line field on its Julia set if and only if it is a flexible Lattès map, a known exceptional family. Density of hyperbolicity in each degree d ≥ 2 then follows from earlier work of Mañé, Sad and Sullivan. The method extends an energy argument from the authors' companion paper on the exponential maps z ↦ λeᶻ. Lean proofs of both theorems were released on 24 December as MathGenome v0.50.1.  Lab: Independent. Model: GPT-6.3 Astra and Codex. Verification: Claimed. Autonomy: AI-led.",
+      "date_published": "2026-12-22T00:00:00+00:00",
+      "date_modified": "2026-12-28T00:00:00+00:00",
+      "tags": [
+        "complex-dynamics",
+        "rational-maps",
+        "fatou-conjecture",
+        "lean",
+        "argument"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-22-anthropic-crypto-notes",
+      "url": "https://whataifound.org/finding/2026-12-22-anthropic-crypto-notes",
+      "title": "More than 200 notes on cryptography, complexity and mathematics released by Anthropic and credited to Claude",
+      "content_text": "Anthropic published a repository of 223 numbered folders of notes signed \"By Claude\", most with a paper and Lean files, claiming results that range from public-key encryption schemes to a superlinear circuit lower bound for a problem in P and the undecidability of recognizing the four-dimensional sphere.  The README calls the contents rough notes and working ideas related to cryptography research, presented as is. At the release commit, 208 of the 223 folders hold a PDF at their top level and 220 have a Lean folder. The index groups most of them under public-key encryption, proofs about standard cryptographic tools, and what is hard to compute. Note 000139 claims a problem in P that needs more than n(log n)ᶜ gates for some c > 0, against a conjecture attributed to Kolmogorov that linear size always suffices. Note 000142 claims that no algorithm decides whether a triangulated four-manifold is the four-sphere, topologically or smoothly. Note 000181 claims an algorithm that decides conjugacy of shifts of finite type, open since Williams's work in 1973. Note 000193 claims an explicit hyperbolic group that is neither residually finite nor sofic, and note 000140 a four-page proof of the Aaronson-Ambainis conjecture.  Lab: Anthropic. Model: Claude, version not stated in the notes read. Verification: Claimed. Autonomy: AI-led.",
+      "date_published": "2026-12-22T00:00:00+00:00",
+      "date_modified": "2026-12-28T00:00:00+00:00",
+      "tags": [
+        "cryptography",
+        "complexity-theory",
+        "circuit-lower-bounds",
+        "topology",
+        "lean",
+        "collection"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-21-mandelbrot-locally-connected",
+      "url": "https://whataifound.org/finding/2026-12-21-mandelbrot-locally-connected",
+      "title": "Local connectivity of the Mandelbrot set claimed proved, with a separate Lean proof",
+      "content_text": "A preprint by Manvir Jaswal, written with Claude Fable 5.2 and GPT-6.3 Astra, claims that the Mandelbrot set is locally connected, as Douady and Hubbard conjectured, and a Lean proof published by Kaarel Kurik four days later reaches the same statement with one step replaced.  The Mandelbrot set is the set of c for which the orbit of 0 under z² + c stays bounded. Local connectivity would mean that it has no infinitely fine structure that its known combinatorial description misses, and it implies that hyperbolic maps are dense in this family. The paper splits the parameters into four cases. Two were known, from Yoccoz and from Dudko and Lyubich, and Jaswal's companion preprints treat the others: infinitely many primitive copies, and satellite copies with unbounded period ratios. The paper also claims that the boundary has zero area and that z² + c is hyperbolic for almost every c. Kurik's Lean proof covers local connectivity only.  Lab: Independent. Model: Claude Fable 5.2 and GPT-6.3 Astra. Verification: Claimed. Autonomy: Collaborative.",
+      "date_published": "2026-12-21T00:00:00+00:00",
+      "date_modified": "2026-12-28T00:00:00+00:00",
+      "tags": [
+        "complex-dynamics",
+        "mandelbrot-set",
+        "lean",
+        "argument"
+      ]
+    },
+    {
+      "id": "https://whataifound.org/finding/2026-12-18-novikov-conjecture-all-groups",
+      "url": "https://whataifound.org/finding/2026-12-18-novikov-conjecture-all-groups",
+      "title": "Novikov conjecture claimed for every discrete group in a proof no human has checked",
+      "content_text": "A preprint by Qiyuan Gu, with a proof credited to GPT-6.3 Astra and text and Lean code to Claude Opus 5.5, claims that higher signatures are homotopy invariants for every discrete group, while its own record says no part has been checked and understood by any human.  Higher signatures are numbers attached to a manifold and a map from it to a space built from a group G. Novikov conjectured that they do not change under homotopy equivalences that preserve orientation, whatever the group. The paper claims this for every discrete group and for topological manifolds. It works with the algebra ℓ¹G: for countable G, it claims that assembly over the finite subgroups computes the rational L-theory of ℓ¹G. The repository states four theorems of the paper as Lean challenges, with proofs.  Lab: Independent. Model: GPT-6.3 Astra and Claude Opus 5.5. Verification: Claimed. Autonomy: AI-led.",
+      "date_published": "2026-12-18T00:00:00+00:00",
+      "date_modified": "2026-12-28T00:00:00+00:00",
+      "tags": [
+        "topology",
+        "surgery-theory",
+        "l-theory",
+        "novikov-conjecture",
+        "lean",
+        "argument"
+      ]
+    },
+    {
       "id": "https://whataifound.org/finding/2026-12-23-ai-guided-histology-training",
       "url": "https://whataifound.org/finding/2026-12-23-ai-guided-histology-training",
       "title": "Controlled study of AI-guided histology training for pathology residents finds small, inconsistent gains",
@@ -3800,7 +3939,7 @@
       "id": "https://whataifound.org/finding/2026-10-06-openai-math-collection",
       "url": "https://whataifound.org/finding/2026-10-06-openai-math-collection",
       "title": "719 manuscripts in 372 result families from an unreleased OpenAI model",
-      "content_text": "OpenAI published 722 manuscripts, 719 after three were withdrawn the next day, grouped into 372 claimed results across number theory, algebraic geometry, analysis, combinatorics, theoretical computer science and mathematical physics, all produced by an unreleased internal model, with Lean formalizations initially attached to 235 of the families; this entry's 2026-10-07 assessment recorded no outside checks, and later external checker reports are described below.  The repository's README says the model was posed about 4,000 open problems during an evaluation, that each result used on average three hours of ChatGPT Pro thinking compute, and that the output was aggregated into families and filtered for significance; a family groups a principal result with companions, consequences or alternative proofs. The families claimed include the full Birch-Swinnerton-Dyer formula in Selmer corank at most one, the quasi-Riemann hypothesis, a negative answer to Hilbert's tenth problem over the rationals, the Unique Games Conjecture, L = RL = BPL, matrix multiplication with exponent at most 9/4, Kakeya in three and four dimensions, nonamenability of Thompson's group F, isomorphism of the free group factors and Kadison's similarity conjecture, alongside dozens of counterexamples to named conjectures. Lean 4 formalizations are linked from 235 families; the formalization catalogue lists 162 papers whose main result is formalized and Comparator challenge files for checking the statements against permitted axioms. Ten families also come with abridged summaries of the model's reasoning. The README names two exceptions to the fixed procedure, the work on a zero-free region for the Riemann zeta function and the Hodge conjecture for CM abelian varieties, and says the write-up of the ℜs > 11/12 zero-free region was edited by humans for readability. On 2026-10-07 OpenAI withdrew three manuscripts after a sign error in 'Algebraicity of Weil classes on split abelian eightfolds' invalidated a cancellation argument used by two dependent papers, 'Algebraicity of Kuga-Satake Correspondences for K3 Surfaces' and 'The rational Hodge conjecture for products of K3 surfaces'; revised 14 others with proof repairs and corrected statements; and added formalizations, bringing the share of top-line results formalized, by its own count, to 300 of 719. At commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb the manuscript map links Lean from 242 families. External reports now include MathVet's model-assisted, pre-referee statement readings and Comparator records, and Carlos Toledo's cert-machine kernel checks and family-level statement readings. For example, for family 049, MathVet reports Comparator acceptance of AbhyankarSathaye on 2026-10-08 at OpenAI commit adc7f1241b42e322a6451854ab7e4b4c146bf78a; cert-machine reports Lean and nanoda acceptance on 2026-10-10 at fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb. These are reports about that individual challenge, not kernel verdicts on the whole paper or collection. The release has grown since: history.md records two manuscripts added on 26 October (local smoothing for the wave equation, and the refutation of the Exponential Time Hypothesis), one on 23 November (VP and VNP are different) and nine on 24 November in two new families, 379 on Euclidean tensor geometry and 380 on strongly polynomial linear programming. Entries split from these are 2026-10-26-local-smoothing-all-dimensions, 2026-10-26-eth-refuted-openai, 2026-11-24-strongly-polynomial-linear-programming, 2026-11-24-polynomial-hirsch-conjecture-disproof, 2026-11-24-erdos-rado-sunflower-conjecture and 2026-11-24-matmul-exponent-lower-bound. Later additions: six manuscripts on 4 December in family 381 on exotic four-spheres, twelve on 12 December in families 382 on periods and transcendence, 383 on Diophantine problems and 384 on the extended Riemann hypothesis, four on 14 December in family 385 on Beal's conjecture, and four on 19 December in family 386 on the Birch and Swinnerton-Dyer rank conjecture and Tate-Shafarevich groups; entries split from these are 2026-12-04-smooth-poincare-four-dimensional, 2026-12-12-schanuel-conjecture-openai, 2026-12-12-abc-vojta-openai, 2026-12-12-erh-every-number-field-openai, 2026-12-14-beal-conjecture-openai and 2026-12-19-bsd-rank-conjecture-openai, and Andrew Sutherland's independent checks of the Lean for families 382 to 386 are recorded there.  Lab: OpenAI. Model: Unreleased internal OpenAI model, not named in the release. Verification: Claimed. Autonomy: AI-led.",
+      "content_text": "OpenAI published 722 manuscripts, 719 after three were withdrawn the next day, grouped into 372 claimed results across number theory, algebraic geometry, analysis, combinatorics, theoretical computer science and mathematical physics, all produced by an unreleased internal model, with Lean formalizations initially attached to 235 of the families; this entry's 2026-10-07 assessment recorded no outside checks, and later external checker reports are described below.  The repository's README says the model was posed about 4,000 open problems during an evaluation, that each result used on average three hours of ChatGPT Pro thinking compute, and that the output was aggregated into families and filtered for significance; a family groups a principal result with companions, consequences or alternative proofs. The families claimed include the full Birch-Swinnerton-Dyer formula in Selmer corank at most one, the quasi-Riemann hypothesis, a negative answer to Hilbert's tenth problem over the rationals, the Unique Games Conjecture, L = RL = BPL, matrix multiplication with exponent at most 9/4, Kakeya in three and four dimensions, nonamenability of Thompson's group F, isomorphism of the free group factors and Kadison's similarity conjecture, alongside dozens of counterexamples to named conjectures. Lean 4 formalizations are linked from 235 families; the formalization catalogue lists 162 papers whose main result is formalized and Comparator challenge files for checking the statements against permitted axioms. Ten families also come with abridged summaries of the model's reasoning. The README names two exceptions to the fixed procedure, the work on a zero-free region for the Riemann zeta function and the Hodge conjecture for CM abelian varieties, and says the write-up of the ℜs > 11/12 zero-free region was edited by humans for readability. On 2026-10-07 OpenAI withdrew three manuscripts after a sign error in 'Algebraicity of Weil classes on split abelian eightfolds' invalidated a cancellation argument used by two dependent papers, 'Algebraicity of Kuga-Satake Correspondences for K3 Surfaces' and 'The rational Hodge conjecture for products of K3 surfaces'; revised 14 others with proof repairs and corrected statements; and added formalizations, bringing the share of top-line results formalized, by its own count, to 300 of 719. At commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb the manuscript map links Lean from 242 families. External reports now include MathVet's model-assisted, pre-referee statement readings and Comparator records, and Carlos Toledo's cert-machine kernel checks and family-level statement readings. For example, for family 049, MathVet reports Comparator acceptance of AbhyankarSathaye on 2026-10-08 at OpenAI commit adc7f1241b42e322a6451854ab7e4b4c146bf78a; cert-machine reports Lean and nanoda acceptance on 2026-10-10 at fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb. These are reports about that individual challenge, not kernel verdicts on the whole paper or collection. The release has grown since: history.md records two manuscripts added on 26 October (local smoothing for the wave equation, and the refutation of the Exponential Time Hypothesis), one on 23 November (VP and VNP are different) and nine on 24 November in two new families, 379 on Euclidean tensor geometry and 380 on strongly polynomial linear programming. Entries split from these are 2026-10-26-local-smoothing-all-dimensions, 2026-10-26-eth-refuted-openai, 2026-11-24-strongly-polynomial-linear-programming, 2026-11-24-polynomial-hirsch-conjecture-disproof, 2026-11-24-erdos-rado-sunflower-conjecture and 2026-11-24-matmul-exponent-lower-bound. Later additions: six manuscripts on 4 December in family 381 on exotic four-spheres, twelve on 12 December in families 382 on periods and transcendence, 383 on Diophantine problems and 384 on the extended Riemann hypothesis, four on 14 December in family 385 on Beal's conjecture, and four on 19 December in family 386 on the Birch and Swinnerton-Dyer rank conjecture and Tate-Shafarevich groups; entries split from these are 2026-12-04-smooth-poincare-four-dimensional, 2026-12-12-schanuel-conjecture-openai, 2026-12-12-abc-vojta-openai, 2026-12-12-erh-every-number-field-openai, 2026-12-14-beal-conjecture-openai and 2026-12-19-bsd-rank-conjecture-openai, and Andrew Sutherland's independent checks of the Lean for families 382 to 386 are recorded there. On 25 December eight more manuscripts were added in family 387, on the full Birch and Swinnerton-Dyer formula over number fields; the entry split from them is 2026-12-25-bsd-number-fields-openai.  Lab: OpenAI. Model: Unreleased internal OpenAI model, not named in the release. Verification: Claimed. Autonomy: AI-led.",
       "date_published": "2026-10-06T00:00:00+00:00",
       "date_modified": "2026-10-07T00:00:00+00:00",
       "tags": [
