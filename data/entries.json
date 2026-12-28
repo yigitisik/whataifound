@@ -19973,6 +19973,13 @@
       "lean",
       "argument"
     ],
+    "contributors": [
+      {
+        "name": "Vlado Vojdanovski",
+        "github": "Vlado-V",
+        "note": "Submitted this entry through issue 53, as the author of the work."
+      }
+    ],
     "added": "2026-12-19",
     "revisions": [
       {
@@ -20034,6 +20041,13 @@
       "quadratic-twists",
       "lean",
       "argument"
+    ],
+    "contributors": [
+      {
+        "name": "Justin Sublette",
+        "github": "Vector-Mosaic",
+        "note": "Submitted this entry through issue 52, as the author of the work."
+      }
     ],
     "added": "2026-12-19",
     "revisions": [
@@ -22858,6 +22872,13 @@
       "simplicial-complexes",
       "lean",
       "construction"
+    ],
+    "contributors": [
+      {
+        "name": "Tae Coshida",
+        "github": "taecoshida",
+        "note": "Submitted this entry through issue 60, as the author of the work."
+      }
     ],
     "added": "2026-12-28"
   }

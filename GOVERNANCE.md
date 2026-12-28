@@ -10,7 +10,7 @@ that, and nothing else.
 
 | Role | What it means | How you get there |
 |---|---|---|
-| **Contributor** | Opened a merged PR, or filed a grade challenge or independent check that was accepted. | Do it once. No invitation needed. |
+| **Contributor** | Opened a merged PR, submitted an entry that was accepted, or filed a grade challenge or independent check that was accepted. | Do it once. No invitation needed. |
 | **Reviewer** | Trusted to review other people's entry PRs. Reviews carry weight; a maintainer merging against a reviewer's objection has to say why. | Three accepted independent checks, or five merged entries, and a track record of citing sources rather than asserting. Invited by a maintainer. |
 | **Maintainer** | Merge rights. Listed as an author in [CITATION.cff](CITATION.cff) and shown on the contributors page. Shares the operational load below. | Sustained work as a reviewer, plus agreement of the existing maintainers. Not a reward for volume: the bar is judgment about evidence. |
 
