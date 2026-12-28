@@ -8235,22 +8235,23 @@
   },
   {
     "id": "2026-09-16-four-color-theorem-lean",
-    "title": "Four Color Theorem formalized in Lean 4 by AI agents, in two independent developments",
-    "claim": "Two independent Lean 4 proofs of the Four Color Theorem, each following Gonthier and Werner's Coq proof and each written almost entirely by a Claude model under one person's direction, resting only on Lean's three standard axioms.",
+    "title": "Four Color Theorem formalized in Lean 4 by AI agents, in three independent developments",
+    "claim": "Three independent Lean 4 proofs of the Four Color Theorem: two following Gonthier and Werner's Coq proof atop Mathlib and one prelude-only formalization built from Robertson, Sanders, Seymour and Thomas (1997) with Dedekind-cut R^2 discretization, each resting only on Lean's three standard axioms.",
     "field": "mathematics",
     "date": "2026-09-16",
     "lab": "Independent",
-    "model": "Claude Fable 5.1 and Claude Opus 5 (Emery); Claude Opus 5.5 (Barish)",
+    "model": "Claude Fable 5.1 and Claude Opus 5 (Emery); Claude Opus 5.5 (Barish); Gemini 4 Carbon and Hydrogen via Google Antigravity (Wang)",
     "humans": [
       "Chris Emery",
-      "Robert D. Barish"
+      "Robert D. Barish",
+      "Harry Wang"
     ],
     "year_posed": 1852,
     "verification": "claimed",
     "autonomy": "ai-led",
-    "detail": "Chris Emery's corun1024/4ct, public on 2026-09-16, proves FourColor.fourColorTheorem from a 195-line statement file that transcribes Gonthier's real-plane statement and proves its elementary topological notions equal to Mathlib's IsOpen, closure and IsPreconnected. Its README reports 115,342 declarations checked with no sorry and no extra axiom; its reducibility certificates are produced by C and Python tools and then checked by the Lean kernel. Robert D. Barish's port, public on 2026-09-26, transcribes Coq's realplane.v one for one in a 220-line Challenge.lean and computes all 633 reducibility certificates inside Lean during the build, so the Lean toolchain alone checks it. Its README reports a local rehearsal of Palomar's pipeline in which leanchecker, nanoda and con-ron accept the proof, and it carries a Palomar registration. Neither development uses native_decide.",
-    "novelty_check": "This is a formalization of a known theorem, not new mathematics, and is graded as such. Appel and Haken proved the theorem in 1976, Robertson, Sanders, Seymour and Thomas gave a simplified proof in 1997, and Gonthier and Werner machine-checked it in Coq in 2005; both Lean developments follow that Coq proof. A web search and the two READMEs found no earlier complete Lean 4 proof: Barish's README names Emery's as public before his own, and Emery's repository was created on 2026-09-16, ten days before Barish's. The 2026-09-28 watch run surfaced only Barish's port, through its Palomar registration.",
-    "caveats": "No human has reviewed either development. Barish's README says the final comparison of the statements against Gonthier's was done by a separate Claude Opus 5.5 agent that had not written the proof, and Emery's asks readers not to take the theorem on his authority or the model's. The checks recorded are the authors' own runs; nothing here has been rebuilt. Graded claimed rather than formal, following this registry's practice for Palomar-registered proofs: a registration shows the proof typechecks against a recorded statement, not that the statement is the theorem, and no third party has audited either statement file. What would move the grade is small by design, since each statement is about 200 lines of elementary definitions. Autonomy is ai-led rather than autonomous because in both cases a human set the goal and constraints and ran the final builds, while the disclosures credit the models with essentially all of the code.",
+    "detail": "Chris Emery's corun1024/4ct, public on 2026-09-16, proves FourColor.fourColorTheorem from a 195-line statement file that transcribes Gonthier's real-plane statement and proves its elementary topological notions equal to Mathlib's IsOpen, closure and IsPreconnected. Its README reports 115,342 declarations checked with no sorry and no extra axiom; its reducibility certificates are produced by C and Python tools and then checked by the Lean kernel. Robert D. Barish's port, public on 2026-09-26, transcribes Coq's realplane.v one for one in a 220-line Challenge.lean and computes all 633 reducibility certificates inside Lean during the build, so the Lean toolchain alone checks it. Its README reports a local rehearsal of Palomar's pipeline in which leanchecker, nanoda and con-ron accept the proof, and it carries a Palomar registration. Harry Wang's Lean-4-Four-Color-Theorem-Formalization, registered on Palomar in November 2026 (v1 combinatorial) and December 2026 (v2 combinatorial and topological R^2), builds a prelude-only (zero-Mathlib) proof from Robertson, Sanders, Seymour and Thomas (1997) rather than translating Coq's fourcolor library: against a 288-line zero-import Challenge.lean, it certifies all 633 RSST configurations inside Lean's kernel via 3^(r-2)-bit integer bitsets and proves both finite hypermap 4-colorability and open connected R^2 map 4-colorability (including unbounded and countably infinite maps via Konig compactness) across 163,584 lines, verified by Lean v4.35.0 and nanoda. None of the three developments uses native_decide.",
+    "novelty_check": "This is a formalization of a known theorem, not new mathematics, and is graded as such. Appel and Haken proved the theorem in 1976, Robertson, Sanders, Seymour and Thomas gave a simplified proof in 1997, and Gonthier and Werner machine-checked it in Coq in 2005; both Lean developments follow that Coq proof. A web search and the two READMEs found no earlier complete Lean 4 proof: Barish's README names Emery's as public before his own, and Emery's repository was created on 2026-09-16, ten days before Barish's. The 2026-09-28 watch run surfaced only Barish's port, through its Palomar registration. Wang's development (registered as PALOMAR-2026-11-20-000011 v1 on 2026-11-20 and v2 on 2026-12-05) formalizes the 1997 RSST proof and Dedekind-cut R^2 maps directly on Lean 4's prelude without Mathlib.",
+    "caveats": "No third-party specialist has reviewed any of the three developments. Barish's README says the final comparison of the statements against Gonthier's was done by a separate Claude Opus 5.5 agent that had not written the proof, and Emery's asks readers not to take the theorem on his authority or the model's. The checks recorded are the authors' own runs; nothing here has been rebuilt. Graded claimed rather than formal, following this registry's practice for Palomar-registered proofs: a registration shows the proof typechecks against a recorded statement, not that the statement is the theorem, and no third party has audited any of the statement files. What would move the grade is small by design, since each statement is about 200 lines of elementary definitions. Autonomy is ai-led rather than autonomous because in all three cases a human set the goal and constraints and ran the final builds, while the disclosures credit the models with essentially all of the code.",
     "registrations": [
       {
         "registry": "palomar",
@@ -8263,6 +8264,19 @@
         ],
         "checked": "2026-09-27",
         "note": "Covers Barish's port only; Emery's development carries no registration."
+      },
+      {
+        "registry": "palomar",
+        "id": "PALOMAR-2026-11-20-000011",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000011&version=2",
+        "repository": "Harry-Tech-Guide/Lean-4-Four-Color-Theorem-Formalization",
+        "commit": "327e1af57ab89eb66432603447fcb4b0fad74d18",
+        "theorems": [
+          "four_color_theorem",
+          "four_color_real_plane"
+        ],
+        "checked": "2026-12-04",
+        "note": "Covers Wang's prelude-only RSST and Dedekind-cut R^2 development (v2; v1 combinatorial registered 2026-11-20 at commit 5827daedcf71c0f9992a29fda7ecb4c588d3a6b2)."
       }
     ],
     "sources": [
@@ -8280,6 +8294,16 @@
         "label": "GitHub: math-comp/fourcolor, Gonthier and Werner's Coq proof that both follow",
         "url": "https://github.com/math-comp/fourcolor",
         "kind": "research"
+      },
+      {
+        "label": "GitHub: Harry-Tech-Guide/Lean-4-Four-Color-Theorem-Formalization, Harry Wang's prelude-only Lean 4 proof",
+        "url": "https://github.com/Harry-Tech-Guide/Lean-4-Four-Color-Theorem-Formalization",
+        "kind": "research"
+      },
+      {
+        "label": "Zenodo: v2.0.0 archive of Wang's Lean 4 formalization (10.5281/zenodo.25704051)",
+        "url": "https://doi.org/10.5281/zenodo.25704051",
+        "kind": "research"
       }
     ],
     "tags": [
@@ -8288,7 +8312,21 @@
       "lean",
       "formalization"
     ],
-    "added": "2026-09-28"
+    "added": "2026-09-28",
+    "contributors": [
+      {
+        "name": "Harry Wang",
+        "github": "Harry-Tech-Guide"
+      }
+    ],
+    "revisions": [
+      {
+        "date": "2026-12-28",
+        "kind": "correction",
+        "note": "Added Harry Wang's prelude-only RSST and Dedekind-cut R^2 Lean 4 formalization (PALOMAR-2026-11-20-000011 v1 and v2).",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000011&version=2"
+      }
+    ]
   },
   {
     "id": "2026-09-26-erdos-1220-not-provable",
