@@ -5443,7 +5443,7 @@
     "autonomy": "ai-led",
     "detail": "The big-line-big-clique conjecture of Kára, Pór and Wood asserts that for all \\(k\\) and \\(l\\) there is an \\(n\\) such that every finite point set of at least \\(n\\) points contains \\(l\\) collinear points or \\(k\\) points that pairwise see each other, where two points see each other if no other point of the set lies between them. The paper proves the case \\(l = 4\\), \\(k = 6\\), the first case left open, with the explicit and very large threshold \\(10^{11055931}\\). The proof combines a lower bound on distance to 5-colorability, a Turán-type stability and edge-density argument, and matching harmonic upper and lower bounds.",
     "novelty_check": "The conjecture is named and dated to Kára, Pór and Wood in 2005, and the paper identifies \\(l = 4\\), \\(k = 6\\) as the first case left open by the existing partial results, which fixes the prior state of the art. The threshold is explicit, so the statement is falsifiable as written rather than asymptotic hand-waving. No prior proof of this case appears in the discrete geometry literature or in the vibemathed record.",
-    "caveats": "A short preprint, unrefereed, not formalized, with no independent check on record, and vibemathed lists it as a candidate pending review. The threshold is astronomically large and the result settles one case rather than the conjecture. Stijn Cambie has since brought the threshold for the same case down to 880 points in a three-page note, itself AI-assisted and marked not for publication. Autonomy is graded ai-led on the paper's own AI disclosure, which is unusually specific about the sequence: after one fruitless attempt and what the author calls the now customary generic encouragement, a relatively detailed proof of Theorem 1 was provided by GPT-5.6 Sol Pro after pondering for 222 minutes.",
+    "caveats": "A short preprint, unrefereed, not formalized, with no independent check on record, and vibemathed lists it as a candidate pending review. The threshold is astronomically large and the result settles one case rather than the conjecture. Stijn Cambie has since brought the threshold for the same case down to 880 points in a three-page note, itself AI-assisted and marked not for publication. Autonomy is graded ai-led on the paper's own AI disclosure, which is unusually specific about the sequence: after one fruitless attempt and what the author calls the now customary generic encouragement, a relatively detailed proof of Theorem 1 was provided by GPT-5.6 Sol Pro after pondering for 222 minutes. The full conjecture, for all \\(k\\) and \\(l\\), has since been proved in separate work, recorded as 2026-12-13-big-line-big-clique-full; those proofs give no usable threshold, so the explicit bound here is not superseded by them.",
     "registrations": [
       {
         "registry": "vibemathed",
@@ -5493,6 +5493,12 @@
         "kind": "correction",
         "note": "Recorded Stijn Cambie's improvement of the threshold for the same case to 880 points. No grade moved.",
         "url": "https://arxiv.org/abs/2609.21035"
+      },
+      {
+        "date": "2026-12-31",
+        "kind": "correction",
+        "note": "Noted that the full conjecture is now recorded as 2026-12-13-big-line-big-clique-full. No grade moved.",
+        "url": "https://hexagonmath.org/2612.01532"
       }
     ]
   },
@@ -20107,6 +20113,12 @@
         "title": "Invariant subspace problem",
         "url": "https://mathdb.com/p/cc18e56b7cd1/invariant-subspace-problem",
         "note": "Recorded as claimed solved when checked on 2026-12-19; its model-written summary calls the claim unconfirmed."
+      },
+      {
+        "registry": "vibemathed",
+        "id": "the-invariant-subspace-problem-on-complex-hilbert-space",
+        "url": "https://vibemathed.com/problem/the-invariant-subspace-problem-on-complex-hilbert-space",
+        "note": "Recorded there as a candidate with review pending, verification Lean-checked with the statement unaudited, when checked on 2026-12-31."
       }
     ],
     "sources": [
@@ -20160,6 +20172,13 @@
         "label": "Reading the negative answer to the invariant subspace problem",
         "channel": "Terence Tao",
         "youtube_id": "uMrZxpr8gWE"
+      }
+    ],
+    "revisions": [
+      {
+        "date": "2026-12-31",
+        "kind": "correction",
+        "note": "Recorded the vibemathed record for this result as a registration. No grade moved."
       }
     ]
   },
@@ -22770,6 +22789,26 @@
     "detail": "The README calls the contents rough notes and working ideas related to cryptography research, presented as is. At the release commit, 208 of the 223 folders hold a PDF at their top level and 220 have a Lean folder. The index groups most of them under public-key encryption, proofs about standard cryptographic tools, and what is hard to compute. Note 000139 claims a problem in P that needs more than \\(n (\\log n)^c\\) gates for some \\(c > 0\\), against a conjecture attributed to Kolmogorov that linear size always suffices. Note 000142 claims that no algorithm decides whether a triangulated four-manifold is the four-sphere, topologically or smoothly. Note 000181 claims an algorithm that decides conjugacy of shifts of finite type, open since Williams's work in 1973. Note 000193 claims an explicit hyperbolic group that is neither residually finite nor sofic, and note 000140 a four-page proof of the Aaronson-Ambainis conjecture.",
     "novelty_check": "Searched this registry for crypto-notes, superlinear circuit, sphere recognition, shifts of finite type and sofic on 2026-12-28: no entry for this release. The Aaronson-Ambainis conjecture is already recorded as 2026-11-06-aaronson-ambainis-conjecture. Novelty was not checked note by note. The notes themselves name overlapping work: Turturean on Aaronson-Ambainis by the same main steps, MacManus and Vankov on topological four-sphere recognition by another route, OpenAI and later authors on non-sofic groups, and a circuit bound of the same form that follows from OpenAI's matrix multiplication work.",
     "caveats": "Graded claimed throughout. No outside check of any note was found on 2026-12-28, and the Lean files were not built for this entry. Five notes and the index were read, in their README summaries only; the rest were counted, not read. The repository says a README in each Lean folder states how much of a paper is covered, that some papers take deep published theorems as hypotheses, and that estimates and measurements are not formalized, so a Lean folder does not mean the whole note is proved. Pull requests and issues are not accepted. On Hacker News one commenter disputed a timing assumption in the constant-time code. Nothing read explains how the problems were chosen, how many attempts failed or what people did. Autonomy is therefore ai-led and not autonomous: the notes are signed by Claude alone, and a company selected and released them. This entry is a container for the release; individual notes may be split out as checks arrive.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "decidability-of-conjugacy-for-two-sided-shifts-of-finite-type",
+        "url": "https://vibemathed.com/problem/decidability-of-conjugacy-for-two-sided-shifts-of-finite-type",
+        "note": "Recorded there as a candidate with review pending, verification Lean-checked with the statement unaudited, when checked on 2026-12-31."
+      },
+      {
+        "registry": "vibemathed",
+        "id": "kolmogorov-s-linear-size-circuit-conjecture-superlinear-boolean-and-quantum-boun",
+        "url": "https://vibemathed.com/problem/kolmogorov-s-linear-size-circuit-conjecture-superlinear-boolean-and-quantum-boun",
+        "note": "Recorded there as a candidate with review pending, verification Lean-checked with the statement unaudited, when checked on 2026-12-31."
+      },
+      {
+        "registry": "vibemathed",
+        "id": "undecidability-of-smooth-and-topological-4-sphere-recognition",
+        "url": "https://vibemathed.com/problem/undecidability-of-smooth-and-topological-4-sphere-recognition",
+        "note": "Recorded there as a candidate with review pending, verification Lean-checked with the statement unaudited, when checked on 2026-12-31."
+      }
+    ],
     "sources": [
       {
         "label": "GitHub: anthropics/crypto-notes at the release commit",
@@ -22821,7 +22860,14 @@
       "lean",
       "collection"
     ],
-    "added": "2026-12-28"
+    "added": "2026-12-28",
+    "revisions": [
+      {
+        "date": "2026-12-31",
+        "kind": "correction",
+        "note": "Recorded the vibemathed records for notes 000181, 000139 and 000142 as registrations. No grade moved."
+      }
+    ]
   },
   {
     "id": "2026-12-25-homotopy-types-simplicial-complexes",
@@ -22839,6 +22885,14 @@
     "detail": "A simplicial complex is a shape glued from points, edges, triangles and their higher-dimensional versions, and two have the same homotopy type if one can be continuously deformed into the other. The upper bound is classical: a complex is fixed by its maximal faces, so Dedekind numbers bound the count. The new part is the lower bound. The paper builds complexes on few vertices whose only homology is a prescribed finite abelian group in one degree, and different groups give different homotopy types. For \\(n \\ge 27\\) this gives \\(\\log_2 h(n) \\ge \\tbinom{n-14}{\\lfloor n/2 \\rfloor - 1} + \\tbinom{n-15}{\\lfloor n/2 \\rfloor - 2} - 2\\), and so \\(\\log_2 \\log_2 h(n) = n - \\tfrac12 \\log_2 n + O(1)\\). Later versions replaced the first construction with a shorter one and raised the constant from \\(2^{-74}\\) to \\(3 \\cdot 2^{-15}\\). They also estimate the fewest vertices needed to produce a given torsion group.",
     "novelty_check": "Searched this registry for homotopy type and simplicial complex, arXiv abstracts for homotopy types of simplicial complexes with vertices, and MathDB for the counting problem on 2026-12-28: no earlier matching bound. The previous lower bound is Newman's \\(h(n) \\ge 2^{2^{0.02n}}\\) for large \\(n\\) (arXiv:1804.06787), read for this entry, which proved Kalai's conjecture that the growth is doubly exponential. The paper says a side result on fixed dimension had already been obtained in an unsigned manuscript, and it claims no priority.",
     "caveats": "Claimed: an unreviewed preprint with no outside check on record. Hexagon's record says no part has been understood by a human. The submission said the Lean work did not cover the main theorem. That changed with version 4, dated 28 December in the repository, which links a Lean proof of Theorem 1.1. The Lean statement was read for this entry and includes the finite bound, the constants, the order of growth and the double logarithm. The definitions under it, including the one for \\(h(n)\\), were not audited and the proof was not rebuilt here. The proof was prepared with AI assistance in the author's own repository, and no outside rebuild was found, which is why the grade is not formal. The audits cited in the paper were done by Claude and Gemini, and the paper says they do not cover the material added in version 4. The constants in the two bounds remain far apart. Autonomy is ai-led: the author chose and directed the problem, and the models found the constructions and wrote the proofs. Submitted by the author through this registry's issue 60.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "growth-of-the-number-of-homotopy-types-of-simplicial-complexes-on-n-vertices",
+        "url": "https://vibemathed.com/problem/growth-of-the-number-of-homotopy-types-of-simplicial-complexes-on-n-vertices",
+        "note": "Recorded there as a candidate with review pending, verification Lean-checked with the statement unaudited, when checked on 2026-12-31."
+      }
+    ],
     "sources": [
       {
         "label": "Hexagon: The Logarithmic Order of the Number of Homotopy Types of Simplicial Complexes (2612.07427, version 4)",
@@ -22880,6 +22934,1213 @@
         "note": "Submitted this entry through issue 60, as the author of the work."
       }
     ],
-    "added": "2026-12-28"
+    "added": "2026-12-28",
+    "revisions": [
+      {
+        "date": "2026-12-31",
+        "kind": "correction",
+        "note": "Recorded the vibemathed record for this result as a registration. No grade moved."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-13-big-line-big-clique-full",
+    "title": "Big-line-big-clique conjecture proved in full, with a machine-checked statement",
+    "claim": "For all \\(k\\) and \\(\\ell\\), every sufficiently large finite set of points in the plane contains \\(k\\) points on a line or \\(\\ell\\) points that pairwise see each other, which is the full conjecture of Kára, Pór and Wood.",
+    "field": "mathematics",
+    "date": "2026-12-13",
+    "lab": "Independent",
+    "model": "GPT-6.3 Astra, GPT-6.2 Astra, GPT-5.4 Pro and Claude Fable 5 (Kominers, proof); Claude Opus 5.5 (Kominers, Lean); GPT-6.1 Sol and GPT-6 Astra (Sarkar)",
+    "humans": [
+      "Scott Duke Kominers",
+      "Neel Sarkar"
+    ],
+    "year_posed": 2005,
+    "verification": "formal",
+    "autonomy": "collaborative",
+    "detail": "Two points of the set see each other if no other point of the set lies between them. Two separate papers dated 13 December prove the conjecture for all \\(k\\) and \\(\\ell\\). Scott Duke Kominers derives it from an island theorem: a large set with no \\(k\\) points on a line contains a group of any chosen size, cut out by a convex region, that some outside point sees in full. Neel Sarkar argues by induction on the clique size, using a finite-field reduction and infinitesimal motions of a supposed counterexample. Neither gives a usable bound on how large the set must be. Yincheng Li and Taole Sun posted a third manuscript, dated 12 December, with a Lean proof the next day.",
+    "novelty_check": "Searched this registry for big line and big clique on 2026-12-31: the only entry is the first open case, 2026-08-19-big-line-big-clique (\\(4\\) collinear points or \\(6\\) mutually visible points). An arXiv search for the two phrases returned eight papers, of which only Sarkar's claims the full conjecture; the others treat special cases or related questions. The three proofs appeared within two days of each other, and no order of priority is asserted here.",
+    "caveats": "Graded formal on the Palomar registration of Kominers's proof, which records trust level high, only the three standard axioms, and acceptance by the con-ron and nanoda kernels. The 64-line challenge file was read for this entry: it imports only Mathlib, and its first theorem states the conjecture in elementary terms. The grade covers that statement, not the text of any paper. Palomar's own review was run by a model and its outcome was neutral. No referee has reported on any of the papers, and none of the Lean code was rebuilt here. Kominers calls his draft preliminary and says it contains steps by the model that he has not yet fully internalized. Sarkar's paper and the Li and Sun repository have their own Lean proofs, which were not audited for this entry. The README of Li and Sun does not say whether AI was used, and their PDF was not read, so they are not credited to a model here. Autonomy is collaborative, the weaker reading: Kominers credits models with the decisive step after a year of his own work, and Sarkar describes them as aids.",
+    "registrations": [
+      {
+        "registry": "palomar",
+        "id": "PALOMAR-2026-12-25-000076",
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000076&version=1",
+        "repository": "scduko/Big-Line-or-Big-Clique",
+        "commit": "e6aebb854c46d8960dbc08d1721d680f36a1e06e",
+        "theorems": [
+          "BLBC.Palomar.big_line_big_clique",
+          "BLBC.Palomar.island_theorem",
+          "BLBC.Palomar.common_neighborhood"
+        ],
+        "checked": "2026-12-25",
+        "note": "Covers Kominers's proof only."
+      },
+      {
+        "registry": "mathdb",
+        "id": "315965",
+        "title": "Big line big clique conjecture",
+        "url": "https://mathdb.com/p/a0785e7bddd5/big-line-big-clique-conjecture",
+        "note": "Recorded as claimed solved when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Hexagon: Kominers, A Proof of the Big Line or Big Clique Conjecture (2612.01532)",
+        "url": "https://hexagonmath.org/2612.01532",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Sarkar, The Big-Line-Big-Clique Conjecture is True (2612.20478)",
+        "url": "https://arxiv.org/abs/2612.20478",
+        "kind": "research"
+      },
+      {
+        "label": "Lean statement of Kominers's theorems (Challenge.lean)",
+        "url": "https://github.com/scduko/Big-Line-or-Big-Clique/blob/e6aebb854c46d8960dbc08d1721d680f36a1e06e/Challenge.lean",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Sarkar's Lean proof",
+        "url": "https://github.com/n33levo/big-line-big-clique-lean",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Li and Sun, manuscript and Lean proof",
+        "url": "https://github.com/Dingmao-wx/big-line-big-clique",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "combinatorics",
+      "discrete-geometry",
+      "lean",
+      "formalization",
+      "argument"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-17-turan-complete-3-uniform-hypergraphs",
+    "title": "Turán's conjecture on complete 3-uniform hypergraphs disproved for five or more vertices",
+    "claim": "For every \\(k \\ge 5\\), the Turán density of the complete 3-uniform hypergraph on \\(k\\) vertices is strictly larger than \\(1 - 4/(k-1)^2\\), the value Turán conjectured.",
+    "field": "mathematics",
+    "date": "2026-12-17",
+    "lab": "Independent",
+    "model": "GPT-6.3 Astra",
+    "humans": [
+      "Jie Ma",
+      "Ziyuan Zhao"
+    ],
+    "year_posed": 1970,
+    "verification": "author-verified",
+    "autonomy": "ai-led",
+    "detail": "Turán's problem asks how many triples can be chosen from a large set before some \\(k\\) points have all their triples chosen. The Turán density is the limiting fraction of triples. Turán proposed a construction for each \\(k\\) and conjectured that it is the best possible. The paper builds something slightly denser for every \\(k \\ge 5\\); for \\(k = 5\\) the conjectured value was \\(3/4\\). The case \\(k = 4\\), with conjectured value \\(5/9\\), is not affected and stays open. The exact density is not known for any \\(k \\ge 4\\).",
+    "novelty_check": "Searched this registry for Turán and hypergraph density on 2026-12-31: no entry on this conjecture. An arXiv search for Turán density of complete 3-uniform hypergraphs returned seven papers and no earlier disproof; the nearest, on the uniform Turán density of large cliques (2612.48543), concerns a different quantity. Sidorenko had already disproved the analogous conjecture for hypergraphs with edges of four or more vertices, so the 3-uniform case was the one left.",
+    "caveats": "A short preprint, not refereed and not formalized. The paper says that the proof was obtained by GPT-6.3 Astra, that the authors directed the process, and that they verified the proof independently, which is the basis for both grades. vibemathed reports recomputing the constructions for \\(k = 5\\) and \\(k = 6\\) with its own program and only reading the argument for \\(k \\ge 7\\); that is an aggregator's check, not a specialist's. The paper shows that the conjectured value is too small, not what the true value is.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "turan-s-conjecture-for-complete-3-uniform-hypergraphs",
+        "url": "https://vibemathed.com/problem/turan-s-conjecture-for-complete-3-uniform-hypergraphs",
+        "note": "Recorded there as a candidate with review pending when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "arXiv: Ma and Zhao, Turán's conjecture for complete 3-uniform hypergraphs is false (2612.29241)",
+        "url": "https://arxiv.org/abs/2612.29241",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: record with a partial recomputation",
+        "url": "https://vibemathed.com/problem/turan-s-conjecture-for-complete-3-uniform-hypergraphs",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "combinatorics",
+      "extremal-combinatorics",
+      "hypergraphs",
+      "counterexample",
+      "construction"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-26-unute-verified-wasm-compiler",
+    "title": "Unute, a WebAssembly compiler with a machine-checked correctness proof written by AI agents",
+    "claim": "Researchers at UC San Diego and UT Austin report a WebAssembly 1.0 compiler proved correct in the Rocq proof assistant, with specifications written by the authors and a proof of about 50,000 lines written by Claude Opus 5.5.",
+    "field": "computer-science",
+    "date": "2026-12-26",
+    "lab": "UC San Diego / UT Austin",
+    "model": "Claude Opus 5.5 in Claude Code (final proof); Claude Opus 4.5, Claude Opus 4.6 and Claude Fable 5 (first attempt)",
+    "humans": [
+      "Shun Kashiwa",
+      "Sierra Rowley",
+      "Daniel Bonkowsky",
+      "Vivien Rindisbacher",
+      "Shravan Narayan",
+      "Deian Stefan"
+    ],
+    "verification": "author-verified",
+    "autonomy": "collaborative",
+    "detail": "WebAssembly is used to run untrusted code in isolation, and a compiler bug can break that isolation. In a first attempt, agents wrote the compiler, the specifications and a checked proof of about 100,000 lines. It passed every WebAssembly specification test, but the specifications turned out to be subtly wrong. The authors then wrote about 2,400 lines of specification and a compiler of about 4,000 lines by hand, building on the existing WasmCert-Coq and CompCert semantics. Agents wrote the new proof in 20.1 hours of agent time, for $903 and with 40 prompts from the authors. On the SPEC 2006 benchmarks, the paper reports speed matching the production compiler wasm2c when both use Clang.",
+    "novelty_check": "Searched this registry for Wasm, WebAssembly and verified compiler on 2026-12-31: no entry; the nearest is 2026-12-16-axiom-openssl-tls13-verification, on verified cryptographic code. An arXiv search for verified WebAssembly compilers returned nine papers and no earlier end-to-end verified compiler. The claim to be the first is the authors' own. The paper compares its speed with vWasm, an earlier compiler that it describes as giving weaker guarantees.",
+    "caveats": "A preprint, not peer-reviewed. No link to the code or the proof was found in the paper, so nobody outside the team can rerun the check yet, and the entry is graded author-verified rather than formal. The authors wrote and checked the specifications but say they did not touch the agents' proofs. The guarantee is only as good as the specifications and the two semantics under it, which is the paper's own lesson from its first attempt. It covers WebAssembly 1.0, not later versions. On the PolyBench benchmarks the compiled code is slower than that of wasm2c, which the authors attribute mainly to checks on NaN values. Those speeds use Clang, which is not verified; with the verified CompCert backend, SPEC programs ran at 2.75 times native time instead of 1.18. Autonomy is collaborative: people wrote the specifications and the first compiler, and agents wrote the proof and later optimizations.",
+    "sources": [
+      {
+        "label": "arXiv: A fast, formally verified, and trustworthy Wasm compiler (2612.42643)",
+        "url": "https://arxiv.org/abs/2612.42643",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "formal-verification",
+      "compilers",
+      "security",
+      "rocq",
+      "formalization"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-16-ptpb3bi-superconductor-gp-tc",
+    "title": "Superconductor PtPb3Bi found with a machine-learning model of critical temperature",
+    "claim": "A machine-learning model trained on known superconductors predicted that PtPb3Bi would superconduct at 2.93 K, and the team that built it then made the compound and measured a transition at 2.98 K.",
+    "field": "materials",
+    "date": "2026-12-16",
+    "lab": "Cornell University / Princeton University",
+    "model": "GP-Tc (Gaussian process with learned structural features)",
+    "humans": [
+      "Omri Lesser",
+      "Yanjun Liu",
+      "Natalie Maus",
+      "Aaditya Panigrahi",
+      "Krishnanand Mallayya",
+      "Albert Gong",
+      "Anmol Kabra",
+      "Scott B. Lee",
+      "Sudipta Chatterjee",
+      "Amira Merino",
+      "Kilian Q. Weinberger",
+      "Leslie M. Schoop",
+      "Jacob R. Gardner",
+      "Eun-Ah Kim"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "search-scaffold",
+    "detail": "The model, GP-Tc, learns from the 3DSC database, which pairs measured critical temperatures with crystal structures. It is a Gaussian process, chosen so that its features can be inspected, and the paper reports that four of them carry nearly all the predictive power. A companion classifier separated superconductors from tested non-superconductors with 82% and 77% accuracy on held-out data. The team picked PtPb3Bi from the model's candidates, grew it, and saw the transition in both magnetic susceptibility and resistance, with the whole sample superconducting. The model also reproduced the critical temperature of the nickelate Nd0.8Sr0.2NiO2, which was not in its training data.",
+    "novelty_check": "Searched this registry for superconductor and PtPb3Bi on 2026-12-31: the nearest entry is 2026-06-17-kagome-superconductors, on other compounds. An arXiv search found one other report of superconductivity in PtPb3Bi: Srivastava and colleagues (arXiv:2604.04653, 6 April 2026) measured 3.01 K. The Cornell preprint (arXiv:2510.07373) first appeared in October 2025 with an abstract that does not name the compound, and its version of 2 April 2026 is titled for the discovery, four days before the other group's paper.",
+    "caveats": "Peer reviewed in Nature Materials. The discovery is nearly simultaneous with a second one: Srivastava and colleagues reported the same superconductor four days after the revised preprint and do not cite it. Their measurement supports the material result, not the prediction. This is one confirmed prediction of a new compound, at about 3 K, which has no practical use as a superconductor; the same paper lists candidates with much higher predicted temperatures, such as SrNiO2 at 51.5 K, that it does not test. The model knows only the kinds of material in its training database. Autonomy is search-scaffold: people built the model, chose the target from its ranking and did the synthesis.",
+    "sources": [
+      {
+        "label": "Nature Materials: article reporting GP-Tc and PtPb3Bi",
+        "url": "https://doi.org/10.1038/s41563-026-02819-9",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: preprint of the same work (2510.07373)",
+        "url": "https://arxiv.org/abs/2510.07373",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Srivastava et al., separate report of superconductivity in PtPb3Bi (2604.04653)",
+        "url": "https://arxiv.org/abs/2604.04653",
+        "kind": "research"
+      },
+      {
+        "label": "Cornell Chronicle: news release",
+        "url": "https://news.cornell.edu/node/334068",
+        "kind": "announcement"
+      },
+      {
+        "label": "C&EN: news report",
+        "url": "https://cen.acs.org/materials/electronic-materials/ai-superconductor-chemical-bonding-crystal-structure/104/web/2026/12",
+        "kind": "coverage"
+      }
+    ],
+    "tags": [
+      "superconductivity",
+      "materials-discovery",
+      "gaussian-process",
+      "experiment"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-22-sharp-systolic-inequality-tori",
+    "title": "Sharp systolic inequality for tori in every dimension",
+    "claim": "Every Riemannian metric \\(g\\) on the \\(n\\)-dimensional torus, \\(n \\ge 2\\), has a closed curve that cannot be shrunk to a point and has length at most \\((\\sqrt{n}/3^{1/4}) \\, \\mathrm{Vol}(g)^{1/n}\\), with the best possible growth rate and universal constant.",
+    "field": "mathematics",
+    "date": "2026-12-22",
+    "lab": "Independent",
+    "model": "GPT-6.3 Astra",
+    "humans": [
+      "Qiang Huo",
+      "Kangbo Ouyang",
+      "Ruxi Shi",
+      "Masaki Tsukamoto"
+    ],
+    "year_posed": 1986,
+    "verification": "author-verified",
+    "autonomy": "ai-led",
+    "detail": "The systole of a shape is the length of its shortest closed curve that cannot be shrunk to a point. Loewner found the sharp bound for the two-dimensional torus in 1949, and Gromov proved in 1983 that some bound holds in every dimension, without the best constant. The paper gives a bound of the right size for all \\(n\\); equality holds only for \\(n = 2\\), for the flat hexagonal torus. It follows from a second result, Gromov's volume comparison conjecture for tori, which the paper also proves. Both rest on two inequalities about Sobolev constants, applied on the universal cover.",
+    "novelty_check": "Searched this registry for systolic on 2026-12-31: the only entry, 2026-08-27-large-systoles, is about a different question. An arXiv search for sharp systolic inequalities on tori returned this paper only. The paper credits Loewner for the case of dimension two and Gromov for the non-sharp bound.",
+    "caveats": "A preprint, not refereed and not formalized. The authors write that ChatGPT found the proof, that they found it extremely difficult to understand, that they worked with ChatGPT to decipher it, and that they have carefully verified it. That supports author-verified and an ai-led grade. vibemathed reports following the deduction from the two functional inequalities to the theorem, but not checking those inequalities, which carry the weight of the proof. The constant is sharp as a single constant for all dimensions; the best bound in each separate dimension above two is not settled by it.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "gromov-s-volume-comparison-conjecture",
+        "url": "https://vibemathed.com/problem/gromov-s-volume-comparison-conjecture",
+        "note": "Recorded there as a candidate with review pending, verification Unreviewed, when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "arXiv: Sharp systolic inequality for tori and beyond (2612.36922)",
+        "url": "https://arxiv.org/abs/2612.36922",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: Gromov's volume comparison conjecture",
+        "url": "https://vibemathed.com/problem/gromov-s-volume-comparison-conjecture",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "differential-geometry",
+      "systolic-geometry",
+      "argument"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-18-qt-kostka-combinatorial-formula",
+    "title": "Combinatorial formula for the modified (q,t)-Kostka polynomials",
+    "claim": "The modified Kostka polynomials \\(\\widetilde K_{\\lambda\\mu}(q, t)\\) are given by a sum over standard Young tableaux with explicit exponents of \\(q\\) and \\(t\\), which also gives a new proof of Macdonald's positivity conjecture.",
+    "field": "mathematics",
+    "date": "2026-12-18",
+    "lab": "Independent",
+    "model": "GPT-5.6 Sol, GPT-6 Astra, GPT-6.2 Astra and GPT-6.3 Astra",
+    "humans": [
+      "Feng Gu",
+      "Peter L. Guo",
+      "Dun Qiu",
+      "Minhao Zhang"
+    ],
+    "year_posed": 1988,
+    "verification": "author-verified",
+    "autonomy": "collaborative",
+    "detail": "Macdonald conjectured in 1988 that these polynomials have only nonnegative integer coefficients. Haiman proved it by geometry, which does not show what the coefficients count. The paper attaches to each standard Young tableau \\(T\\) of shape \\(\\lambda\\) a set \\(D_\\mu(T)\\) of cells in the diagram of \\(\\mu\\). The power of \\(t\\) is the major index of that set, and the power of \\(q\\) is the cocharge of \\(T\\) minus a weighted sum over the set. Since every tableau contributes a single term with coefficient one, positivity is immediate.",
+    "novelty_check": "Searched this registry for Kostka and Macdonald on 2026-12-31: no entry. An arXiv search for combinatorial formulas for Macdonald and Kostka polynomials returned eight papers and no earlier formula of this kind for all shapes. The paper credits Haiman with the first proof of positivity.",
+    "caveats": "A preprint, not refereed. The authors say that they and the AI both contributed key ideas in a collaboration that began in July 2026, and that they have read, understood and rewritten all the arguments, hence author-verified and collaborative. A Lean 4 proof is public, but the authors wrote the statements it proves and no outside rebuild was found, so the grade is not formal. vibemathed reports that the formula agrees with known values for 209 pairs of shapes with \\(n \\le 6\\). The set \\(D_\\mu(T)\\) is not read directly off the tableau, so how explicit the formula is remains open to judgement.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "a-combinatorial-formula-for-modified-macdonald-polynomials",
+        "url": "https://vibemathed.com/problem/a-combinatorial-formula-for-modified-macdonald-polynomials",
+        "note": "Recorded there as a candidate with review pending, verification Lean-checked with the statement unaudited, when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "arXiv: A combinatorial formula for modified (q,t)-Kostka polynomials (2612.31157)",
+        "url": "https://arxiv.org/abs/2612.31157",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Lean 4 formalization",
+        "url": "https://github.com/qiudun123/qt-kostka/tree/d6169d9c1d42f9e5247c29f41d974116ca164515",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: record with a numerical check",
+        "url": "https://vibemathed.com/problem/a-combinatorial-formula-for-modified-macdonald-polynomials",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "algebraic-combinatorics",
+      "macdonald-polynomials",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-17-ising-3d-scaling-limit",
+    "title": "Unique conformal scaling limit claimed for the critical three-dimensional Ising model",
+    "claim": "A preprint claims that the magnetization field of the critical nearest-neighbor Ising model on \\(\\mathbb{Z}^3\\) has a unique nonzero scaling limit up to a constant, and that the limit is a non-Gaussian conformal field.",
+    "field": "mathematics",
+    "date": "2026-12-17",
+    "lab": "Independent",
+    "model": "Not named",
+    "humans": [
+      "Chi-Ming Chang",
+      "Reiko Liu",
+      "Wen-Jie Ma",
+      "Fengjun Xu"
+    ],
+    "year_posed": 1970,
+    "verification": "claimed",
+    "autonomy": "collaborative",
+    "detail": "The Ising model is a grid of interacting spins and the standard model of a magnet at its critical point. Physicists expect that, seen from far away at that point, it becomes a field with conformal symmetry. In two dimensions the scaling limit is proved, and in three it was open. The first paper claims a nonzero limit along a subsequence of ever finer grids and that it is not Gaussian. The second claims that every sequence gives the same limit and that it is conformally invariant. The authors also published a Lean proof.",
+    "novelty_check": "Searched this registry for Ising on 2026-12-31: no entry. An arXiv search for scaling limits of the three-dimensional Ising model returned three papers, none with this result. On Hexagon, Tzu Chen Huang posted a separate construction with OpenAI models at about the same time (2612.02399), whose second version corrects a false bound in the first. MathDB still lists the problem as open.",
+    "caveats": "Claimed, and a large claim. Neither paper is refereed. Hexagon's records say the text is mainly AI-generated and that only some parts are understood by a human, and the AI model is not named. The Lean proof is the main evidence. The authors wrote its statement, and their repository lists an independent replay as pending; it was not rebuilt or audited here. The result does not determine the critical exponents or other data of the limiting theory. Huang's paper is separate work on the same question and does not confirm this one. Autonomy is collaborative, the weaker reading: the authors say they used AI extensively to develop the arguments, without saying who had the main ideas.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "three-dimensional-ising-conformal-field-theory",
+        "url": "https://vibemathed.com/problem/three-dimensional-ising-conformal-field-theory",
+        "note": "Recorded there as a partial result, verification Lean-checked with the statement unaudited, when checked on 2026-12-31."
+      },
+      {
+        "registry": "mathdb",
+        "id": "405790",
+        "title": "Conformal Field Theory Limit of the Critical Three-Dimensional Ising Model",
+        "url": "https://mathdb.com/p/i9d2b49da78c/conformal-field-theory-limit-of-the-critical-three-dimensional-ising-model",
+        "note": "Recorded as open when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Hexagon: From the 3D Lattice Ising Model to the Ising CFT, part II (2612.03251)",
+        "url": "https://hexagonmath.org/2612.03251v1",
+        "kind": "research"
+      },
+      {
+        "label": "Hexagon: From the 3D Lattice Ising Model to the Ising CFT, part I (2612.02172)",
+        "url": "https://hexagonmath.org/2612.02172v1",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Lean proof",
+        "url": "https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/tree/c6e1f7be8cc6c3e3e78f2864a0c43206d8cff80b",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Lean statement",
+        "url": "https://github.com/TheoryLandscape/three-dimensional-ising-model/tree/b0f8f6bde4bb6f4f52c6f8f40a605cdbad8f9c8a",
+        "kind": "research"
+      },
+      {
+        "label": "Hexagon: Huang, separate construction (2612.02399)",
+        "url": "https://hexagonmath.org/2612.02399",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "mathematical-physics",
+      "probability",
+      "ising-model",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-21-transcendental-double-field-theory",
+    "title": "AI-generated double field theory for a string correction that earlier work had ruled out",
+    "claim": "Three physicists report an AI-generated formulation of double field theory that includes the \\(\\alpha'^3 \\zeta(3)\\) corrections of string theory, in direct contradiction with a published no-go result.",
+    "field": "physics",
+    "date": "2026-12-21",
+    "lab": "Independent",
+    "model": "Claude, through Claude Code (version not stated)",
+    "humans": [
+      "Olaf Hohm",
+      "Diego Marques",
+      "Agustina Pereyra-Grau"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Double field theory rewrites the equations of string theory on a space with twice as many dimensions, which makes a symmetry called T-duality visible. String theory adds small corrections to Einstein's equations, and it was in doubt whether the one proportional to \\(\\zeta(3)\\) could be written this way. The authors had an AI system build the action term by term, requiring gauge symmetry at each order. At fifth order this gives a linear system too large to solve by hand, which the AI set up and solved exactly, with about 5,400 terms in the result. The action was then rewritten in a form valid on any background.",
+    "novelty_check": "Searched this registry for double field theory and string theory on 2026-12-31: no entry on this question. An arXiv search for double field theory with the zeta(3) coefficient returned no matching abstract. The paper names two earlier no-go results: Hronek and Wulff (arXiv:2012.13410), which it says applies to one formalism only, and Hsia, Kamal and Wulff (arXiv:2411.15302), which it says its results contradict.",
+    "caveats": "Claimed: a ten-page preprint with no outside check found. It contradicts a published paper by Hsia, Kamal and Wulff, and the disagreement is unresolved; no reply from its authors was looked for. That paper is listed below as the opposing source. The authors report consistency checks by exact computation, including agreement with known string scattering amplitudes with four and five particles, and they published their data. The checks were part of the same project. The construction covers one sector of the theory, the NS-NS fields. Autonomy is ai-led on the abstract's own words, an AI-generated construction, while the choice of problem and of the step-by-step method was the authors'.",
+    "sources": [
+      {
+        "label": "arXiv: Transcendental Double Field Theory (2612.33789)",
+        "url": "https://arxiv.org/abs/2612.33789",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: machine-readable results",
+        "url": "https://github.com/diegomarques-iafe/TranscendentalDFT",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Hsia, Kamal and Wulff, the earlier no-go result (2411.15302)",
+        "url": "https://arxiv.org/abs/2411.15302",
+        "kind": "challenge"
+      },
+      {
+        "label": "arXiv: Hronek and Wulff, no-go result for one formalism (2012.13410)",
+        "url": "https://arxiv.org/abs/2012.13410",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "string-theory",
+      "high-energy-physics",
+      "double-field-theory",
+      "computation"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-22-smale-13-limit-cycles",
+    "title": "Superpolynomially many limit cycles claimed, against the bounds in Smale's thirteenth problem",
+    "claim": "A preprint claims that for every large degree \\(d\\) some planar polynomial system has more than \\(d^{c\\sqrt{\\log\\log d}}\\) nested limit cycles, for a fixed \\(c > 0\\), which would rule out both power bounds discussed in Smale's thirteenth problem.",
+    "field": "mathematics",
+    "date": "2026-12-22",
+    "lab": "Independent",
+    "model": "OpenAI Codex (model not named)",
+    "humans": [
+      "Alex Gerko"
+    ],
+    "year_posed": 1998,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "A limit cycle is an isolated closed orbit that nearby paths spiral towards or away from. Hilbert's sixteenth problem asks how many a planar system given by polynomials of degree \\(d\\) can have, and Smale asked in 1998 whether a fixed power of \\(d\\) is always enough. The paper claims it is not, even for the restricted class of Liénard systems. The idea is to take a polynomial that has very many roots but a short formula, and to turn each root into a cycle. The same polynomials are claimed to refute Koiran's real tau-conjecture, a statement from complexity theory.",
+    "novelty_check": "Searched this registry for limit cycles, Smale's thirteenth problem and Hilbert's sixteenth problem on 2026-12-31: no entry. An arXiv search for limit cycles and Smale returned five papers, none with a superpolynomial lower bound. The paper itself cites recent work on quadratic lower bounds.",
+    "caveats": "Claimed, and to be read with particular caution. Hexagon's record says that no part has been checked and understood by a human. A Lean proof covers the first theorem, the lower bound for general systems, but not the Liénard case or the consequence for the tau-conjecture. The checks on that proof are the author's own; it was not rebuilt and its definitions were not audited here. The result says nothing about whether the number of cycles is finite for a given degree, which is the other half of Hilbert's question. Autonomy is ai-led: the provenance statement credits Codex with developing the arguments, the formal proof, the literature review and the manuscript.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "smale-s-13th-problem",
+        "url": "https://vibemathed.com/problem/smale-s-13th-problem",
+        "note": "Recorded there as a candidate with review pending, verification Lean-checked with the statement unaudited, when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Hexagon: Superpolynomially many limit cycles in planar polynomial systems (2612.06171)",
+        "url": "https://hexagonmath.org/2612.06171v1",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Lean proof of Theorem 1.1",
+        "url": "https://github.com/agerko1729/smale13/tree/d8f0c15325206f3a24cb9a4f20bdf2bebcea023b",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "dynamical-systems",
+      "limit-cycles",
+      "complexity-theory",
+      "lean",
+      "construction"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-06-17-mira-autonomous-ehr-agent",
+    "title": "MIRA, a language-model agent that works up simulated patients inside a hospital record system",
+    "claim": "In a simulation built from 574 real hospital cases, a language-model agent that questioned a simulated patient, ordered tests and chose a diagnosis was correct in 88.9% of cases, and it scored higher than four board-certified physicians on a shared subset of 311 cases.",
+    "field": "medicine",
+    "date": "2026-06-17",
+    "lab": "TU Dresden / Heidelberg University Hospital",
+    "model": "MIRA (GPT-4o, with o1-preview for planning)",
+    "humans": [
+      "Dyke Ferber",
+      "Lars Hilgers",
+      "Christiane Höper",
+      "Benedict Kinny-Köster",
+      "Jan-Niklas Eckardt",
+      "Katharina Egger-Heidrich",
+      "Marius Bill",
+      "Martin M. K. Schneider",
+      "Jan Clusmann",
+      "Lejla Kadric",
+      "Marcel Oehme",
+      "Maximilian Mayrhofer-Schmid",
+      "Alexander Oeser",
+      "Georg Wölflein",
+      "Isabella C. Wiest",
+      "Jan Moritz Middeke",
+      "A. John Iafrate",
+      "Daniel Truhn",
+      "Dirk Jäger",
+      "Jakob Nikolas Kather"
+    ],
+    "verification": "peer-reviewed",
+    "autonomy": "ai-led",
+    "detail": "MIRA works in a test copy of an electronic health record that uses the FHIR data standard. It has 11 tools, for example to order laboratory tests, request imaging and admit a patient, and more than 85,000 possible actions. A second language model plays the patient, using the notes of a real case. The cases come from the MIMIC-IV database of Beth Israel Deaconess Medical Center in Boston and cover eight diseases. Accuracy ranged from 72.4% for pneumonia to 98.6% for appendicitis. On the 311 shared cases, MIRA reached 87.8%, against 78.1% for four board-certified physicians (\\(P < 0.001\\)) and 71.1% for a mixed group of six.",
+    "novelty_check": "Searched this registry for electronic health record agents on 2026-12-31: the nearest entries are the AMIE studies, 2025-04-09-amie-diagnostic-dialogue and 2026-10-08-amie-primary-care-feasibility, which test conversation rather than work inside a record system. A Europe PMC search for title or abstract mentions of an autonomous agent, electronic health records, physicians and MIMIC together returned no other record. No trial registration was looked for beyond the article, since the study enrolled no patients.",
+    "caveats": "Peer reviewed in Nature, but a retrospective simulation: no living patient was involved, and the patient was itself a language model. The correct answer was the discharge diagnosis code, a surrogate for good care, and no patient outcome was measured. All cases come from one US hospital and eight known diseases, so the agent was not tested on an open range of complaints or on another hospital, and the authors say the result may be an upper bound. The four board-certified physicians came from one German university hospital. The models used, GPT-4o and o1-preview, date from 2024. An Author Correction of 21 December 2026 completes the competing-interests statement, specifies the roles of the physicians who took part and fixes initials; it changes no results. The senior author holds shares in health AI companies. The code is public, and the patient data need credentialed access to MIMIC-IV. Autonomy is ai-led, the weaker reading: the agent made the calls without a clinician, but only in simulation.",
+    "sources": [
+      {
+        "label": "Nature: article on the MIRA agent",
+        "url": "https://doi.org/10.1038/s41586-026-10675-5",
+        "kind": "research"
+      },
+      {
+        "label": "Nature: Author Correction, 21 December 2026",
+        "url": "https://doi.org/10.1038/s41586-026-11551-y",
+        "kind": "commentary"
+      },
+      {
+        "label": "GitHub: MIRA source code",
+        "url": "https://github.com/Dyke-F/MIRA",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "large-language-model",
+      "clinical-ai-agent",
+      "diagnosis",
+      "ehr",
+      "retrospective",
+      "simulated-patients"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-21-nepal-breast-receptor-histology",
+    "title": "Breast cancer receptor status from routine slides, tested on an archive in Nepal",
+    "claim": "Deep learning models trained on US breast cancer slides to predict receptor status from routine staining reached areas under the curve of 0.768 for the estrogen receptor, 0.693 for the progesterone receptor and 0.718 for HER2 when tested on 364 cases from a laboratory in Kathmandu.",
+    "field": "medicine",
+    "date": "2026-12-21",
+    "lab": "Center for Molecular Dynamics Nepal",
+    "model": "Attention-based multiple instance learning on UNI pathology foundation model features",
+    "humans": [
+      "Vishesh Rajbhandari",
+      "Subhani Upadhyaya",
+      "Sujanyaa Amatya",
+      "Roji Raut",
+      "Bandana Satyal",
+      "Dibesh Karmacharya"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-assisted",
+    "detail": "Treatment of breast cancer depends on three receptor tests that many hospitals in poorer countries cannot run reliably. The authors trained models to predict the results from ordinary stained slides, using 881 slides from The Cancer Genome Atlas. They then tested the models once, without adjustment, on 387 slides in Kathmandu. The 95% confidence intervals were 0.720 to 0.814 for the estrogen receptor, 0.636 to 0.747 for the progesterone receptor and 0.645 to 0.784 for HER2. A second HER2 model, trained without gene-amplification results, reached 0.620. The image features also encoded where and when each slide was made, a warning that such models can learn the laboratory rather than the disease.",
+    "novelty_check": "Europe PMC, 2026-12-31: a title and abstract search for deep learning, estrogen receptor and external validation with Nepal, India or South Asia returned this preprint only. The authors also report finding no earlier external test in South Asia. Predicting receptor status from routine slides is not new; the test population is. This registry had no entry on receptor status from histology.",
+    "caveats": "A medRxiv preprint, not peer-reviewed, so graded claimed. It is a retrospective study of one archive in one country, and the same group trained and tested the models, so this is an external dataset but not an outside replication. The accuracy is too low to replace receptor testing, and the authors report that individual scores were too extreme. The test set has almost no equivocal HER2 cases, the hardest ones, so the HER2 figures are probably flattering. Estrogen receptor positivity was 48.2% in Nepal against 79.3% in the training slides, and different cut-offs did not explain the gap. The endpoint is agreement with a laboratory test, a surrogate; no treatment or patient outcome was studied. The slides are available on request and the code is promised on acceptance. No funding statement was found in the text read.",
+    "sources": [
+      {
+        "label": "medRxiv: development and external validation in a Nepali archive",
+        "url": "https://doi.org/10.64898/2026.12.21.26371181",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "oncology",
+      "breast-cancer",
+      "pathology",
+      "foundation-model",
+      "retrospective",
+      "external-validation"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-22-mammography-shared-decision-llm-rct",
+    "title": "Randomised trial of a structured AI chatbot for mammography screening decisions",
+    "claim": "In a randomised trial with 363 women aged 40 or older, a chatbot built to follow shared decision-making rules gave better perceived decision quality, knowledge and informed decisions about mammography screening than an unconstrained chatbot, and matched a standard decision aid.",
+    "field": "medicine",
+    "date": "2026-12-22",
+    "lab": "Brandenburg Medical School Theodor Fontane / University of Potsdam",
+    "model": "Multi-agent shared decision-making system (underlying language model not named in the abstract)",
+    "humans": [
+      "Martin Lipsdorf",
+      "Michael Zitzmann",
+      "Olaf Ahlers",
+      "Michael Hauptmann",
+      "Felix G. Rebitschek"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-assisted",
+    "detail": "Screening mammography has both benefits and harms, and shared decision-making aims to let a woman weigh them with balanced information. The system splits the conversation among several language-model agents and a fixed sequence of steps, so that the evidence is presented in the same way each time. It does not diagnose. Participants were assigned to this system, to a standard chatbot without constraints, or to a standard-of-care decision aid. Of the 363 women, 273 were analysed. The abstract reports gains over the standard chatbot also among women with lower numeracy, lower education and more worry about cancer, and fewer errors per turn.",
+    "novelty_check": "Europe PMC, 2026-12-31: a title and abstract search for shared decision, large language model and mammography returned no record. ClinicalTrials.gov holds the registration, NCT07827924. This registry had no entry on a decision aid for mammography; its other breast screening entries concern reading the images.",
+    "caveats": "A Research Square preprint under journal review, so graded claimed; only the abstract and the registration were read. The chatbot beat another chatbot but only matched the existing decision aid, which is the comparison that matters for practice. The outcomes are questionnaire scores and stated intentions, surrogates for the decisions women go on to make and for their health. 90 of 363 randomised women (25%) were not analysed, and the abstract does not say why. The registration was first submitted on 2026-09-09, with a start date of 2026-10-23 and an estimated enrolment of 330, and it still listed the trial as recruiting on 2026-12-31. Its sponsor is the Harding Center for Risk Literacy. The authors declare no competing interests. Autonomy is ai-assisted, the weaker reading: the women made the decision and the system informed them.",
+    "registrations": [
+      {
+        "registry": "clinicaltrials-gov",
+        "id": "NCT07827924",
+        "url": "https://clinicaltrials.gov/study/NCT07827924",
+        "title": "Designing a Large Language Model Architecture for Shared Decision Making and Informed Intentions"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Research Square: randomised study of a multi-agent architecture for informed screening decisions",
+        "url": "https://doi.org/10.21203/rs.3.rs-11882842/v1",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "breast-cancer",
+      "screening",
+      "shared-decision-making",
+      "large-language-model",
+      "rct",
+      "prospective"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-13-graceful-tree-large-orders",
+    "title": "Graceful tree conjecture claimed for all sufficiently large trees",
+    "claim": "Several AI-assisted projects claim that every sufficiently large tree is graceful: the vertices of a tree with \\(n\\) vertices can be numbered \\(0\\) to \\(n-1\\) so that the differences along the edges are all different.",
+    "field": "mathematics",
+    "date": "2026-12-13",
+    "lab": "Independent",
+    "model": "AI agents, not named (Younso); GPT-6 (Folz)",
+    "humans": [
+      "Akram Younso",
+      "Frederic Folz",
+      "Edinah K. Gnang"
+    ],
+    "year_posed": 1967,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "The conjecture goes back to Rosa in 1967 and says that every tree has such a numbering. Akram Younso posted the first proof found for all large trees on 13 December, with the argument developed by AI agents. Frederic Folz released a Lean proof on 21 December, which cites Younso and builds on ideas from that work. Edinah K. Gnang posted another on 27 December, which follows Younso's approach and corrects a calculation in it, a correction Younso has adopted. Younso also cites a separate Lean project by Walid Elkersh.",
+    "novelty_check": "Searched this registry for graceful on 2026-12-31: the only entry, 2026-11-25-graceful-leaf-extensions-threshold, is about adding leaves to a tree. An arXiv search for graceful labellings of sufficiently large trees returned two papers: Gnang's, and Letzter, Pokrovskiy and Williams (arXiv:2511.11331), who proved in 2025 that large trees are almost graceful. Gnang's arXiv number dates from 2022, but its current version, of 27 December 2026, follows Younso's preprint.",
+    "caveats": "Claimed: no specialist review was found, and the conjecture itself stays open. Younso, Folz and Gnang give no explicit size from which the result holds, so finitely many trees are not covered; Christopher D. Long claims an explicit size, \\(n \\ge 10^{550000}\\), in a follow-up. Younso's Hexagon record says that AI agents developed the argument, and three Lean files check only selected steps. The formal evidence is the Lean proofs by Gnang, Folz and Elkersh. None of them was rebuilt or audited for this entry and no outside rebuild was found. Folz writes that an independent specialist has yet to review the argument. They are not independent confirmations of one another, since Gnang and Folz both draw on Younso. Gnang's paper credits AI agents with the argument it follows and names no AI tool for its own part.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "the-graceful-tree-conjecture",
+        "url": "https://vibemathed.com/problem/the-graceful-tree-conjecture",
+        "note": "Recorded there as a partial result, verification Lean-checked with the statement unaudited, when checked on 2026-12-31. That record covers the proof by Folz."
+      },
+      {
+        "registry": "mathdb",
+        "id": "315999",
+        "title": "Graceful tree conjecture",
+        "url": "https://mathdb.com/p/md7fa11d118f/graceful-tree-conjecture",
+        "note": "Recorded as claimed progress when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Hexagon: Younso, Every sufficiently large tree is graceful (2612.01789)",
+        "url": "https://hexagonmath.org/2612.01789",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Gnang, A formally verified asymptotic proof of the Kotzig-Ringel-Rosa conjecture (2202.03178)",
+        "url": "https://arxiv.org/abs/2202.03178",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Folz, paper and Lean proof",
+        "url": "https://github.com/Altifina-Dev/graceful-tree-lean/tree/d964fbc5d27e0684c4432789442b8dc7088b1124",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Elkersh, Lean project",
+        "url": "https://github.com/walidelkersh/large-trees-graceful/tree/18dc6105a5c1fb7e5d5fe36c1d2f9e465f74d422",
+        "kind": "research"
+      },
+      {
+        "label": "Hexagon: Long, explicit order bound (2612.09063)",
+        "url": "https://hexagonmath.org/2612.09063",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "graph-theory",
+      "graph-labeling",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-17-coleman-oort-large-genus",
+    "title": "Coleman-Oort conjecture claimed for curves of genus 1000 and above",
+    "claim": "Two preprints claim that for genus \\(g \\ge 1000\\) no positive-dimensional special subvariety of the moduli space \\(\\mathcal{A}_g\\) is generically contained in the locus of Jacobians of smooth curves.",
+    "field": "mathematics",
+    "date": "2026-12-17",
+    "lab": "Independent",
+    "model": "GPT-6.3 Astra (Chen); ChatGPT (Lü, Sun, Yu and Zuo)",
+    "humans": [
+      "Jiaming Chen",
+      "Xin Lü",
+      "Ruiran Sun",
+      "Fei Yu",
+      "Kang Zuo"
+    ],
+    "year_posed": 1987,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Every smooth curve of genus \\(g\\) has a Jacobian, a \\(g\\)-dimensional abelian variety. Coleman conjectured in 1987 that, once \\(g\\) is large, only finitely many curves of genus \\(g\\) have a Jacobian with the largest possible kind of symmetry, called complex multiplication. Oort's version says that Jacobians contain no whole families of the special abelian varieties that carry extra symmetry. Jiaming Chen claims this for \\(g \\ge 1000\\) by reducing to one-parameter families called Shimura curves and bounding their genus. Combined with the André-Oort theorem, which is already proved, it would give Coleman's finiteness for those genera. Xin Lü, Ruiran Sun, Fei Yu and Kang Zuo posted a proof with the same bound a day later.",
+    "novelty_check": "Searched this registry for Coleman-Oort and Torelli on 2026-12-31: no entry. An arXiv search for Coleman-Oort returned eleven papers; the most recent ones that the search listed give partial results or reductions, not a proof for all large genera.",
+    "caveats": "Claimed. Chen marks the paper as preliminary, says that most of the manuscript and much of the proof was generated by GPT-6.3 Astra, says that the argument awaits independent verification, and apologises for gaps in attribution. Nothing is formalized and no specialist reaction was found. The second paper does not confirm the first: vibemathed notes that the two share a key ingredient and the same bound, and Lü and colleagues also say that ChatGPT produced their proof. The value 1000 comes from the method; genera from 8 to 999 are not covered. Autonomy is ai-led on the disclosures in both papers.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "the-coleman-oort-conjecture",
+        "url": "https://vibemathed.com/problem/the-coleman-oort-conjecture",
+        "note": "Recorded there as a candidate with review pending, verification Unreviewed, when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "arXiv: Chen, On the Coleman-Oort conjecture (2612.29287)",
+        "url": "https://arxiv.org/abs/2612.29287",
+        "kind": "research"
+      },
+      {
+        "label": "Hexagon: Lü, Sun, Yu and Zuo, separate proof (2612.03819)",
+        "url": "https://hexagonmath.org/2612.03819",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: files for the paper by Lü, Sun, Yu and Zuo",
+        "url": "https://github.com/sunruiran/Coleman-Oort-conjecture",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "algebraic-geometry",
+      "shimura-varieties",
+      "argument"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-18-euler-3d-velocity-blowup",
+    "title": "Finite-time blow-up of the velocity claimed for the 3D Euler equations",
+    "claim": "A preprint claims a smooth, compactly supported initial velocity on \\(\\mathbb{R}^3\\) for which the unforced Euler equations break down in finite time, with the speed of the fluid becoming unbounded near a single point.",
+    "field": "mathematics",
+    "date": "2026-12-18",
+    "lab": "Independent",
+    "model": "ChatGPT and OpenAI Codex (versions not stated)",
+    "humans": [
+      "Jeaheang Bang",
+      "Alexey Cheskidov"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-assisted",
+    "detail": "The Euler equations describe a fluid without friction. In an earlier construction by Alpöge, Buckmaster and Coiculescu, the solution breaks down while the speed stays bounded. Here the speed itself is claimed to become infinite. The construction stacks thin layers of fluid that flow in opposite directions. An instability of the Kelvin-Helmholtz type thins them and speeds the flow up, and the process repeats on ever smaller scales around one point.",
+    "novelty_check": "Searched this registry for Euler blow-up on 2026-12-31. 2026-09-08-euler-unforced-blowup already records a breakdown from smooth data without forcing, and 2026-10-22-euler-2d-unforced-nonuniqueness is a different question, so what is new here is the unbounded velocity. The paper cites Alpöge, Buckmaster and Coiculescu (arXiv:2611.26772), whose solution has bounded velocity. An arXiv search for three-dimensional Euler blow-up with unbounded velocity returned nothing relevant.",
+    "caveats": "Claimed: an 83-page Hexagon preprint, not refereed, not formalized, with no outside check found. Hexagon's record says that some parts are understood by a human, not all. The date is that of version 2, which followed changes requested by the moderators; the date of version 1 was not found. Autonomy is ai-assisted, the weaker reading: the authors describe a research programme of more than two years, and say they used ChatGPT to develop and refine arguments and to speed up the first draft, more than in their earlier papers.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "finite-time-blow-up-of-the-velocity-for-the-three-dimensional-euler-equations",
+        "url": "https://vibemathed.com/problem/finite-time-blow-up-of-the-velocity-for-the-three-dimensional-euler-equations",
+        "note": "Recorded there as a candidate with review pending, verification Unreviewed, when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Hexagon: Finite-time blow-up of the velocity for the three-dimensional Euler equations (2612.03873, version 2)",
+        "url": "https://hexagonmath.org/2612.03873",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Alpöge, Buckmaster and Coiculescu, earlier breakdown with bounded velocity (2611.26772)",
+        "url": "https://arxiv.org/abs/2611.26772",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "partial-differential-equations",
+      "fluid-dynamics",
+      "euler-equations",
+      "construction"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-20-kneser-poulsen-conjecture",
+    "title": "Kneser-Poulsen conjecture claimed in every dimension, in a proof no human has checked",
+    "claim": "A preprint by ChatGPT, directed by Heng Ma, claims that when balls in \\(\\mathbb{R}^n\\) are moved so that no two centers get farther apart, the volume of their union cannot increase and the volume of their intersection cannot decrease, for every \\(n \\ge 2\\) and any radii.",
+    "field": "mathematics",
+    "date": "2026-12-20",
+    "lab": "Independent",
+    "model": "GPT-6.3 Astra",
+    "humans": [
+      "Heng Ma"
+    ],
+    "year_posed": 1954,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "The statement sounds obvious, and Bezdek and Connelly proved it in the plane in 2002, but in higher dimensions only special cases were known. The paper derives both halves, for unions and for intersections, from one inequality about unions of caps on a sphere. The repository contains a Lean proof of the main theorem.",
+    "novelty_check": "Searched this registry for Kneser-Poulsen on 2026-12-31: no entry. An arXiv search for the name returned fifteen papers; those seen prove special cases or related inequalities, among them Aishwarya and Li (2609.07041). A preprint by Arman, Bondarenko, Prymak and Radchenko (2611.41086) covers up to \\(n + 5\\) balls. On Hexagon, a preprint by Sra (2612.04294) from a day earlier treats balls of equal radius in part.",
+    "caveats": "Claimed, and to be read with particular caution. Hexagon's record says that no part has been checked and understood by a human, and the repository says that the proof was found with little interaction. The Lean proof is the main evidence. It was not rebuilt or audited here, and no outside rebuild was found. Autonomy is ai-led, since the paper is signed by ChatGPT, directed by Heng Ma.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "the-kneser-poulsen-conjecture",
+        "url": "https://vibemathed.com/problem/the-kneser-poulsen-conjecture",
+        "note": "Recorded there as a candidate with review pending, verification Lean-checked with the statement unaudited, when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Hexagon: On the Kneser-Poulsen conjecture via spherical caps (2612.04790)",
+        "url": "https://hexagonmath.org/2612.04790v1",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Lean proof",
+        "url": "https://github.com/hengmamath/Proj_Kneser-Poulsen/tree/752f5bf071d8c87092d6ffa692ffaf314cc8ab28",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Bezdek and Connelly, the plane case",
+        "url": "https://arxiv.org/abs/math/0108098",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "discrete-geometry",
+      "metric-geometry",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-20-positive-curvature-pk-qk",
+    "title": "Positively curved metrics on two infinite families of seven-dimensional manifolds",
+    "claim": "All manifolds in the two families \\(P_k\\) and \\(Q_k\\) of Grove, Wilking and Ziller carry metrics of positive sectional curvature invariant under \\(S^3 \\times S^3\\), as Grove, Verdiani and Ziller conjectured.",
+    "field": "mathematics",
+    "date": "2026-12-20",
+    "lab": "Independent",
+    "model": "Not named",
+    "humans": [
+      "Jian Ge",
+      "Chao Qian",
+      "Wilderich Tuschmann"
+    ],
+    "year_posed": 2011,
+    "verification": "author-verified",
+    "autonomy": "collaborative",
+    "detail": "Very few closed manifolds are known to have positive sectional curvature, meaning that they curve like a sphere in every direction at every point. Grove, Wilking and Ziller singled out \\(P_k\\) and \\(Q_k\\) as the seven-dimensional candidates with a large symmetry group. The paper builds the metrics on two halves of each manifold and joins them. Because the \\(P_k\\) are infinitely many different two-connected manifolds of one dimension, the result also gives a negative answer to a question of Berger on uniform pinching and contradicts two finiteness conjectures of Rong.",
+    "novelty_check": "Searched this registry for positive curvature on 2026-12-31: no entry. An arXiv search for cohomogeneity one manifolds with positive sectional curvature returned four papers and no earlier construction for the two families.",
+    "caveats": "A preprint, not refereed and not formalized. The authors say that the paper grew out of extensive discussions with AI, that AI suggested the initial approach, that they developed the final direct construction through further discussions, and that they take full responsibility for its correctness. That supports author-verified and collaborative. The AI system is not named. vibemathed reports recomputing one of the determinant bounds. The paper refers to a verification script that was not among the arXiv files when checked. No other outside check is on record, which matters for a result that contradicts published conjectures.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "grove-wilking-ziller-conjecture",
+        "url": "https://vibemathed.com/problem/grove-wilking-ziller-conjecture",
+        "note": "Recorded there as a candidate with review pending, verification Unreviewed, when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "arXiv: Invariant metrics of positive sectional curvature on two families of cohomogeneity one manifolds (2612.33221)",
+        "url": "https://arxiv.org/abs/2612.33221",
+        "kind": "research"
+      },
+      {
+        "label": "vibemathed: record with a partial recomputation",
+        "url": "https://vibemathed.com/problem/grove-wilking-ziller-conjecture",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "differential-geometry",
+      "riemannian-geometry",
+      "positive-curvature",
+      "construction"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-17-concurrent-stochastic-games-ptime",
+    "title": "Polynomial-time value approximation claimed for concurrent stochastic games",
+    "claim": "A preprint claims a deterministic polynomial-time algorithm that approximates the value of two-player zero-sum concurrent stochastic games to any chosen additive error, including games with mean-payoff and parity objectives.",
+    "field": "computer-science",
+    "date": "2026-12-17",
+    "lab": "Independent",
+    "model": "Not named",
+    "humans": [
+      "Ali Asadi",
+      "Krishnendu Chatterjee",
+      "Rasmus Ibsen-Jensen",
+      "Patrick Totzke"
+    ],
+    "verification": "claimed",
+    "autonomy": "collaborative",
+    "detail": "In these games two opponents pick their moves at the same moment, and chance decides the next state. They go back to Shapley in 1953 and are used to model systems that act against an unknown environment. The best earlier bound for the long-run versions placed the problem in the class TFNP, without an efficient algorithm. The paper solves games that stop with an extremely small probability at each step, and shows that numbers far too long to write out can be handled as short sums of powers of two. It extends a recent method published by OpenAI.",
+    "novelty_check": "Searched this registry for stochastic games on 2026-12-31: no entry. An arXiv search for concurrent stochastic games returned 33 papers; the closest earlier one listed, 2611.30447, gives the TFNP bound. An earlier claim exists outside arXiv: Xuyang Peng, Hexagon 2612.02437, 15 December, with GPT-6.3 Astra, whose record says that no part is understood by a human.",
+    "caveats": "Claimed: a preprint, not refereed. The authors wrote the main sections, but the appendices, which hold technical proofs, were generated with AI tools, and the declaration does not say who checked them, so the grade stays below author-verified. The Lean code covers parts of the argument; the step down to an actual machine model is not verified there. The result is theoretical: the exponent of the polynomial in the formalization is 784,000, so this is not a practical algorithm. Autonomy is collaborative: the authors say that the question and the overall approach were theirs, and that the main idea arose from work with generative AI tools combined with their own.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "value-approximation-of-concurrent-stochastic-games-in-polynomial-time",
+        "url": "https://vibemathed.com/problem/value-approximation-of-concurrent-stochastic-games-in-polynomial-time",
+        "note": "Recorded there as a candidate with review pending, verification Lean-checked with the statement unaudited, when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "arXiv: Approximating the Values of Concurrent Stochastic Games in Polynomial Time (2612.28612)",
+        "url": "https://arxiv.org/abs/2612.28612",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Lean formalization",
+        "url": "https://github.com/pazz/2026-concurrent-games-in-ptime-lean/tree/a500ceee27d5a14b265a5af417364b4a7dff6eb3",
+        "kind": "research"
+      },
+      {
+        "label": "Hexagon: Peng, earlier separate claim (2612.02437)",
+        "url": "https://hexagonmath.org/2612.02437",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "algorithms",
+      "game-theory",
+      "complexity-theory",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-19-birkhoff-retrograde-orbit",
+    "title": "Birkhoff's retrograde orbit conjecture proved with computer-assisted estimates",
+    "claim": "In the planar circular restricted three-body problem, for every mass ratio and every energy below the first Lagrange value, each retrograde orbit around either primary bounds a disk-like surface that captures the whole motion around that primary.",
+    "field": "mathematics",
+    "date": "2026-12-19",
+    "lab": "Independent",
+    "model": "Not named",
+    "humans": [
+      "Lei Liu",
+      "Pedro A. S. Salomão"
+    ],
+    "year_posed": 1915,
+    "verification": "author-verified",
+    "autonomy": "ai-assisted",
+    "detail": "The model follows a small body, such as a spacecraft, moving under the gravity of two large ones that circle each other. Birkhoff asked in 1915 whether an orbit that runs backwards around one of the large bodies can serve as the edge of a surface of section, a surface that every other orbit keeps crossing. Such a surface reduces the motion to a map of a disk. The paper proves it by showing that the energy surface is dynamically convex. Part of the proof is a set of inequalities checked by programs in exact and interval arithmetic.",
+    "novelty_check": "Searched this registry for three-body and Birkhoff on 2026-12-31: no entry. A second preprint claims the conjecture by a different route: Utshob Kandel, arXiv:2612.30195, 17 December, two days earlier. No order of priority is asserted here.",
+    "caveats": "A preprint, not refereed. The proof depends on computer programs, which are published with the paper; they were not rerun for this entry and no outside rerun was found. Lean files cover some of the supporting estimates, not the theorem. The argument also relies on earlier published and preprint results by the authors and others. Kandel's paper is separate work, does not confirm this one, and reports audits by AI only. Autonomy is ai-assisted, the weaker reading: the authors say they supplied the geometric strategy from their earlier work, and that the central role of AI was to help develop and implement the computer-assisted proof of convexity. The AI tools are not named.",
+    "registrations": [
+      {
+        "registry": "vibemathed",
+        "id": "birkhoff-s-retrograde-orbit-conjecture",
+        "url": "https://vibemathed.com/problem/birkhoff-s-retrograde-orbit-conjecture",
+        "note": "Recorded there as a candidate with review pending, verification Unreviewed, when checked on 2026-12-31."
+      }
+    ],
+    "sources": [
+      {
+        "label": "arXiv: Birkhoff's retrograde orbit conjecture in the planar circular restricted three-body problem (2612.32098)",
+        "url": "https://arxiv.org/abs/2612.32098",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Kandel, separate preprint on the conjecture (2612.30195)",
+        "url": "https://arxiv.org/abs/2612.30195",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "dynamical-systems",
+      "celestial-mechanics",
+      "symplectic-geometry",
+      "computation"
+    ],
+    "added": "2026-12-31"
+  },
+  {
+    "id": "2026-12-27-support-decreasing-regularization",
+    "title": "Knudsen-Weinberger conjecture on analog and distributional complexity claimed",
+    "claim": "A preprint by Tae Coshida, with proofs developed with AI tools, claims that the analog and distributional versions of category and of topological complexity agree for nonempty path-connected metrizable spaces, including the sequential versions.",
+    "field": "mathematics",
+    "date": "2026-12-27",
+    "lab": "Independent",
+    "model": "AI tools, not named in the provenance statement",
+    "humans": [
+      "Tae Coshida"
+    ],
+    "year_posed": 2024,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Topological complexity measures how many separate rules a robot needs to plan its motion through a space. Two recent versions allow a rule to pick its answer at random, and they were defined with two different notions of when random choices are close to each other. Knudsen and Weinberger conjectured that the two versions give the same numbers. The paper claims a single continuous process that turns one notion into the other: it removes possible outcomes and never adds new ones. It also characterizes when such a process exists for restricted families of outcomes.",
+    "novelty_check": "Searched this registry for topological complexity and Knudsen on 2026-12-31: no entry. The conjecture is Conjecture 1.2 of Knudsen and Weinberger, arXiv:2401.15667v2. An arXiv search for distributional and analog topological complexity returned two papers, one of them unrelated, and no earlier proof. The paper itself cites partial results by Dranishnikov, Jauhari and others.",
+    "caveats": "Claimed: an unreviewed preprint with no outside check found. Hexagon's record says that the text is mainly AI-generated and that some parts are understood by a human. Lean checks six groups of statements, and the project's claims file was read for this entry. It states the equalities for the project's own concrete model of finite distributions, and says that the match with the definitions in the literature needs review, so the formal part does not settle the conjecture as posed. The proof was not rebuilt here. Autonomy is ai-led, as the submission proposed: the record says that AI tools contributed to the construction and proof of the main results, the formalization and the drafting. Submitted by the author through this registry's issue 63.",
+    "sources": [
+      {
+        "label": "Hexagon: Support-decreasing regularization and the Knudsen-Weinberger conjecture (2612.09681, version 2)",
+        "url": "https://hexagonmath.org/2612.09681v2",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: coverage of the Lean proof (CLAIMS.md)",
+        "url": "https://github.com/taecoshida/knudsen-weinberger/blob/ae4328d10df43da376f1bd7a3606b97d65c523e7/lean/CLAIMS.md",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Knudsen and Weinberger, where the conjecture is stated (2401.15667)",
+        "url": "https://arxiv.org/abs/2401.15667v2",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "algebraic-topology",
+      "topological-complexity",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-31",
+    "contributors": [
+      {
+        "name": "Tae Coshida",
+        "github": "taecoshida",
+        "note": "Submitted this entry through issue 63, as the author of the work."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-27-common-homology-deck-finite-abelian-groups",
+    "title": "Any finite list of finite abelian groups realized with one common homology deck",
+    "claim": "A preprint by Tae Coshida, with arguments developed by AI models, claims that any finite list of finite abelian groups can occur as the first homology of two-dimensional complexes that cannot be told apart by the homology of their smaller induced pieces.",
+    "field": "mathematics",
+    "date": "2026-12-27",
+    "lab": "Independent",
+    "model": "ChatGPT, Claude and Gemini (versions not stated)",
+    "humans": [
+      "Tae Coshida"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "A reconstruction question asks whether an object can be recovered from its parts. Here the object is a simplicial complex, a shape glued from points, edges and triangles. The parts are the pieces spanned by each proper subset of the vertices, and only the homology groups of the pieces are recorded, sorted by size and without labels. The paper claims that this record can miss the torsion of the whole completely. For groups with \\(s\\) cyclic factors and \\(B\\) binary digits in total, \\(1 + 5s + 9B\\) vertices are enough. For each \\(n \\ge 22\\), one record on \\(n\\) vertices is shared by at least \\(2^{\\lfloor (n-2)/5 \\rfloor} - 1\\) different cyclic groups.",
+    "novelty_check": "Searched this registry for homology deck and reconstruction on 2026-12-31: no entry; 2026-12-25-homotopy-types-simplicial-complexes is by the same author on a different question. An arXiv search for homology multisets of induced subcomplexes returned nothing. The nearest work the paper cites is Cooper and Okur on reconstruction for hypergraphs (arXiv:2312.16152). The question appears to be the author's own rather than a known open problem.",
+    "caveats": "Claimed: an unreviewed preprint with no outside check found. Hexagon's record says that the text is mainly AI-generated and that some parts are understood by a human, and that the checks by Claude and Gemini are not human peer review. A Lean file in the author's repository states the construction, and its statements were read for this entry. The definitions under them were not audited and the proof was not rebuilt. The result says what one particular record of the parts fails to see; it does not show that the complexes cannot be reconstructed from richer data. Autonomy is ai-led: the author directed the research and chose the results, and AI systems developed the arguments. Submitted by the author through this registry's issue 64.",
+    "sources": [
+      {
+        "label": "Hexagon: One homology deck for any finite list of finite abelian groups (2612.09051, version 3)",
+        "url": "https://hexagonmath.org/2612.09051v3",
+        "kind": "research"
+      },
+      {
+        "label": "Lean file for the construction (CommonFamily.lean)",
+        "url": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/multi/CommonFamily.lean",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Cooper and Okur, related reconstruction problem (2312.16152)",
+        "url": "https://arxiv.org/abs/2312.16152",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "algebraic-topology",
+      "combinatorics",
+      "simplicial-complexes",
+      "lean",
+      "construction"
+    ],
+    "added": "2026-12-31",
+    "contributors": [
+      {
+        "name": "Tae Coshida",
+        "github": "taecoshida",
+        "note": "Submitted this entry through issue 64, as the author of the work."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-kochen-specker-coloring-s3-6",
+    "title": "Kochen-Specker coloring claimed for rational directions of squared length 2^a 3^b",
+    "claim": "A preprint by Tae Coshida, with proofs found by Claude Opus 5.6, claims that the directions in \\(\\mathbb{Q}^3\\) spanned by primitive integer vectors of squared length \\(2^a 3^b\\) can be marked \\(0\\) or \\(1\\) so that every three mutually perpendicular directions contain exactly one \\(1\\).",
+    "field": "mathematics",
+    "date": "2026-12-26",
+    "lab": "Independent",
+    "model": "Claude Opus 5.6 (proofs, Lean and draft); Gemini Helium and GPT-6.2 Sol Medium (checks); ChatGPT (revision)",
+    "humans": [
+      "Tae Coshida"
+    ],
+    "year_posed": 2017,
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "The Kochen-Specker theorem says that no such marking exists for all directions in space, a fact used to show that quantum measurements do not reveal values fixed in advance. For smaller sets of directions a marking may exist. Ben-Zvi, Ma and Reyes asked about restricted sets of rational directions, and Cortez, Morales and Reyes left the case of the primes 2 and 3 open. The paper claims that a marking exists there. It replaces each direction by a half-turn around it, arranges the resulting group along a tree, and extends the marking from vertex to vertex.",
+    "novelty_check": "Searched this registry for Kochen-Specker on 2026-12-31: the only entry, 2026-11-26-kochen-specker-lower-bound-25, is about the smallest set with no marking. An arXiv search for Kochen-Specker and rational returned eight papers and no earlier answer. The question is in Ben-Zvi, Ma and Reyes (arXiv:1509.03618) and is Question 2 of Cortez, Morales and Reyes (arXiv:2211.13216).",
+    "caveats": "Claimed. Hexagon's record says that no part is understood by a human, and the author states that they have not checked the proofs independently. The main theorem is proved in Lean twice, by two routes. A second run of the check was done by another AI model for the same author, so it is not an outside rebuild; none was found, and the proof was not rebuilt here. A remark, one section and an appendix of the paper are not covered by the Lean proof. The result is about a restricted set of directions and does not conflict with the Kochen-Specker theorem. Autonomy is ai-led: Claude chose the problem within the author's programme, found both proofs and wrote the Lean code, while the author set the theme and managed the steps. Submitted by the author through this registry's issue 65.",
+    "sources": [
+      {
+        "label": "Hexagon: Kochen-Specker colorability of the rational directions of norm 2^a 3^b (2612.08086, version 3)",
+        "url": "https://hexagonmath.org/2612.08086v3",
+        "kind": "research"
+      },
+      {
+        "label": "GitHub: Lean proof",
+        "url": "https://github.com/taecoshida/lean-proofs/tree/522b80aa47455ad610dd5dac6fe351a5e2674442/kochen-specker-s3-6",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Cortez, Morales and Reyes, where the case is left open (2211.13216)",
+        "url": "https://arxiv.org/abs/2211.13216",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Ben-Zvi, Ma and Reyes, the original question (1509.03618)",
+        "url": "https://arxiv.org/abs/1509.03618",
+        "kind": "research"
+      }
+    ],
+    "tags": [
+      "number-theory",
+      "quantum-foundations",
+      "kochen-specker",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-31",
+    "contributors": [
+      {
+        "name": "Tae Coshida",
+        "github": "taecoshida",
+        "note": "Submitted this entry through issue 65, as the author of the work."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-27-pinned-source-uniform-spectral-gap",
+    "title": "Uniform spectral gap claimed for site updates tied to a pinned source",
+    "claim": "A preprint by Tae Coshida, with arguments developed by AI models, claims that a random process on a lattice cube, in which a site may change only while its neighborhood is connected to a fixed source, has a spectral gap bounded away from zero in every dimension \\(d \\ge 2\\) and at every density strictly above the percolation threshold.",
+    "field": "mathematics",
+    "date": "2026-12-27",
+    "lab": "Independent",
+    "model": "ChatGPT, Claude and Gemini (versions not stated)",
+    "humans": [
+      "Tae Coshida"
+    ],
+    "verification": "claimed",
+    "autonomy": "ai-led",
+    "detail": "Each site of a grid is open or closed at random, and the origin is always open. A site may be redrawn only if one of its neighbors is joined to the origin by a path of open sites that avoids the site itself. The spectral gap measures how fast such a process forgets its starting state. If the gap shrinks as the cube grows, large systems relax ever more slowly. The paper claims that it does not shrink once open sites are common enough to form an infinite cluster, and that the gap is zero whenever such a cluster does not exist.",
+    "novelty_check": "Searched this registry for percolation and spectral gap on 2026-12-31: the nearest entry, 2026-08-28-percolation-critical-point, is about a different question. An arXiv search for percolation, spectral gap and constrained dynamics returned four papers, all on models with other constraints. The paper cites Cancrini, Martinelli, Roberto and Toninelli for the general theory. The model appears to be the author's own rather than a known open problem.",
+    "caveats": "Claimed: an unreviewed preprint with no outside check found. Hexagon's record says that the text is mainly AI-generated and that some parts are understood by a human. The Lean file was read for this entry, and its two main theorems do cover every density strictly above the threshold for \\(d \\ge 2\\). The README at the same commit still describes a smaller range in one place. The definitions were not audited and the proof was not rebuilt here. The argument uses a known result on percolation by Drewitz, Ráth and Sapozhnikov. Autonomy is ai-led: the author directed the research and chose the results, and AI systems developed the arguments. Submitted by the author through this registry's issue 66.",
+    "sources": [
+      {
+        "label": "Hexagon: A uniform Poincaré inequality for site updates constrained by connection to a pinned source (2612.09049, version 3)",
+        "url": "https://hexagonmath.org/2612.09049v3",
+        "kind": "research"
+      },
+      {
+        "label": "Lean file for the uniform gap (PinnedGap.lean)",
+        "url": "https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/shore/PinnedGap.lean",
+        "kind": "research"
+      },
+      {
+        "label": "arXiv: Drewitz, Ráth and Sapozhnikov, percolation input (1212.2885)",
+        "url": "https://arxiv.org/abs/1212.2885v3",
+        "kind": "commentary"
+      }
+    ],
+    "tags": [
+      "probability",
+      "percolation",
+      "markov-chains",
+      "lean",
+      "argument"
+    ],
+    "added": "2026-12-31",
+    "contributors": [
+      {
+        "name": "Tae Coshida",
+        "github": "taecoshida",
+        "note": "Submitted this entry through issue 66, as the author of the work."
+      }
+    ]
   }
 ]
